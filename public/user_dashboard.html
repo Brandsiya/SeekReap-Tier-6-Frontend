@@ -299,11 +299,16 @@
             <i class="fas fa-globe"></i> EN <span class="pref-divider">|</span> SAST
         </div>
         
-        <div class="header-plan-block">
+                <div class="header-plan-block">
             <span class="plan-indicator">Free Plan</span>
             <span class="plan-dot">•</span>
             <button class="upgrade-btn" onclick="window.location.href='pricing.html'">Upgrade</button>
         </div>
+        
+        <!-- NEW: Web Share Button -->
+        <button class="topbar-icon-btn" onclick="shareSeekReap()" aria-label="Share SeekReap" title="Share SeekReap">
+            <i class="fas fa-share-alt"></i>
+        </button>
         
         <button class="topbar-icon-btn" onclick="window.location.href='notifications.html'" aria-label="Notifications">
             <i class="fas fa-bell"></i><span class="badge-count">3</span>
@@ -373,73 +378,86 @@
         <a href="/user_dashboard.html" class="logo">Dashboard</a>
         <button class="sidebar-close-btn" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
     </div>
-    <nav class="sidebar-nav">
+        <nav class="sidebar-nav">
+        <!-- My Account -->
         <div class="nav-section">
             <div class="nav-section-title">My Account</div>
-            <a href="/user_dashboard.html" class="active"><span class="nav-icon"><i class="fas fa-user-circle"></i></span><span class="nav-label">Profile</span></a>
-            <a href="/security_privacy.html"><span class="nav-icon"><i class="fas fa-shield-alt"></i></span><span class="nav-label">Security & Privacy</span></a>
-            <a href="/settings_preferences.html"><span class="nav-icon"><i class="fas fa-cog"></i></span><span class="nav-label">Settings & Preferences</span></a>
-            <a href="/audit_log.html"><span class="nav-icon"><i class="fas fa-history"></i></span><span class="nav-label">Audit Log</span></a>
+            <a href="edit_profile.html" class="active"><span class="nav-icon"><i class="fas fa-user-circle"></i></span><span class="nav-label">Profile</span></a>
+            <a href="security_privacy.html"><span class="nav-icon"><i class="fas fa-shield-alt"></i></span><span class="nav-label">Security & Privacy</span></a>
+            <a href="settings.html"><span class="nav-icon"><i class="fas fa-cog"></i></span><span class="nav-label">Settings & Preferences</span></a>
+            <a href="audit_log.html"><span class="nav-icon"><i class="fas fa-history"></i></span><span class="nav-label">Audit Log</span></a>
         </div>
+        
         <div class="nav-divider"></div>
+        
+        <!-- Public View -->
         <div class="nav-section">
             <div class="nav-section-title">Public View</div>
-            <a href="/persons.html"><span class="nav-icon"><i class="fas fa-user-friends"></i></span><span class="nav-label">Persons</span></a>
-            <a href="/organizations.html"><span class="nav-icon"><i class="fas fa-building"></i></span><span class="nav-label">Organizations</span></a>
+            <a href="persons.html"><span class="nav-icon"><i class="fas fa-user-friends"></i></span><span class="nav-label">Persons</span></a>
+            <a href="organizations.html"><span class="nav-icon"><i class="fas fa-building"></i></span><span class="nav-label">Organizations</span></a>
         </div>
+        
         <div class="nav-divider"></div>
+        
+        <!-- Workspace -->
         <div class="nav-section">
             <div class="nav-section-title">Workspace</div>
-            <a href="/certification_portal.html"><span class="nav-icon"><i class="fas fa-certificate"></i></span><span class="nav-label">Certify New Work</span></a>
-            <a href="/assets.html"><span class="nav-icon"><i class="fas fa-cube"></i></span><span class="nav-label">Assets</span><span class="nav-badge">156</span></a>
-            <a href="/agreements.html"><span class="nav-icon"><i class="fas fa-file-signature"></i></span><span class="nav-label">Agreements</span><span class="nav-badge danger">12</span></a>
-            <a href="/license_generator.html"><span class="nav-icon"><i class="fas fa-file-contract"></i></span><span class="nav-label">Licenses</span></a>
-            <a href="/enforcement.html"><span class="nav-icon"><i class="fas fa-gavel"></i></span><span class="nav-label">Enforcement</span><span class="nav-badge danger">3</span></a>
-            <a href="/delegations.html"><span class="nav-icon"><i class="fas fa-user-shield"></i></span><span class="nav-label">Delegations</span></a>
-            <a href="/earnings.html"><span class="nav-icon"><i class="fas fa-coins"></i></span><span class="nav-label">Earnings</span></a>
-            <a href="/network.html"><span class="nav-icon"><i class="fas fa-users"></i></span><span class="nav-label">Network</span></a>
+            <a href="certification_portal.html"><span class="nav-icon"><i class="fas fa-certificate"></i></span><span class="nav-label">Certify New Work</span></a>
+            <a href="assets.html"><span class="nav-icon"><i class="fas fa-cube"></i></span><span class="nav-label">Assets</span><span class="nav-badge">156</span></a>
+            <a href="agreements.html"><span class="nav-icon"><i class="fas fa-file-signature"></i></span><span class="nav-label">Agreements</span><span class="nav-badge danger">12</span></a>
+            <a href="licenses.html"><span class="nav-icon"><i class="fas fa-file-contract"></i></span><span class="nav-label">Licenses</span></a>
+            <a href="enforcement.html"><span class="nav-icon"><i class="fas fa-gavel"></i></span><span class="nav-label">Enforcement</span><span class="nav-badge danger">3</span></a>
+            <a href="delegations.html"><span class="nav-icon"><i class="fas fa-user-shield"></i></span><span class="nav-label">Delegations</span></a>
+            <a href="earnings.html"><span class="nav-icon"><i class="fas fa-coins"></i></span><span class="nav-label">Earnings</span></a>
+            <a href="network.html"><span class="nav-icon"><i class="fas fa-users"></i></span><span class="nav-label">Networks</span></a>
         </div>
+        
         <div class="nav-divider"></div>
+        
+        <!-- Inbox & Activity -->
         <div class="nav-section">
             <div class="nav-section-title">Inbox & Activity</div>
-            <a href="/notifications.html"><span class="nav-icon"><i class="fas fa-bell"></i></span><span class="nav-label">Notifications</span><span class="nav-badge danger">3</span></a>
-            <a href="/requests.html"><span class="nav-icon"><i class="fas fa-inbox"></i></span><span class="nav-label">Requests</span></a>
+            <a href="notifications.html"><span class="nav-icon"><i class="fas fa-bell"></i></span><span class="nav-label">Notifications</span><span class="nav-badge danger">3</span></a>
+            <a href="requests.html"><span class="nav-icon"><i class="fas fa-inbox"></i></span><span class="nav-label">Requests</span></a>
         </div>
+        
         <div class="nav-divider"></div>
-                <div class="nav-section">
+        
+        <!-- Billing -->
+        <div class="nav-section">
             <div class="nav-section-title">Billing</div>
-            <a href="/pricing.html"><span class="nav-icon"><i class="fas fa-tags"></i></span><span class="nav-label">Plans & Pricing</span></a>
-            <a href="/billing.html"><span class="nav-icon"><i class="fas fa-receipt"></i></span><span class="nav-label">Invoices & Receipts</span></a>
+            <a href="pricing.html"><span class="nav-icon"><i class="fas fa-tags"></i></span><span class="nav-label">Plans & Pricing</span></a>
+            <a href="invoices_receipts.html"><span class="nav-icon"><i class="fas fa-receipt"></i></span><span class="nav-label">Invoices & Receipts</span></a>
         </div>
         
         <div class="nav-divider"></div>
         
+        <!-- Help & Support -->
         <div class="nav-section">
             <div class="nav-section-title">Help & Support</div>
-            <a href="/certificate_verify.html"><span class="nav-icon"><i class="fas fa-search-location"></i></span><span class="nav-label">Verify Certificate</span></a>
-            <a href="/report_problem.html"><span class="nav-icon"><i class="fas fa-bug"></i></span><span class="nav-label">Report a Problem</span></a>
+            <a href="verify.html"><span class="nav-icon"><i class="fas fa-search-location"></i></span><span class="nav-label">Verify Certificate</span></a>
+            <a href="report_problem.html"><span class="nav-icon"><i class="fas fa-bug"></i></span><span class="nav-label">Report a Problem</span></a>
         </div>
         
         <div class="nav-divider"></div>
         
+        <!-- Legal -->
         <div class="nav-section">
             <div class="nav-section-title">Legal</div>
-            <a href="/terms.html"><span class="nav-icon"><i class="fas fa-file-signature"></i></span><span class="nav-label">Terms of Service</span></a>
-            <a href="/privacy.html"><span class="nav-icon"><i class="fas fa-shield-alt"></i></span><span class="nav-label">Privacy Policy</span></a>
-            <a href="/cookies.html"><span class="nav-icon"><i class="fas fa-cookie-bite"></i></span><span class="nav-label">Cookies Policy</span></a>
-            <a href="/refunds.html"><span class="nav-icon"><i class="fas fa-undo"></i></span><span class="nav-label">Refund Policy</span></a>
+            <a href="terms.html"><span class="nav-icon"><i class="fas fa-file-signature"></i></span><span class="nav-label">Terms of Service</span></a>
+            <a href="privacy.html"><span class="nav-icon"><i class="fas fa-shield-alt"></i></span><span class="nav-label">Privacy Policy</span></a>
+            <a href="cookies.html"><span class="nav-icon"><i class="fas fa-cookie-bite"></i></span><span class="nav-label">Cookies Policy</span></a>
+            <a href="refund_policy.html"><span class="nav-icon"><i class="fas fa-undo"></i></span><span class="nav-label">Refund Policy</span></a>
         </div>
         
         <div class="nav-divider"></div>
+        
+        <!-- Exit Zone -->
         <div class="nav-section">
             <div class="nav-section-title" style="color: var(--red);">Exit Zone</div>
-            <a href="/logout_confirm.html"><span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span><span class="nav-label">Sign Out</span></a>
-        
-            <a href="/deactivate.html" class="exit-zone-link"><span class="nav-icon"><i class="fas fa-user-slash"></i></span>
-            <span class="nav-label">Deactivate Account</span></a>
-            <a href="/delete.html" class="exit-zone-link"><span class="nav-icon"><i class="fas fa-trash-alt"></i></span>
-            <span class="nav-label">Delete Account</span></a>
-        
+            <a href="sign_out.html"><span class="nav-icon"><i class="fas fa-sign-out-alt"></i></span><span class="nav-label">Sign Out</span></a>
+            <a href="deactivate_account.html" class="exit-zone-link"><span class="nav-icon"><i class="fas fa-user-slash"></i></span><span class="nav-label">Deactivate Account</span></a>
+            <a href="delete_account.html" class="exit-zone-link"><span class="nav-icon"><i class="fas fa-trash-alt"></i></span><span class="nav-label">Delete Account</span></a>
         </div>
     </nav>
     <div class="sidebar-footer">
@@ -944,6 +962,33 @@
             t.style.transition = 'opacity 0.3s ease';
             setTimeout(function() { if (t.parentNode) t.remove(); }, 300);
         }, 2800);
+    }
+    
+        // ─── WEB SHARE API ──────────────────────────────────
+    function shareSeekReap() {
+        const shareData = {
+            title: 'SeekReap',
+            text: 'Protect your creative work with blockchain-verified proof.',
+            url: 'https://seekreap.onrender.com'
+        };
+        
+        if (navigator.share) {
+            navigator.share(shareData)
+                .then(() => showToast('Thanks for sharing SeekReap!', 'success'))
+                .catch((err) => {
+                    if (err.name !== 'AbortError') {
+                        fallbackShare(shareData.url);
+                    }
+                });
+        } else {
+            fallbackShare(shareData.url);
+        }
+    }
+    
+    function fallbackShare(url) {
+        navigator.clipboard.writeText(url)
+            .then(() => showToast('Link copied to clipboard!', 'success'))
+            .catch(() => showToast('Could not copy link', 'error'));
     }
 </script>
 </body>
