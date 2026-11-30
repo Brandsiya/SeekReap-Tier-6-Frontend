@@ -255,6 +255,17 @@
         .stat-item-left i { width: 16px; text-align: center; color: var(--gold); }
         .stat-item-value { font-weight: 600; font-size: 14px; color: var(--text); }
         
+        /* Disable text selection and I-beam cursor on view mode */
+        #viewMode { 
+        cursor: default; 
+        user-select: none; 
+        }
+        /* Allow interaction with links and buttons */
+        #viewMode a, #viewMode button { 
+        user-select: auto; 
+        cursor: pointer; 
+        }
+        
         @media (max-width: 1024px) {
             .topbar { display: none; }
             .sidebar { top: 56px; transform: translateX(-100%); }
@@ -646,75 +657,14 @@
                                     <div class="resume-item-date">Active</div>
                                 </div>
                             </div>
-
-                                                        <div class="section-title"><span><i class="fas fa-share-nodes"></i> Social Engagement</span> <button onclick="addSocial()"><i class="fas fa-plus"></i> Add</button></div>
-                            <div id="editSocialList">
-                                <!-- Website -->
-                                <div class="edit-section-box">
-                                    <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:var(--red); cursor:pointer;"><i class="fas fa-times"></i></button>
-                                    <div class="form-grid-3">
-                                        <div class="form-group">
-                                            <label>Platform</label>
-                                            <div class="input-wrapper">
-                                                <i class="fas fa-globe"></i>
-                                                <select>
-                                                    <option value="Website" selected>Website</option>
-                                                    <option value="Instagram">Instagram</option>
-                                                    <option value="X">X (Twitter)</option>
-                                                    <option value="YouTube">YouTube</option>
-                                                    <option value="LinkedIn">LinkedIn</option>
-                                                    <option value="GitHub">GitHub</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="form-group"><label>URL / Handle</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="url" value="https://novakai.com"></div></div>
-                                        <div class="form-group"><label>Display Label</label><div class="input-wrapper"><i class="fas fa-tag"></i><input type="text" placeholder="Optional label"></div></div>
-                                    </div>
-                                </div>
-                                <!-- Instagram -->
-                                <div class="edit-section-box">
-                                    <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:var(--red); cursor:pointer;"><i class="fas fa-times"></i></button>
-                                    <div class="form-grid-3">
-                                        <div class="form-group">
-                                            <label>Platform</label>
-                                            <div class="input-wrapper">
-                                                <i class="fab fa-instagram"></i>
-                                                <select>
-                                                    <option value="Website">Website</option>
-                                                    <option value="Instagram" selected>Instagram</option>
-                                                    <option value="X">X (Twitter)</option>
-                                                    <option value="YouTube">YouTube</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="form-group"><label>URL / Handle</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="text" value="@novakai"></div></div>
-                                        <div class="form-group"><label>Display Label</label><div class="input-wrapper"><i class="fas fa-tag"></i><input type="text" placeholder="Optional label"></div></div>
-                                    </div>
-                                </div>
-                                <!-- X -->
-                                <div class="edit-section-box">
-                                    <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:var(--red); cursor:pointer;"><i class="fas fa-times"></i></button>
-                                    <div class="form-grid-3">
-                                        <div class="form-group">
-                                            <label>Platform</label>
-                                            <div class="input-wrapper">
-                                                <i class="fab fa-x-twitter"></i>
-                                                <select>
-                                                    <option value="Website">Website</option>
-                                                    <option value="Instagram">Instagram</option>
-                                                    <option value="X" selected>X (Twitter)</option>
-                                                    <option value="YouTube">YouTube</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="form-group"><label>URL / Handle</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="text" value="@novakai"></div></div>
-                                        <div class="form-group"><label>Display Label</label><div class="input-wrapper"><i class="fas fa-tag"></i><input type="text" placeholder="Optional label"></div></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
+                           
+                           <div class="section-title"><span><i class="fas fa-share-nodes"></i> Social Engagement</span></div>
+                           <div class="social-tags">
+                           <div class="social-tag"><i class="fas fa-globe"></i> Website <a href="#" target="_blank">novakai.com</a></div>
+                           <div class="social-tag"><i class="fab fa-instagram"></i> Instagram <a href="#" target="_blank">@novakai</a></div>
+                           <div class="social-tag"><i class="fab fa-x-twitter"></i> X <a href="#" target="_blank">@novakai</a></div>
+                           </div>
+                        
                         <!-- EDIT MODE -->
                         <div class="edit-form" id="editMode">
                             
@@ -814,11 +764,70 @@
                             <div class="section-title"><span><i class="fas fa-id-badge"></i> Professional Affiliations</span> <button onclick="addAffiliation()"><i class="fas fa-plus"></i> Add</button></div>
                             <div id="editAffiliationsList"></div>
 
-                            <div class="section-title"><span><i class="fas fa-share-nodes"></i> Social Engagement</span> <button onclick="simulateAction('Add Social Link dialog would open')"><i class="fas fa-plus"></i> Add</button></div>
+                            <div class="section-title"><span><i class="fas fa-share-nodes"></i> Social Engagement</span> <button onclick="addSocial()"><i class="fas fa-plus"></i> Add</button></div>
+                            <div id="editSocialList">
+                            <!-- Website -->
+                            <div class="edit-section-box">
+                            <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:var(--red); cursor:pointer;"><i class="fas fa-times"></i></button>
                             <div class="form-grid-3">
-                                <div class="form-group"><label><i class="fas fa-globe"></i> Website</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="url" value="https://novakai.com"></div></div>
-                                <div class="form-group"><label><i class="fab fa-instagram"></i> Instagram</label><div class="input-wrapper"><i class="fab fa-instagram"></i><input type="text" value="@novakai"></div></div>
-                                <div class="form-group"><label><i class="fab fa-x-twitter"></i> X Handle</label><div class="input-wrapper"><i class="fab fa-x-twitter"></i><input type="text" value="@novakai"></div></div>
+                            <div class="form-group">
+                            <label>Platform</label>
+                            <div class="input-wrapper">
+                            <i class="fas fa-globe"></i>
+                            <select>
+                            <option value="Website" selected>Website</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="X">X (Twitter)</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="GitHub">GitHub</option>
+                            </select>
+                            </div>
+                            </div>
+                            <div class="form-group"><label>URL / Handle</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="url" value="https://novakai.com"></div></div>
+                            <div class="form-group"><label>Display Label</label><div class="input-wrapper"><i class="fas fa-tag"></i><input type="text" placeholder="Optional label"></div></div>
+                            </div>
+                            </div>
+                            <!-- Instagram -->
+                            <div class="edit-section-box">
+                            <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:var(--red); cursor:pointer;"><i class="fas fa-times"></i></button>
+                            <div class="form-grid-3">
+                            <div class="form-group">
+                            <label>Platform</label>
+                            <div class="input-wrapper">
+                            <i class="fab fa-instagram"></i>
+                            <select>
+                            <option value="Website">Website</option>
+                            <option value="Instagram" selected>Instagram</option>
+                            <option value="X">X (Twitter)</option>
+                            <option value="YouTube">YouTube</option>
+                            </select>
+                            </div>
+                            </div>
+                            <div class="form-group"><label>URL / Handle</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="text" value="@novakai"></div></div>
+                            <div class="form-group"><label>Display Label</label><div class="input-wrapper"><i class="fas fa-tag"></i><input type="text" placeholder="Optional label"></div></div>
+                            </div>
+                            </div>
+                            <!-- X -->
+                            <div class="edit-section-box">
+                            <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:var(--red); cursor:pointer;"><i class="fas fa-times"></i></button>
+                            <div class="form-grid-3">
+                            <div class="form-group">
+                            <label>Platform</label>
+                            <div class="input-wrapper">
+                            <i class="fab fa-x-twitter"></i>
+                            <select>
+                            <option value="Website">Website</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="X" selected>X (Twitter)</option>
+                            <option value="YouTube">YouTube</option>
+                            </select>
+                            </div>
+                            </div>
+                            <div class="form-group"><label>URL / Handle</label><div class="input-wrapper"><i class="fas fa-link"></i><input type="text" value="@novakai"></div></div>
+                            <div class="form-group"><label>Display Label</label><div class="input-wrapper"><i class="fas fa-tag"></i><input type="text" placeholder="Optional label"></div></div>
+                            </div>
+                            </div>
                             </div>
 
                             <div style="display:flex; gap:12px; margin-top:24px;">
