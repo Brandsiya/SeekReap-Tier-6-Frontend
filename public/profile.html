@@ -75,11 +75,34 @@
         .topbar-icon-btn:hover { background: var(--surface2); color: var(--gold-light); }
         .topbar-icon-btn .badge-count { position: absolute; top: 0px; right: 0px; background: var(--red); color: #fff; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 10px; min-width: 18px; text-align: center; border: 2px solid var(--bg2); }
         
-        .search-container { display: flex; align-items: center; background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 30px; padding: 0 16px; transition: var(--t); width: 100%; max-width: 400px; flex: 1; }
+        /* Search Bar Wrapper (magnifier outside, X inside) */
+        .search-bar-wrapper { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 420px; }
+        .search-bar-wrapper .search-container { position: relative; flex: 1; margin-right: 0; padding: 0 36px 0 16px; }
+        .search-container { display: flex; align-items: center; background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 30px; transition: var(--t); width: 100%; }
         .search-container input { border: none; background: transparent; padding: 8px 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); outline: none; width: 100%; }
         .search-container input::placeholder { color: var(--text-dim); }
-        .search-container .search-icon-inline { color: var(--text-dim); font-size: 13px; margin-left: 8px; }
         .search-container:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); }
+        .search-clear-btn { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 14px; padding: 4px; transition: var(--t); }
+        .search-clear-btn:hover { color: var(--text); }
+        .search-clear-btn.visible { display: block; }
+        .search-submit-btn { background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 50%; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; color: var(--text-dim); cursor: pointer; transition: var(--t); flex-shrink: 0; }
+        .search-submit-btn:hover { border-color: var(--gold); color: var(--gold); }
+        
+        /* Header Prefs Block (Language & Timezone) */
+        .header-prefs-block { display: flex; align-items: center; gap: 6px; background: var(--bg3); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); font-size: 11px; color: var(--text-dim); font-weight: 600; }
+        .header-prefs-block i { color: var(--gold); }
+        .pref-divider { color: rgba(255,255,255,0.1); margin: 0 2px; }
+        
+        /* Dropdown Menu */
+        .dropdown-wrapper { position: relative; }
+        .dropdown-menu { position: absolute; top: calc(100% + 12px); right: 0; background: var(--bg2); border: 1px solid var(--gold-border); border-radius: var(--radius-sm); box-shadow: 0 12px 36px rgba(0,0,0,0.5); width: 250px; z-index: 1000; padding: 8px 0; display: none; }
+        .dropdown-menu.open { display: block; }
+        .dropdown-header { padding: 8px 16px; font-size: 10px; text-transform: uppercase; color: var(--text-dim); font-weight: 700; letter-spacing: 0.05em; }
+        .dropdown-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 16px; background: none; border: none; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--t); text-align: left; }
+        .dropdown-item:hover { background: var(--surface2); color: var(--gold-light); }
+        .dropdown-item i { width: 18px; text-align: center; color: var(--text-dim); font-size: 14px; }
+        .dropdown-item:hover i { color: var(--gold-light); }
+        .dropdown-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 0; }
         
         .header-plan-block { display: flex; align-items: center; gap: 6px; background: var(--gold-dim); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--gold-border); flex-shrink: 0; }
         .plan-indicator { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -420,21 +443,50 @@
 <!-- ─── DESKTOP TOPBAR (Viewer's Shell) ─── -->
 <div class="topbar">
     <div class="topbar-left">
-        <a href="/user_dashboard.html" class="logo" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--gold-light); text-decoration: none; margin-right: 24px;">SeekReap</a>
-        <div class="search-container">
-            <input type="text" placeholder="Search creators, organizations..." id="headerSearch">
-            <i class="fas fa-search search-icon-inline"></i>
+        <a href="user_dashboard.html" class="logo" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--gold-light); text-decoration: none; margin-right: 24px;">SeekReap</a>
+        <div class="search-bar-wrapper">
+            <div class="search-container">
+                <input type="text" placeholder="Search creators, organizations..." id="headerSearch" oninput="toggleSearchClear()">
+                <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+            </div>
+            <button class="search-submit-btn" aria-label="Search"><i class="fas fa-search"></i></button>
         </div>
     </div>
     <div class="topbar-right">
+        <div class="header-prefs-block" title="Language & Timezone">
+            <i class="fas fa-globe"></i> EN <span class="pref-divider">|</span> SAST
+        </div>
+        
         <div class="header-plan-block">
             <span class="plan-indicator">Free Plan</span>
             <span class="plan-dot">•</span>
             <button class="upgrade-btn" onclick="window.location.href='pricing.html'">Upgrade</button>
         </div>
+        
+        <button class="topbar-icon-btn" onclick="shareSeekReap()" aria-label="Share SeekReap" title="Share SeekReap">
+            <i class="fas fa-share-alt"></i>
+        </button>
+        
         <button class="topbar-icon-btn" onclick="window.location.href='notifications.html'" aria-label="Notifications">
             <i class="fas fa-bell"></i><span class="badge-count">3</span>
         </button>
+
+        <div class="dropdown-wrapper">
+            <button class="topbar-icon-btn" onclick="toggleDropdown('moreMenu', event)" aria-label="More options">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            <div class="dropdown-menu" id="moreMenu">
+                <div class="dropdown-header">Profile Actions</div>
+                <button class="dropdown-item" onclick="simulateAction('Profile link copied to clipboard!')"><i class="fas fa-link"></i> Copy Profile Link</button>
+                <button class="dropdown-item" onclick="simulateAction('Downloading Profile as PDF...')"><i class="fas fa-file-pdf"></i> Download as PDF</button>
+                <button class="dropdown-item" onclick="simulateAction('Downloading Profile as PNG...')"><i class="fas fa-file-image"></i> Download as PNG</button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item" onclick="simulateAction('Recommend creator form opening...')"><i class="fas fa-thumbs-up"></i> Recommend Creator</button>
+                <button class="dropdown-item" onclick="simulateAction('Report profile form opening...')"><i class="fas fa-flag"></i> Report Profile</button>
+                <button class="dropdown-item" onclick="simulateAction('User blocked.')"><i class="fas fa-ban"></i> Block User</button>
+            </div>
+        </div>
+
         <button class="header-profile-photo" onclick="window.location.href='user_dashboard.html'" aria-label="View Dashboard">
             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Profile">
         </button>
@@ -830,6 +882,75 @@
     // ─── GENERAL UTILS ──────────────────────────────────────────
     function toggleMobileSidebar() { document.getElementById('sidebar').classList.toggle('mobile-open'); document.getElementById('sidebarOverlay').classList.toggle('active'); }
     function closeSidebar() { document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('sidebarOverlay').classList.remove('active'); }
+
+    // ─── TOPBAR: Search clear ───────────────────────────────────
+    function toggleSearchClear() {
+        const input = document.getElementById('headerSearch');
+        const btn = document.getElementById('searchClearBtn');
+        if (input.value.length > 0) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    }
+    function clearSearch() {
+        const input = document.getElementById('headerSearch');
+        input.value = '';
+        document.getElementById('searchClearBtn').classList.remove('visible');
+        input.focus();
+    }
+
+    // ─── TOPBAR: Dropdown toggle ────────────────────────────────
+    function toggleDropdown(menuId, event) {
+        if (event) event.stopPropagation();
+        const menu = document.getElementById(menuId);
+        document.querySelectorAll('.dropdown-menu').forEach(m => {
+            if (m.id !== menuId) m.classList.remove('open');
+        });
+        menu.classList.toggle('open');
+    }
+    
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown-wrapper')) {
+            document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+        }
+    });
+
+    // ─── TOPBAR: Simulate action (for More menu items) ─────────
+    function simulateAction(message) {
+        showToast(message, 'info');
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
+    }
+
+    // ─── TOPBAR: Web Share API ──────────────────────────────────
+    function shareSeekReap() {
+        const shareData = {
+            title: 'SeekReap',
+            text: 'Protect your creative work with blockchain-verified proof.',
+            url: window.location.href
+        };
+        
+        if (navigator.share) {
+            navigator.share(shareData)
+                .then(() => showToast('Thanks for sharing!', 'success'))
+                .catch((err) => {
+                    if (err.name !== 'AbortError') {
+                        fallbackShare(shareData.url);
+                    }
+                });
+        } else {
+            fallbackShare(shareData.url);
+        }
+    }
+    
+    function fallbackShare(url) {
+        navigator.clipboard.writeText(url)
+            .then(() => showToast('Link copied to clipboard!', 'success'))
+            .catch(() => showToast('Could not copy link', 'error'));
+    }
+
+    // ─── TOAST ───
+    function showToast(msg, type = 'info') {
 
     // ─── TOAST ───
     function showToast(msg, type = 'info') {
