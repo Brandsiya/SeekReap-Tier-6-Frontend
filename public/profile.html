@@ -77,9 +77,9 @@
         
         /* Search Bar Wrapper (magnifier outside, X inside) */
         .search-bar-wrapper { display: flex; align-items: center; gap: 8px; flex: 1; max-width: 420px; }
-        .search-bar-wrapper .search-container { position: relative; flex: 1; margin-right: 0; padding: 0 36px 0 16px; }
-        .search-container { display: flex; align-items: center; background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 30px; transition: var(--t); width: 100%; }
-        .search-container input { border: none; background: transparent; padding: 8px 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); outline: none; width: 100%; }
+        .search-bar-wrapper .search-container { flex: 1; }
+        .search-container { position: relative; display: flex; align-items: center; background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 30px; transition: var(--t); width: 100%; padding: 0 36px 0 16px; }
+        .search-container input { border: none; background: transparent; padding: 8px 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); outline: none; width: 100%; min-width: 0; }
         .search-container input::placeholder { color: var(--text-dim); }
         .search-container:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); }
         .search-clear-btn { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 14px; padding: 4px; transition: var(--t); }
@@ -948,9 +948,6 @@
             .then(() => showToast('Link copied to clipboard!', 'success'))
             .catch(() => showToast('Could not copy link', 'error'));
     }
-
-    // ─── TOAST ───
-    function showToast(msg, type = 'info') {
 
     // ─── TOAST ───
     function showToast(msg, type = 'info') {
