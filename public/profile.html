@@ -236,7 +236,20 @@
         .collaborator-item .collaborator-handle { font-size: 11px; color: var(--text-muted); }
         .collaborator-item .collaborator-badge { font-size: 9px; padding: 1px 6px; border-radius: 10px; background: var(--gold-dim); color: var(--gold); font-weight: 600; }
         .collaborator-item .arrow-icon { color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
-
+.collaborator-avatar-fallback {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--gold-dim); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+    border: 2px solid var(--border-light);
+}
+.more-like-avatar-fallback {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--gold-dim); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 24px; margin: 0 auto 10px;
+    border: 2px solid var(--border-light);
+}
         .bio-location-line { font-size: 13px; font-weight: 500; color: var(--text-dim); margin-bottom: 12px; }
         .bio-location-line i { color: var(--gold); }
         .bio-location-line span { color: var(--text); font-weight: 600; }
@@ -340,7 +353,7 @@
     position: absolute; top: calc(100% + 6px); left: 0; right: 0;
     background: var(--bg2); border: 1px solid var(--border);
     border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
-    z-index: 300; padding: 12px 14px; display: none;
+    z-index: 9999; padding: 12px 14px; display: none;
 }
 .credits-dropdown.open { display: block; }
 .credits-dropdown h5 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; }
@@ -348,7 +361,7 @@
 .credits-row:last-child { border-bottom: none; }
 .credits-role { color: var(--text-muted); }
 .credits-name { color: var(--text); font-weight: 600; text-align: right; }
-.portfolio-display-item { position: relative; }
+.portfolio-display-item { position: relative; overflow: visible !important; }
 
 .more-like-this { margin-top: 32px; }
 .more-like-this h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: var(--text); }
@@ -1012,7 +1025,7 @@
     let currentCategory = 'assets';
 
     const collaborators = [
-        { name: 'Luna Ray', handle: '@lunaray', avatar: 'https://images.unsplash.com/photo-1494790108376-be9c24b9cf6c?q=80&w=100&auto=format&fit=crop', badge: 'Producer' },
+        { name: 'Luna Ray', handle: '@lunaray', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop', badge: 'Producer' },
         { name: 'Kai Sterling', handle: '@kaisterling', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop', badge: 'Videographer' },
         { name: 'Maya Nova', handle: '@mayanova', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop', badge: 'Photographer' },
         { name: 'Eli Stone', handle: '@elistone', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop', badge: 'Composer' },
@@ -1235,7 +1248,8 @@
         const container = document.getElementById('collaboratorsList');
         container.innerHTML = collaborators.map(c => {
             return `<a href="/profile/${c.handle.replace('@', '')}" class="collaborator-item" onclick="event.preventDefault();showToast('Redirecting to ${c.name}\\'s profile', 'info')">
-                <img src="${c.avatar}" alt="${c.name}" class="collaborator-avatar">
+                <img src="${c.avatar}" alt="${c.name}" class="collaborator-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                <span class="collaborator-avatar-fallback" style="display:none;">${c.name.charAt(0)}</span>
                 <div class="collaborator-info">
                     <div class="collaborator-name">${c.name}</div>
                     <div class="collaborator-handle">${c.handle} <span class="collaborator-badge">${c.badge}</span></div>
@@ -1245,15 +1259,66 @@
         }).join('');
     }
 
-        const workCredits = {
-        default: [
-            { role: 'Primary Artist', name: 'NovaKai' },
-            { role: 'Producer', name: 'NovaKai' },
-            { role: 'Mixing Engineer', name: 'Kai Sterling' },
-            { role: 'Mastering Engineer', name: 'Eli Stone' },
-            { role: 'Artwork', name: 'Zara Blake' }
-        ]
+           const workCredits = {
+        p1: { type: 'Music Track', meta: [
+            { label: 'Title', value: 'Studio Console Geometry' },
+            { label: 'Producer', value: 'NovaKai' },
+            { label: 'Release Date', value: '2024-08-12' },
+            { label: 'Creators', value: 'NovaKai, Kai Sterling' },
+            { label: 'Genre', value: 'Electronic / Ambient' },
+            { label: 'Duration', value: '4:32' }
+        ]},
+        p2: { type: 'Photography', meta: [
+            { label: 'Title', value: 'Stage Flare Exposure' },
+            { label: 'Photographer', value: 'Maya Nova' },
+            { label: 'Release Date', value: '2024-11-03' },
+            { label: 'Creators', value: 'Maya Nova, NovaKai' },
+            { label: 'Genre', value: 'Concert Photography' },
+            { label: 'Format', value: 'RAW · 6000×4000' }
+        ]},
+        p3: { type: 'Music Track', meta: [
+            { label: 'Title', value: 'Vocal Isolation Profile' },
+            { label: 'Producer', value: 'NovaKai' },
+            { label: 'Release Date', value: '2023-05-21' },
+            { label: 'Creators', value: 'NovaKai' },
+            { label: 'Genre', value: 'R&B / Soul' },
+            { label: 'Duration', value: '3:48' }
+        ]},
+        p4: { type: 'Design', meta: [
+            { label: 'Title', value: 'Modular Synthesizer Grid' },
+            { label: 'Designer', value: 'Zara Blake' },
+            { label: 'Release Date', value: '2025-01-09' },
+            { label: 'Creators', value: 'Zara Blake, NovaKai' },
+            { label: 'Genre', value: 'Product Design' },
+            { label: 'Format', value: 'Vector · SVG' }
+        ]},
+        p5: { type: 'Photography', meta: [
+            { label: 'Title', value: 'Backstage Silhouette Study' },
+            { label: 'Photographer', value: 'Maya Nova' },
+            { label: 'Release Date', value: '2024-07-18' },
+            { label: 'Creators', value: 'Maya Nova' },
+            { label: 'Genre', value: 'Portrait Photography' },
+            { label: 'Format', value: 'RAW · 5000×3333' }
+        ]},
+        p6: { type: 'Design', meta: [
+            { label: 'Title', value: 'Acoustic Diffuser Shadows' },
+            { label: 'Designer', value: 'Zara Blake' },
+            { label: 'Release Date', value: '2023-10-30' },
+            { label: 'Creators', value: 'Zara Blake' },
+            { label: 'Genre', value: 'Interior / Acoustic' },
+            { label: 'Format', value: 'Vector · SVG' }
+        ]}
     };
+
+    function renderCredits(item) {
+        const c = workCredits[item.id];
+        if (!c) {
+            return `<h5>Credits</h5><div class="credits-row"><span class="credits-role">Details</span><span class="credits-name">Not available</span></div>`;
+        }
+        return `<h5>${c.type} · Credits</h5>` + c.meta.map(m =>
+            `<div class="credits-row"><span class="credits-role">${m.label}</span><span class="credits-name">${m.value}</span></div>`
+        ).join('');
+    }
 
     function renderPortfolioDisplay(category) {
         const grid = document.getElementById('portfolioGridDisplay');
@@ -1276,10 +1341,6 @@
         }
 
         grid.innerHTML = items.map(item => {
-            const credits = (workCredits[item.id] || workCredits.default);
-            const creditsRows = credits.map(c =>
-                `<div class="credits-row"><span class="credits-role">${c.role}</span><span class="credits-name">${c.name}</span></div>`
-            ).join('');
             const overlayButtons = `
                 <button onclick="event.stopPropagation();showToast('Playing: ${item.title}', 'info')" title="Play"><i class="fas fa-play"></i></button>
                 <button onclick="event.stopPropagation();openShareDialog('${item.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
@@ -1299,23 +1360,23 @@
                     </div>
                 </div>
                 <div class="credits-dropdown" id="credits-${item.id}">
-                    <h5>Credits</h5>
-                    ${creditsRows}
+                    ${renderCredits(item)}
                 </div>
             </div>`;
         }).join('');
     }
 
     function toggleWorkCredits(id, event) {
-        if (event) event.stopPropagation();
+        if (event) { event.stopPropagation(); event.preventDefault(); }
         const dd = document.getElementById('credits-' + id);
+        if (!dd) return;
         const open = dd.classList.contains('open');
         document.querySelectorAll('.credits-dropdown').forEach(d => d.classList.remove('open'));
         if (!open) dd.classList.add('open');
     }
 
     document.addEventListener('click', function (e) {
-        if (!e.target.closest('.portfolio-display-item')) {
+        if (!e.target.closest('.item-actions')) {
             document.querySelectorAll('.credits-dropdown').forEach(d => d.classList.remove('open'));
         }
     });
@@ -1419,7 +1480,7 @@
     });
     
         const similarProfiles = [
-        { name: 'Luna Ray', role: 'Producer · Songwriter', avatar: 'https://images.unsplash.com/photo-1494790108376-be9c24b9cf6c?q=80&w=100&auto=format&fit=crop' },
+        { name: 'Luna Ray', role: 'Producer · Songwriter', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop' },
         { name: 'Kai Sterling', role: 'Videographer · Editor', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop' },
         { name: 'Maya Nova', role: 'Photographer · Art Director', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop' },
         { name: 'Eli Stone', role: 'Composer · Sound Designer', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop' }
@@ -1430,10 +1491,12 @@
         if (!grid) return;
         grid.innerHTML = similarProfiles.map(p => `
             <div class="more-like-card" onclick="window.location.href='/profile/${p.name.toLowerCase().replace(/\s+/g, '')}'">
-                <img src="${p.avatar}" alt="${p.name}">
+                <img src="${p.avatar}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+<span class="more-like-avatar-fallback" style="display:none;">${p.name.charAt(0)}</span>
                 <div class="more-like-name">${p.name}</div>
                 <div class="more-like-role">${p.role}</div>
-                <button class="more-like-follow" onclick="event.stopPropagation();showToast('Following ${p.name}', 'success')">Follow</button>
+          <button class="more-like-follow" onclick="event.stopPropagation();window.location.href='/profile/${p.name.toLowerCase().replace(/\s+/g, '')}'">View</button>
+          
             </div>`).join('');
     }
 </script>
