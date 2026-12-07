@@ -333,6 +333,36 @@
         .request-dropdown-wrapper, .appreciate-dropdown-wrapper { position: relative; display: inline-block; }
         .request-dropdown-menu, .appreciate-dropdown-menu { display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 280px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); z-index: 200; padding: 6px 0; max-height: 400px; overflow-y: auto; }
         .request-dropdown-menu.open, .appreciate-dropdown-menu.open { display: block; }
+        .request-btn-wrapper { position: relative; }
+.appreciate-dropdown-wrapper { position: relative; }
+
+.credits-dropdown {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+    z-index: 300; padding: 12px 14px; display: none;
+}
+.credits-dropdown.open { display: block; }
+.credits-dropdown h5 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; }
+.credits-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 4px 0; border-bottom: 1px solid var(--border-light); }
+.credits-row:last-child { border-bottom: none; }
+.credits-role { color: var(--text-muted); }
+.credits-name { color: var(--text); font-weight: 600; text-align: right; }
+.portfolio-display-item { position: relative; }
+
+.more-like-this { margin-top: 32px; }
+.more-like-this h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: var(--text); }
+.more-like-this h3 i { color: var(--gold); }
+.more-like-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1024px) { .more-like-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px)  { .more-like-grid { grid-template-columns: 1fr; } }
+.more-like-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; text-align: center; transition: var(--transition); cursor: pointer; }
+.more-like-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow); }
+.more-like-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; border: 2px solid var(--border-light); }
+.more-like-name { font-weight: 600; font-size: 13px; color: var(--text); }
+.more-like-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.more-like-follow { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--gold); background: var(--gold-dim); border: 1px solid var(--gold-border); border-radius: 16px; padding: 4px 12px; cursor: pointer; transition: var(--transition); }
+.more-like-follow:hover { background: var(--gold); color: #000; }
         .request-dropdown-item, .appreciate-dropdown-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 16px; border: none; background: none; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); cursor: pointer; transition: var(--transition); text-align: left; }
         .request-dropdown-item:hover, .appreciate-dropdown-item:hover { background: var(--bg3); color: var(--gold); }
         .request-dropdown-item i, .appreciate-dropdown-item i { width: 20px; color: var(--text-muted); font-size: 14px; }
@@ -849,6 +879,10 @@
                     </div>
                 </div>
             </div>
+                        <div class="more-like-this">
+                <h3><i class="fas fa-users"></i> More Like This</h3>
+                <div class="more-like-grid" id="moreLikeGrid"></div>
+            </div>
         </div>
     </div>
 </div>
@@ -910,7 +944,7 @@
         menu.classList.toggle('open');
     }
     
-    document.addEventListener('click', function(e) {
+        document.addEventListener('click', function(e) {
         if (!e.target.closest('.dropdown-wrapper')) {
             document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('open'));
         }
@@ -1034,15 +1068,14 @@
     }
 
     // ─── DROPDOWNS ───
-    function toggleRequestDropdown(event) {
+        function toggleRequestDropdown(event) {
         if (event) event.stopPropagation();
         const menu = document.getElementById('requestDropdownMenu');
-        if (isRequestDropdownOpen) {
-            menu.classList.remove('open');
-            isRequestDropdownOpen = false;
-        } else {
-            document.getElementById('appreciateDropdownMenu').classList.remove('open');
-            isAppreciateDropdownOpen = false;
+        const open = menu.classList.contains('open');
+        document.querySelectorAll('.request-dropdown-menu, .appreciate-dropdown-menu').forEach(m => m.classList.remove('open'));
+        isRequestDropdownOpen = false;
+        isAppreciateDropdownOpen = false;
+        if (!open) {
             menu.classList.add('open');
             isRequestDropdownOpen = true;
         }
@@ -1084,15 +1117,19 @@
         }
     }
 
+        const requestTypes = [
+        'Booking', 'Endorsement Proposal', 'License Request',
+        'Collaboration Request', 'Interview Request', 'Feature Proposal',
+        'Creator Service Request', 'Creator Employment Offer', 'Certificate Verification Request'
+    ];
+
     function updateAppreciateDropdown() {
         const menu = document.getElementById('appreciateDropdownMenu');
-        const items = appreciateState === 'appreciate' ?
-            ['Appreciate Booking Approval', 'Appreciate Endorsement Proposal Approval', 'Appreciate Feature Proposal Approval'] :
-            ['Depreciate Booking Approval', 'Depreciate Endorsement Proposal Approval', 'Depreciate Feature Proposal Approval'];
-
-        menu.innerHTML = items.map(item => {
-            return `<button class="appreciate-dropdown-item" onclick="handleAppreciateItemClick('${item}')"><i class="fas fa-${appreciateState === 'appreciate' ? 'heart' : 'frown'}"></i> ${item}</button>`;
-        }).join('');
+        const verb = appreciateState === 'appreciate' ? 'Appreciate' : 'Depreciate';
+        const icon = appreciateState === 'appreciate' ? 'heart' : 'frown';
+        menu.innerHTML = requestTypes.map(t =>
+            `<button class="appreciate-dropdown-item" onclick="handleAppreciateItemClick('${verb} ${t}')"><i class="fas fa-${icon}"></i> ${verb} ${t}</button>`
+        ).join('');
     }
 
     function handleAppreciateItemClick(action) {
@@ -1208,11 +1245,21 @@
         }).join('');
     }
 
+        const workCredits = {
+        default: [
+            { role: 'Primary Artist', name: 'NovaKai' },
+            { role: 'Producer', name: 'NovaKai' },
+            { role: 'Mixing Engineer', name: 'Kai Sterling' },
+            { role: 'Mastering Engineer', name: 'Eli Stone' },
+            { role: 'Artwork', name: 'Zara Blake' }
+        ]
+    };
+
     function renderPortfolioDisplay(category) {
         const grid = document.getElementById('portfolioGridDisplay');
         const count = document.getElementById('portfolioItemCount');
         let items = portfolioItems[category === 'community' ? 'Community Works' : 'Portfolios'];
-        
+
         if (currentFilter && currentFilter !== 'all') {
             items = items.filter(item => item.category === currentFilter);
         }
@@ -1229,25 +1276,50 @@
         }
 
         grid.innerHTML = items.map(item => {
-            const actionButtons = `
-                <button onclick="event.stopPropagation();showToast('Playing: ${item.title}', 'info')" title="Play here"><i class="fas fa-play"></i></button>
-                <button onclick="event.stopPropagation();openShareDialog('${item.title}')" title="Share this work"><i class="fas fa-share-alt"></i></button>
-                <button onclick="event.stopPropagation();showToast('Saved: ${item.title}', 'success')" title="Save this work"><i class="fas fa-bookmark"></i></button>
-                <button onclick="event.stopPropagation();showToast('Reported: ${item.title}', 'info')" title="Report this work"><i class="fas fa-flag"></i></button>
+            const credits = (workCredits[item.id] || workCredits.default);
+            const creditsRows = credits.map(c =>
+                `<div class="credits-row"><span class="credits-role">${c.role}</span><span class="credits-name">${c.name}</span></div>`
+            ).join('');
+            const overlayButtons = `
+                <button onclick="event.stopPropagation();showToast('Playing: ${item.title}', 'info')" title="Play"><i class="fas fa-play"></i></button>
+                <button onclick="event.stopPropagation();openShareDialog('${item.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
+                <button onclick="event.stopPropagation();showToast('Saved: ${item.title}', 'success')" title="Save"><i class="fas fa-bookmark"></i></button>
+                <button onclick="event.stopPropagation();showToast('Reported: ${item.title}', 'info')" title="Report"><i class="fas fa-flag"></i></button>
             `;
-            return `<div class="portfolio-display-item">
+            return `<div class="portfolio-display-item" id="work-${item.id}">
                 <div class="item-thumb">
                     <img src="${item.image}" alt="${item.title}">
-                    <div class="item-overlay">${actionButtons}</div>
+                    <div class="item-overlay">${overlayButtons}</div>
                 </div>
                 <div class="item-info">
                     <span class="item-title">${item.title}</span>
-                    <div class="item-actions">${actionButtons}</div>
+                    <div class="item-actions">
+                        <button onclick="event.stopPropagation();window.location.href='studio.html'" title="Open in Studio"><i class="fas fa-sliders-h"></i></button>
+                        <button onclick="event.stopPropagation();toggleWorkCredits('${item.id}', event)" title="View Credits"><i class="fas fa-list-ul"></i></button>
+                    </div>
+                </div>
+                <div class="credits-dropdown" id="credits-${item.id}">
+                    <h5>Credits</h5>
+                    ${creditsRows}
                 </div>
             </div>`;
         }).join('');
     }
 
+    function toggleWorkCredits(id, event) {
+        if (event) event.stopPropagation();
+        const dd = document.getElementById('credits-' + id);
+        const open = dd.classList.contains('open');
+        document.querySelectorAll('.credits-dropdown').forEach(d => d.classList.remove('open'));
+        if (!open) dd.classList.add('open');
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.portfolio-display-item')) {
+            document.querySelectorAll('.credits-dropdown').forEach(d => d.classList.remove('open'));
+        }
+    });
+    
     function filterPortfolioWorks(filter) {
         currentFilter = filter;
         renderPortfolioDisplay(currentCategory);
@@ -1338,11 +1410,32 @@
     });
 
     // ─── INIT ───
-    document.addEventListener('DOMContentLoaded', () => {
+    
+        document.addEventListener('DOMContentLoaded', () => {
         renderCollaborators();
         renderPortfolioDisplay('assets');
+        renderMoreLikeThis();
         document.getElementById('portfolioSearchInput').addEventListener('input', runPortfolioSearch);
     });
+    
+        const similarProfiles = [
+        { name: 'Luna Ray', role: 'Producer · Songwriter', avatar: 'https://images.unsplash.com/photo-1494790108376-be9c24b9cf6c?q=80&w=100&auto=format&fit=crop' },
+        { name: 'Kai Sterling', role: 'Videographer · Editor', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop' },
+        { name: 'Maya Nova', role: 'Photographer · Art Director', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop' },
+        { name: 'Eli Stone', role: 'Composer · Sound Designer', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop' }
+    ];
+
+    function renderMoreLikeThis() {
+        const grid = document.getElementById('moreLikeGrid');
+        if (!grid) return;
+        grid.innerHTML = similarProfiles.map(p => `
+            <div class="more-like-card" onclick="window.location.href='/profile/${p.name.toLowerCase().replace(/\s+/g, '')}'">
+                <img src="${p.avatar}" alt="${p.name}">
+                <div class="more-like-name">${p.name}</div>
+                <div class="more-like-role">${p.role}</div>
+                <button class="more-like-follow" onclick="event.stopPropagation();showToast('Following ${p.name}', 'success')">Follow</button>
+            </div>`).join('');
+    }
 </script>
 </body>
 </html>
