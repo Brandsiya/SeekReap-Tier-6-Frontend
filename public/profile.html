@@ -174,14 +174,37 @@
         .section-content { display: none !important; }
         .section-content.active { display: block !important; }
         .content-overlay-zone { position: relative; }
-        .content-overlay-zone.has-active-card > .portfolio-display-section { display: none; }
+        .content-overlay-zone.has-active-card #portfolioGridDisplay,
+.content-overlay-zone.has-active-card .collaborators-sidebar { display: none; }
 
         .profile-layout-grid { margin-top: 24px; display: grid; grid-template-columns: 1.1fr 1.1fr; gap: 24px; align-items: start; }
         .main-lane { display: flex; flex-direction: column; gap: 24px; }
         .side-lane { display: flex; flex-direction: column; gap: 24px; }
+        .back-to-portfolio {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0 16px 0;
+    padding: 10px 16px;
+    background: var(--bg2);
+    border: 1px solid var(--gold-border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+}
+.back-to-portfolio:hover { background: var(--gold-dim); color: var(--gold); }
+.back-to-portfolio i { color: var(--gold); }
+.content-overlay-zone.has-active-card > .back-to-portfolio { display: inline-flex; }
 
         .profile-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); position: relative; }
-        .section-content.active { position: absolute; top: 0; left: 0; width: 100%; z-index: 50; box-shadow: var(--shadow-lg); }
+        .section-content.active { position: absolute; top: 56; left: 0; width: 100%; z-index: 50; box-shadow: var(--shadow-lg); }
         .card-close-btn { position: absolute; top: 12px; right: 12px; z-index: 5; background: var(--bg3); border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-dim); font-size: 14px; transition: var(--transition); }
         .card-close-btn:hover { background: var(--bg4); color: var(--text); }
         .profile-card-header { padding: 18px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
@@ -479,6 +502,27 @@
             .passport-header { flex-direction: column; align-items: flex-start; gap: 4px; }
             .toast { max-width: 280px; padding: 12px 16px; font-size: 12px; bottom: 16px; right: 16px; }
         }
+        .gig-meta { padding: 0 14px 14px 14px; }
+.interview-tag {
+    position: absolute; top: 8px; left: 8px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    background: rgba(0,0,0,0.7); color: var(--gold);
+    padding: 2px 8px; border-radius: 10px;
+    letter-spacing: 0.06em;
+}
+.schedule-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 16px; }
+.schedule-month { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-head { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); text-align: center; padding-bottom: 6px; }
+.cal-cell { min-height: 64px; background: var(--bg3); border: 1px solid var(--border-light); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.cal-empty { background: transparent; border: none; }
+.cal-daynum { font-size: 11px; font-weight: 700; color: var(--text-dim); }
+.cal-event { font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 4px; color: #000; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-event-gig { background: var(--gold); }
+.cal-event-studio { background: var(--blue); color: #fff; }
+.cal-event-meeting { background: var(--amber); }
+.cal-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; color: var(--text-muted); }
+.cal-legend > span { display: inline-flex; align-items: center; gap: 6px; }
     </style>
 </head>
 <body>
@@ -744,6 +788,9 @@
         </div>
 
         <div class="content-overlay-zone" id="contentOverlayZone">
+			            <button class="back-to-portfolio" onclick="closeSectionCard()">
+                <i class="fas fa-arrow-left"></i> Back to Portfolio
+            </button>
             <div class="portfolio-display-section" id="portfolioDisplaySection">
                 <div>
                     <div class="portfolio-header-row">
@@ -1047,6 +1094,136 @@
             { id: 'cw3', title: 'Heritage Day Mural Documentary', image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop', category: 'video' }
         ]
     };
+    
+        const gigEvents = [
+        { title: 'Afropunk Festival', venue: 'Cape Town Stadium', date: 'Sat 14 Mar 2026', status: 'Headliner', poster: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=400&auto=format&fit=crop' },
+        { title: 'Boiler Room Live', venue: 'Johannesburg CBD', date: 'Fri 03 Apr 2026', status: 'Confirmed', poster: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop' },
+        { title: 'Nova Dawn Album Launch', venue: 'Nova Studios, Cape Town', date: 'Sat 22 Nov 2026', status: 'Sold Out', poster: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=400&auto=format&fit=crop' }
+    ];
+
+    const interviewItems = [
+        { kind: 'video', title: 'Behind Nova Dawn — TV Interview', source: 'SABC 3', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop' },
+        { kind: 'audio', title: 'The Producer Podcast · Ep. 42', source: 'Apple Podcasts', thumb: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=400&auto=format&fit=crop' },
+        { kind: 'paper', title: 'Mail & Guardian — Profile Feature', source: 'Mail & Guardian', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop' },
+        { kind: 'video', title: 'Afropunk Backstage Film', source: 'YouTube', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop' },
+        { kind: 'audio', title: 'Radio 2000 — Morning Show', source: 'SABC Radio', thumb: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=400&auto=format&fit=crop' },
+        { kind: 'paper', title: 'The Star — Album Review', source: 'The Star', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop' }
+    ];
+
+    const communityItems = [
+        { type: 'video', title: 'Cape Flats Youth Beat Project', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop' },
+        { type: 'photo', title: 'Mural Restoration — Bo-Kaap', org: 'Cape Arts Trust', thumb: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop' },
+        { type: 'logo', title: 'Music For Change Initiative', org: 'Music For Change', thumb: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop' },
+        { type: 'photo', title: 'Community Radio Jingle Pack', org: 'Ubuntu FM', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop' },
+        { type: 'video', title: 'Heritage Day Documentary', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop' },
+        { type: 'logo', title: 'Youth Beat Program', org: 'Cape Music Trust', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop' }
+    ];
+
+    const scheduleEvents = [
+        { day: 3, type: 'gig',     label: 'Boiler Room Live' },
+        { day: 14, type: 'gig',    label: 'Afropunk Festival' },
+        { day: 18, type: 'studio', label: 'Studio Session' },
+        { day: 22, type: 'meeting',label: 'Label Sync' },
+        { day: 27, type: 'studio', label: 'Mixing Day' }
+    ];
+
+    function renderGigs() {
+        return gigEvents.map(e => `
+            <div class="portfolio-display-item gig-card">
+                <div class="item-thumb">
+                    <img src="${e.poster}" alt="${e.title}">
+                    <div class="item-overlay"><button onclick="event.stopPropagation();showToast('Opening event: ${e.title}', 'info')" title="Open"><i class="fas fa-ticket-alt"></i></button></div>
+                </div>
+                <div class="item-info">
+                    <span class="item-title">${e.title}</span>
+                </div>
+                <div class="gig-meta">
+                    <div class="credits-row"><span class="credits-role">Venue</span><span class="credits-name">${e.venue}</span></div>
+                    <div class="credits-row"><span class="credits-role">Date</span><span class="credits-name">${e.date}</span></div>
+                    <div class="credits-row"><span class="credits-role">Status</span><span class="credits-name">${e.status}</span></div>
+                </div>
+            </div>`).join('');
+    }
+
+    function renderInterviews() {
+        return interviewItems.map(e => {
+            const icon = e.kind === 'video' ? 'fa-play-circle' : e.kind === 'audio' ? 'fa-headphones' : 'fa-newspaper';
+            const tag  = e.kind === 'video' ? 'Video' : e.kind === 'audio' ? 'Audio' : 'Press';
+            return `
+            <div class="portfolio-display-item interview-card">
+                <div class="item-thumb">
+                    <img src="${e.thumb}" alt="${e.title}">
+                    <div class="item-overlay">
+                        <button onclick="event.stopPropagation();showToast('${tag}: ${e.title}', 'info')" title="Open"><i class="fas ${icon}"></i></button>
+                    </div>
+                    <span class="interview-tag">${tag}</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-title">${e.title}</span>
+                </div>
+                <div class="gig-meta">
+                    <div class="credits-row"><span class="credits-role">Source</span><span class="credits-name">${e.source}</span></div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function renderCommunity() {
+        return communityItems.map(e => {
+            const icon = e.type === 'video' ? 'fa-play-circle' : e.type === 'photo' ? 'fa-camera' : 'fa-building';
+            const tag  = e.type === 'video' ? 'Video' : e.type === 'photo' ? 'Photo' : 'Organization';
+            return `
+            <div class="portfolio-display-item community-card">
+                <div class="item-thumb">
+                    <img src="${e.thumb}" alt="${e.title}">
+                    <div class="item-overlay">
+                        <button onclick="event.stopPropagation();showToast('${tag}: ${e.title}', 'info')" title="Open"><i class="fas ${icon}"></i></button>
+                    </div>
+                    <span class="interview-tag">${tag}</span>
+                </div>
+                <div class="item-info">
+                    <span class="item-title">${e.title}</span>
+                </div>
+                <div class="gig-meta">
+                    <div class="credits-row"><span class="credits-role">Organization</span><span class="credits-name">${e.org}</span></div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function renderSchedule() {
+        const now = new Date();
+        const monthName = now.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+        const first = new Date(now.getFullYear(), now.getMonth(), 1);
+        const startDay = first.getDay();
+        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const byDay = {};
+        scheduleEvents.forEach(e => { (byDay[e.day] = byDay[e.day] || []).push(e); });
+
+        let cells = '';
+        for (let i = 0; i < startDay; i++) cells += '<div class="cal-cell cal-empty"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+            const evs = byDay[d] || [];
+            const evHtml = evs.map(e =>
+                `<span class="cal-event cal-event-${e.type}" title="${e.label}">${e.label}</span>`
+            ).join('');
+            cells += `<div class="cal-cell"><div class="cal-daynum">${d}</div>${evHtml}</div>`;
+        }
+
+        return `
+            <div class="schedule-wrap">
+                <div class="schedule-month">${monthName}</div>
+                <div class="cal-grid">
+                    ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-head">${d}</div>`).join('')}
+                    ${cells}
+                </div>
+                <div class="cal-legend">
+                    <span><span class="cal-event cal-event-gig">Gig</span> Performance</span>
+                    <span><span class="cal-event cal-event-studio">Studio</span> Studio session</span>
+                    <span><span class="cal-event cal-event-meeting">Meeting</span> Business</span>
+                </div>
+            </div>`;
+    }
 
     // ─── INTERACTIONS ───
     function toggleSectionTab(btn, sectionId) {
@@ -1320,10 +1497,32 @@
         ).join('');
     }
 
-    function renderPortfolioDisplay(category) {
+        function renderPortfolioDisplay(category) {
         const grid = document.getElementById('portfolioGridDisplay');
         const count = document.getElementById('portfolioItemCount');
-        let items = portfolioItems[category === 'community' ? 'Community Works' : 'Portfolios'];
+
+        if (category === 'gigs') {
+            grid.innerHTML = renderGigs();
+            count.textContent = gigEvents.length;
+            return;
+        }
+        if (category === 'interviews') {
+            grid.innerHTML = renderInterviews();
+            count.textContent = interviewItems.length;
+            return;
+        }
+        if (category === 'community') {
+            grid.innerHTML = renderCommunity();
+            count.textContent = communityItems.length;
+            return;
+        }
+        if (category === 'schedule') {
+            grid.innerHTML = renderSchedule();
+            count.textContent = scheduleEvents.length;
+            return;
+        }
+
+        let items = portfolioItems['Portfolios'];
 
         if (currentFilter && currentFilter !== 'all') {
             items = items.filter(item => item.category === currentFilter);
