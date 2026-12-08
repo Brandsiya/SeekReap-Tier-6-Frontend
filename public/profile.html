@@ -442,6 +442,30 @@
 .more-like-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 .more-like-follow { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--gold); background: var(--gold-dim); border: 1px solid var(--gold-border); border-radius: 16px; padding: 4px 12px; cursor: pointer; transition: var(--transition); }
 .more-like-follow:hover { background: var(--gold); color: #000; }
+       
+       .view-more-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px 14px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+.view-more-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-dim);
+}
+.view-more-btn i { font-size: 10px; margin-left: 4px; }
+       
         .request-dropdown-item, .appreciate-dropdown-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 16px; border: none; background: none; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); cursor: pointer; transition: var(--transition); text-align: left; }
         .request-dropdown-item:hover, .appreciate-dropdown-item:hover { background: var(--bg3); color: var(--gold); }
         .request-dropdown-item i, .appreciate-dropdown-item i { width: 20px; color: var(--text-muted); font-size: 14px; }
@@ -901,23 +925,126 @@
                         </div>
                     </div>
 
-                    <div class="profile-layout-grid">
+                                        <div class="profile-layout-grid">
                         <div class="main-lane">
-                            <div class="profile-card section-content" id="section-biography">...</div>
-                            <div class="profile-card section-content" id="section-identity-record">...</div>
-                            <div class="profile-card section-content" id="section-accomplishments">...</div>
-                            <div class="profile-card section-content" id="section-professional-history">...</div>
-                        </div>
-                        <div class="side-lane">
-                            <div class="profile-card section-content" id="section-passports">...</div>
-                            <div class="profile-card section-content" id="section-roles">...</div>
-                            <div class="profile-card section-content" id="section-networks">...</div>
-                        </div>
-                    </div>
+                            <div class="profile-card section-content" id="section-biography">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-align-left" style="color:var(--text-dim);"></i> Biography</h3></div>
+                                <div class="profile-card-body">
+                                    <div class="bio-location-line"><i class="fas fa-map-pin" style="color:var(--gold);margin-right:8px;"></i> Lives in <span id="profileLocationText">South Africa • Western Cape • Cape Town</span></div>
+                                    <div class="bio-text" id="profileBioText">Award-winning music producer and composer with 10+ years of experience creating genre-defying electronic music. Collaborated with artists across Africa, Europe, and the Americas.</div>
+                                </div>
+                            </div>
 
-                    <div class="more-like-this">
+                            <div class="profile-card section-content" id="section-identity-record">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-id-card" style="color:var(--text-dim);"></i> Identity Record</h3></div>
+                                <div class="profile-card-body" id="identityContainer">
+                                    <div class="identity-category">
+                                        <div class="cat-title"><i class="fas fa-user-shield"></i> Personal Details</div>
+                                        <div class="identity-field"><span class="ilabel">SeekReap ID</span><span class="ivalue mono">SR-2026-MR9KZW0B</span></div>
+                                        <div class="identity-field"><span class="ilabel">Legal Full Name</span><span class="ivalue">John David Smith</span></div>
+                                        <div class="identity-field"><span class="ilabel">Title</span><span class="ivalue">Mr</span></div>
+                                        <div class="identity-field"><span class="ilabel">Gender</span><span class="ivalue">Male</span></div>
+                                        <div class="identity-field"><span class="ilabel">Date of Birth</span><span class="ivalue">1990-01-15</span></div>
+                                        <div class="identity-field"><span class="ilabel">Pronouns</span><span class="ivalue">He/Him</span></div>
+                                        <div class="identity-field"><span class="ilabel">Country Code</span><span class="ivalue">ZA</span></div>
+                                    </div>
+                                    <div class="identity-category">
+                                        <div class="cat-title"><i class="fas fa-paint-brush"></i> Creative Details</div>
+                                        <div class="identity-field"><span class="ilabel">Display Name</span><span class="ivalue">NovaKai</span></div>
+                                        <div class="identity-field"><span class="ilabel">Artistic Name</span><span class="ivalue">NovaKai</span></div>
+                                        <div class="identity-field"><span class="ilabel">Location</span><span class="ivalue">South Africa</span></div>
+                                        <div class="identity-field"><span class="ilabel">City</span><span class="ivalue">Cape Town</span></div>
+                                        <div class="identity-field"><span class="ilabel">Company</span><span class="ivalue">Nova Studios</span></div>
+                                    </div>
+                                    <div class="identity-category">
+                                        <div class="cat-title"><i class="fas fa-envelope-open-text"></i> Contact Details</div>
+                                        <div class="identity-field"><span class="ilabel">Recovery Email</span><span class="ivalue"><a href="mailto:nova@seekreap.io">nova@seekreap.io</a></span></div>
+                                        <div class="identity-field"><span class="ilabel">Primary Phone</span><span class="ivalue"><a href="tel:+27821234567">+27 82 123 4567</a></span></div>
+                                        <div class="identity-field"><span class="ilabel">Contact Preference</span><span class="ivalue">email</span></div>
+                                        <div class="identity-field"><span class="ilabel">Preferred Language</span><span class="ivalue">en</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-card section-content" id="section-accomplishments">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-trophy" style="color:var(--gold);"></i> Career Accomplishments</h3></div>
+                                <div class="profile-card-body">
+                                    <div class="achievements-grid" id="achievementsList">
+                                        <div class="achievement-card"><div class="ach-icon"><i class="fas fa-trophy"></i></div><div class="ach-details"><div class="ach-category">Award</div><div class="ach-title">2x South African Music Award Winner</div></div><div class="ach-date">2023, 2025</div></div>
+                                        <div class="achievement-card"><div class="ach-icon"><i class="fas fa-globe-africa"></i></div><div class="ach-details"><div class="ach-category">Festival</div><div class="ach-title">Featured artist at Afropunk Festival 2025</div></div><div class="ach-date">2025</div></div>
+                                        <div class="achievement-card"><div class="ach-icon"><i class="fas fa-compact-disc"></i></div><div class="ach-details"><div class="ach-category">Release</div><div class="ach-title">Album "Nova Dawn" — 5M+ streams</div></div><div class="ach-date">2024</div></div>
+                                        <div class="achievement-card"><div class="ach-icon"><i class="fas fa-star"></i></div><div class="ach-details"><div class="ach-category">Collaboration</div><div class="ach-title">Collaborated with 15+ international artists</div></div><div class="ach-date">2016—Present</div></div>
+                                        <div class="achievement-card"><div class="ach-icon"><i class="fas fa-certificate"></i></div><div class="ach-details"><div class="ach-category">Credentials</div><div class="ach-title">311+ verified certificates issued</div></div><div class="ach-date">2020—Present</div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-card section-content" id="section-professional-history">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-briefcase" style="color:var(--text-dim);"></i> Professional History</h3></div>
+                                <div class="profile-card-body" id="employmentContainer">
+                                    <div class="employment-list">
+                                        <div class="employment-item"><div class="org-icon"><i class="fas fa-building"></i></div><div class="org-details"><div class="org-name">Nova Studios</div><div class="job-title">Creative Director & Lead Producer</div><div class="org-meta"><span><i class="far fa-calendar"></i> Jan 2020 — Present</span><span class="current-badge"><i class="fas fa-check-circle"></i> Current</span><span><i class="fas fa-clock"></i> Full-time</span></div><div class="org-description">Leading music production and creative strategy.</div><div class="org-website"><a href="https://novastudios.co.za" target="_blank"><i class="fas fa-globe"></i> novastudios.co.za</a></div></div></div>
+                                        <div class="employment-item"><div class="org-icon"><i class="fas fa-music"></i></div><div class="org-details"><div class="org-name">AfroSonic Records</div><div class="job-title">Senior Music Producer</div><div class="org-meta"><span><i class="far fa-calendar"></i> Jun 2018 — Dec 2019</span><span><i class="fas fa-clock"></i> Contract</span></div><div class="org-description">Produced tracks for emerging African artists.</div><div class="org-website"><a href="https://afrosonic.com" target="_blank"><i class="fas fa-globe"></i> afrosonic.com</a></div></div></div>
+                                        <div class="employment-item"><div class="org-icon"><i class="fas fa-graduation-cap"></i></div><div class="org-details"><div class="org-name">Cape Town Music Institute</div><div class="job-title">Guest Lecturer — Music Production</div><div class="org-meta"><span><i class="far fa-calendar"></i> Sep 2022 — Present</span><span class="current-badge"><i class="fas fa-check-circle"></i> Current</span><span><i class="fas fa-clock"></i> Part-time</span></div><div class="org-description">Teaching music production techniques.</div><div class="org-website"><a href="https://ctmi.edu.za" target="_blank"><i class="fas fa-globe"></i> ctmi.edu.za</a></div></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="side-lane">
+                            <div class="profile-card section-content" id="section-passports">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-fingerprint" style="color:var(--gold);"></i> Identity Passports</h3></div>
+                                <div class="profile-card-body" id="identifiersContainer">
+                                    <div class="identifiers-layout">
+                                        <div class="identifier-group"><div class="identifier-group-name">Creative Identity</div><div class="identifier-cards">
+                                            <div class="passport-card"><div class="passport-header"><div class="passport-meta"><span class="passport-type">ISNI</span><span class="passport-full-name">International Standard Name Identifier</span></div><span class="passport-status status-verified"><i class="fas fa-check-circle"></i> Active</span></div><div class="passport-value-container"><span class="passport-value">0000-0001-2345-6789</span><button class="passport-copy-btn" onclick="copyToClipboard('0000-0001-2345-6789')"><i class="far fa-copy"></i></button></div><div class="passport-details"><div class="passport-detail-item"><span class="p-label">Purpose</span><span class="p-val">Global creator identity</span></div><div class="passport-detail-item"><span class="p-label">Issued By</span><span class="p-val">ISNI International</span></div><div class="passport-detail-item"><span class="p-label">Issued Date</span><span class="p-val">2026-03-11</span></div></div><div class="passport-ecosystem"><span class="ecosystem-label">Verified Uses</span><div class="ecosystem-tags"><span class="eco-tag">✓ Libraries</span><span class="eco-tag">✓ Publishers</span><span class="eco-tag">✓ Music databases</span></div></div><div class="passport-actions"><button class="passport-btn p-btn-secondary" onclick="copyToClipboard('0000-0001-2345-6789')">Copy Code</button><button class="passport-btn p-btn-primary" onclick="showToast('Opening registry for ISNI', 'info')">View Registry <i class="fas fa-external-link-alt"></i></button></div></div>
+                                        </div></div>
+                                        <div class="identifier-group"><div class="identifier-group-name">Music Rights</div><div class="identifier-cards">
+                                            <div class="passport-card"><div class="passport-header"><div class="passport-meta"><span class="passport-type">IPI</span><span class="passport-full-name">Interested Parties Information Name Number</span></div><span class="passport-status status-verified"><i class="fas fa-check-circle"></i> Active</span></div><div class="passport-value-container"><span class="passport-value">00123456789</span><button class="passport-copy-btn" onclick="copyToClipboard('00123456789')"><i class="far fa-copy"></i></button></div><div class="passport-details"><div class="passport-detail-item"><span class="p-label">Purpose</span><span class="p-val">Rightsholder identification</span></div><div class="passport-detail-item"><span class="p-label">Issued By</span><span class="p-val">SAMRO / CISAC</span></div><div class="passport-detail-item"><span class="p-label">Issued Date</span><span class="p-val">2025-09-18</span></div></div><div class="passport-ecosystem"><span class="ecosystem-label">Verified Uses</span><div class="ecosystem-tags"><span class="eco-tag">✓ CMOs</span><span class="eco-tag">✓ Publishers</span><span class="eco-tag">✓ DSP administration</span></div></div><div class="passport-actions"><button class="passport-btn p-btn-secondary" onclick="copyToClipboard('00123456789')">Copy Code</button><button class="passport-btn p-btn-primary" onclick="showToast('Opening registry for IPI', 'info')">View Registry <i class="fas fa-external-link-alt"></i></button></div></div>
+                                        </div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-card section-content" id="section-roles">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-user-tag" style="color:var(--gold);"></i> Artistic Footprint & Roles</h3></div>
+                                <div class="profile-card-body">
+                                    <div class="roles-ecosystem" id="rolesContainer">
+                                        <div class="role-card"><div class="role-header"><div><span class="role-title">Producer</span><div class="role-proficiency"><span class="role-stars">★★★★★</span><span>Level 5/5</span></div></div><span class="role-badge role-primary">Primary Role</span></div><div class="role-stats-grid"><div class="role-stat"><div class="role-stat-val">143</div><div class="role-stat-lbl">Works</div></div><div class="role-stat"><div class="role-stat-val">52</div><div class="role-stat-lbl">Collabs</div></div><div class="role-stat"><div class="role-stat-val">18</div><div class="role-stat-lbl">Active</div></div></div><div class="role-details-list"><div class="role-detail-row"><span class="r-lbl">Years Active:</span><span class="r-val">2016—Present</span></div><div class="role-detail-row"><span class="r-lbl">Key Expertise:</span><span class="r-val">Music Production, Mixing, Mastering</span></div><div class="role-detail-row"><span class="r-lbl">Industries:</span><span class="r-val">Music, Film, Gaming</span></div></div></div>
+                                        <div class="role-card"><div class="role-header"><div><span class="role-title">Composer</span><div class="role-proficiency"><span class="role-stars">★★★★☆</span><span>Level 4/5</span></div></div><span class="role-badge role-secondary">Secondary Role</span></div><div class="role-stats-grid"><div class="role-stat"><div class="role-stat-val">89</div><div class="role-stat-lbl">Works</div></div><div class="role-stat"><div class="role-stat-val">21</div><div class="role-stat-lbl">Collabs</div></div><div class="role-stat"><div class="role-stat-val">4</div><div class="role-stat-lbl">Active</div></div></div><div class="role-details-list"><div class="role-detail-row"><span class="r-lbl">Years Active:</span><span class="r-val">2014—Present</span></div><div class="role-detail-row"><span class="r-lbl">Key Expertise:</span><span class="r-val">Orchestral Arranging, Film Scoring</span></div><div class="role-detail-row"><span class="r-lbl">Industries:</span><span class="r-val">Film, Theatre</span></div></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-card section-content" id="section-networks">
+                                <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
+                                <div class="profile-card-header"><h3><i class="fas fa-share-alt" style="color:var(--info);"></i> Linked Networks</h3></div>
+                                <div class="profile-card-body" id="networksContainer">
+                                    <div class="social-links">
+                                        <a href="https://novakai.com" target="_blank" class="social-link"><span><i class="fas fa-globe" style="margin-right:8px;color:var(--gold);"></i> Official Website</span><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="https://github.com/novakai" target="_blank" class="social-link"><span><i class="fab fa-github" style="margin-right:8px;color:var(--text-dim);"></i> GitHub</span><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="https://instagram.com/novakai" target="_blank" class="social-link"><span><i class="fab fa-instagram" style="margin-right:8px;color:var(--text-dim);"></i> Instagram</span><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="https://x.com/novakai" target="_blank" class="social-link"><span><i class="fab fa-x-twitter" style="margin-right:8px;color:var(--text-dim);"></i> X</span><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="https://youtube.com/@novakai" target="_blank" class="social-link"><span><i class="fab fa-youtube" style="margin-right:8px;color:var(--text-dim);"></i> YouTube</span><i class="fas fa-external-link-alt"></i></a>
+                                        <a href="https://linkedin.com/in/novakai" target="_blank" class="social-link"><span><i class="fab fa-linkedin" style="margin-right:8px;color:var(--text-dim);"></i> LinkedIn</span><i class="fas fa-external-link-alt"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                        </div>
+
+                               <div class="more-like-this">
                         <h3><i class="fas fa-users"></i> More Like This</h3>
                         <div class="more-like-grid" id="moreLikeGrid"></div>
+                        <button class="view-more-btn" onclick="showToast('Loading more similar profiles...', 'info')">
+                            View more <i class="fas fa-arrow-right"></i>
+                        </button>
                     </div>
 
                 </div>
@@ -925,10 +1052,15 @@
                 <aside class="collaborators-sidebar">
                     <h4><i class="fas fa-handshake"></i> Collaborators</h4>
                     <div id="collaboratorsList"></div>
+                    <button class="view-more-btn" onclick="showToast('Loading more collaborators...', 'info')">
+                        View more <i class="fas fa-arrow-right"></i>
+                    </button>
                 </aside>
+
             </div>
         </div>
-     </div>
+    </div>
+</div>
 
 <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
 
@@ -1542,7 +1674,7 @@
             const overlayButtons = `
                                  <button onclick="event.stopPropagation();playWorkById('${item.id}')" title="Play"><i class="fas fa-play"></i></button>
                 <button onclick="event.stopPropagation();openShareDialog('${item.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
-                <button onclick="event.stopPropagation();showToast('Saved: ${item.title}', 'success')" title="Save"><i class="fas fa-bookmark"></i></button>
+                                <button onclick="event.stopPropagation();saveWorkToDashboard('${item.id}', '${item.title}')" title="Save to my dashboard"><i class="fas fa-bookmark"></i></button>
                 <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
             `;
             return `<div class="portfolio-display-item" id="work-${item.id}">
@@ -1610,6 +1742,20 @@
         if (nowPlayingTimer) { clearInterval(nowPlayingTimer); nowPlayingTimer = null; }
         nowPlayingIsPlaying = false;
         nowPlayingProgress = 0;
+    }
+    
+        // ─── SAVE WORK ───
+    // Records this work into the *viewer's* saved-works collection.
+    // Saved works are user-scoped, not profile-scoped — they are NEVER
+    // displayed on this public profile. Only user_dashboard.html reads
+    // and renders the current user's saved collection.
+    //
+    // BACKEND TODO: POST /api/users/me/saved-works
+    //   body: { workId, workOwnerId, savedAt: new Date().toISOString() }
+    // GET endpoint for dashboard: GET /api/users/me/saved-works
+    //   → [{ workId, owner, savedAt, workMetadata }]
+    function saveWorkToDashboard(workId, workTitle) {
+        showToast('Saved to your dashboard: ' + workTitle, 'success');
     }
 
         function toggleWorkCredits(id, event) {
