@@ -174,8 +174,19 @@
         .section-content { display: none !important; }
         .section-content.active { display: block !important; }
         .content-overlay-zone { position: relative; }
-        .content-overlay-zone.has-active-card #portfolioGridDisplay,
-.content-overlay-zone.has-active-card .collaborators-sidebar { display: none; }
+        .content-overlay-zone.has-active-card #portfolioGridDisplay { display: none; }
+        
+        .zone-layout {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 24px;
+    align-items: start;
+}
+.zone-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+@media (max-width: 1024px) {
+    .zone-layout { grid-template-columns: 1fr; }
+    .collaborators-sidebar { order: -1; }
+}
 
         .profile-layout-grid { margin-top: 24px; display: grid; grid-template-columns: 1.1fr 1.1fr; gap: 24px; align-items: start; }
         .main-lane { display: flex; flex-direction: column; gap: 24px; }
@@ -204,14 +215,14 @@
 .content-overlay-zone.has-active-card > .back-to-portfolio { display: inline-flex; }
 
         .profile-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); position: relative; }
-        .section-content.active { position: absolute; top: 56; left: 0; width: 100%; z-index: 50; box-shadow: var(--shadow-lg); }
+         .section-content.active { position: static; width: 100%; z-index: 1; box-shadow: var(--shadow-lg); margin-bottom: 24px; }
         .card-close-btn { position: absolute; top: 12px; right: 12px; z-index: 5; background: var(--bg3); border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-dim); font-size: 14px; transition: var(--transition); }
         .card-close-btn:hover { background: var(--bg4); color: var(--text); }
         .profile-card-header { padding: 18px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
         .profile-card-header h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em; color: var(--text); }
         .profile-card-body { padding: 24px; }
 
-        .portfolio-display-section { margin-bottom: 24px; display: grid; grid-template-columns: 1fr 280px; gap: 24px; align-items: start; }
+        .portfolio-display-section { margin-bottom: 0; display: block; }
         .portfolio-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
         .portfolio-heading { font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
         .portfolio-heading i { color: var(--gold); }
@@ -225,6 +236,35 @@
         .portfolio-filter-wrapper { display: flex; align-items: center; gap: 12px; }
         .portfolio-filter-select { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text-dim); cursor: pointer; transition: var(--transition); height: 30px; }
         .portfolio-filter-select:focus { outline: none; border-color: var(--gold); }
+        
+        .privacy-toggle {
+    display: none;
+    align-items: center;
+    gap: 2px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px;
+    height: 30px;
+}
+.privacy-toggle.visible { display: inline-flex; }
+.privacy-toggle button {
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 4px 10px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.privacy-toggle button.active { background: var(--gold); color: #000; }
+.privacy-toggle button i { font-size: 10px; }
 
         .portfolio-category-tabs { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 2px; }
         .portfolio-category-tabs::-webkit-scrollbar { display: none; }
@@ -234,7 +274,9 @@
 
         .portfolio-grid-display { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .portfolio-display-item { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; transition: var(--transition); box-shadow: var(--shadow); }
-        .portfolio-display-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--gold); }
+         .portfolio-display-item:hover { box-shadow: var(--shadow-lg); border-color: var(--gold); }
+.portfolio-display-item .item-thumb { transition: transform var(--transition); }
+.portfolio-display-item:hover .item-thumb { transform: translateY(-3px); }
         .portfolio-display-item .item-thumb { position: relative; aspect-ratio: 16/10; background: #1a1a1a; overflow: hidden; }
         .portfolio-display-item .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
         .portfolio-display-item .item-thumb .item-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; gap: 12px; opacity: 0; transition: var(--transition); }
@@ -384,7 +426,8 @@
 .credits-row:last-child { border-bottom: none; }
 .credits-role { color: var(--text-muted); }
 .credits-name { color: var(--text); font-weight: 600; text-align: right; }
-.portfolio-display-item { position: relative; overflow: visible !important; }
+ .portfolio-display-item { position: relative; overflow: visible !important; }
+.portfolio-display-item:has(.credits-dropdown.open) { z-index: 3; }
 
 .more-like-this { margin-top: 32px; }
 .more-like-this h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: var(--text); }
@@ -440,6 +483,34 @@
         .scroll-top-btn.visible { display: flex; }
 
         .toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg2); border-left: 4px solid var(--gold); padding: 16px 24px; border-radius: var(--radius-sm); font-size: 13px; z-index: 1100; box-shadow: var(--shadow-lg); animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1); max-width: 350px; transition: opacity 0.3s ease; color: var(--text); display: flex; align-items: center; gap: 10px; }
+        .now-playing {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: var(--bg2);
+    border-top: 1px solid var(--gold-border);
+    padding: 12px 24px;
+    display: none;
+    align-items: center;
+    gap: 16px;
+    z-index: 1200;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.4);
+}
+.now-playing.visible { display: flex; }
+.now-playing img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.now-playing-info { flex: 1; min-width: 0; }
+.now-playing-title { font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.now-playing-sub { font-size: 11px; color: var(--text-muted); }
+.now-playing-progress { flex: 2; height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; max-width: 300px; }
+.now-playing-progress > div { height: 100%; background: var(--gold); width: 0; transition: width 0.5s linear; }
+.now-playing-controls { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.now-playing-controls button { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 16px; padding: 6px 10px; border-radius: 6px; transition: var(--transition); }
+.now-playing-controls button:hover { background: var(--bg3); color: var(--gold); }
+.now-playing-controls button.primary { background: var(--gold); color: #000; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.now-playing-controls button.primary:hover { background: var(--gold-light); }
+@media (max-width: 768px) {
+    .now-playing { padding: 10px 12px; gap: 10px; }
+    .now-playing-progress { display: none; }
+}
         @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
         /* ─── RESPONSIVE ─── */
@@ -787,165 +858,77 @@
             <button class="section-tab" data-section="networks" onclick="toggleSectionTab(this, 'networks')"><i class="fas fa-share-alt"></i> Networks</button>
         </div>
 
-        <div class="content-overlay-zone" id="contentOverlayZone">
-			            <button class="back-to-portfolio" onclick="closeSectionCard()">
+                <div class="content-overlay-zone" id="contentOverlayZone">
+            <button class="back-to-portfolio" onclick="closeSectionCard()">
                 <i class="fas fa-arrow-left"></i> Back to Portfolio
             </button>
-            <div class="portfolio-display-section" id="portfolioDisplaySection">
-                <div>
-                    <div class="portfolio-header-row">
-                        <h3 class="portfolio-heading"><i class="fas fa-folder-open"></i> <span id="portfolioDisplayTitle">Portfolios</span></h3>
-                        <div class="portfolio-search">
-                            <input type="text" id="portfolioSearchInput" placeholder="Search assets..." aria-label="Search portfolio" onkeydown="if (event.key === 'Enter') { runPortfolioSearch(); }">
-                            <button class="portfolio-search-btn" onclick="runPortfolioSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
-                        </div>
-                        <div class="portfolio-filter-wrapper">
-                            <span class="portfolio-count"><span id="portfolioItemCount">0</span> <span id="portfolioCountLabel">works</span></span>
-                            <select class="portfolio-filter-select" id="portfolioFilter" onchange="filterPortfolioWorks(this.value)">
-                                <option value="all">All Works</option>
-                                <option value="music">Music</option>
-                                <option value="video">Video</option>
-                                <option value="photo">Photography</option>
-                                <option value="design">Design</option>
-                                <option value="writing">Writing</option>
-                            </select>
+
+            <div class="zone-layout">
+                <div class="zone-main">
+
+                    <div class="portfolio-display-section" id="portfolioDisplaySection">
+                        <div>
+                            <div class="portfolio-header-row">
+                                <h3 class="portfolio-heading"><i class="fas fa-folder-open"></i> <span id="portfolioDisplayTitle">Portfolios</span></h3>
+                                <div class="portfolio-search">
+                                    <input type="text" id="portfolioSearchInput" placeholder="Search assets..." aria-label="Search portfolio" onkeydown="if (event.key === 'Enter') { runPortfolioSearch(); }">
+                                    <button class="portfolio-search-btn" onclick="runPortfolioSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
+                                </div>
+                                <div class="portfolio-filter-wrapper">
+                                    <span class="portfolio-count"><span id="portfolioItemCount">0</span> <span id="portfolioCountLabel">works</span></span>
+                                    <div class="privacy-toggle" id="privacyToggle">
+                                        <button data-privacy="public" class="active" onclick="setPrivacy('public')"><i class="fas fa-globe"></i> Public</button>
+                                        <button data-privacy="private" onclick="setPrivacy('private')"><i class="fas fa-lock"></i> Private</button>
+                                    </div>
+                                    <select class="portfolio-filter-select" id="portfolioFilter" onchange="filterPortfolioWorks(this.value)">
+                                        <option value="all">All Works</option>
+                                        <option value="music">Music</option>
+                                        <option value="video">Video</option>
+                                        <option value="photo">Photography</option>
+                                        <option value="design">Design</option>
+                                        <option value="writing">Writing</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="portfolio-category-tabs" id="portfolioCategoryTabs" role="group" aria-label="Portfolio categories">
+                                <button class="portfolio-category-tab active" data-category="assets" aria-pressed="true" onclick="setPortfolioCategory('assets')"><i class="fas fa-cube"></i> Assets</button>
+                                <button class="portfolio-category-tab" data-category="gigs" aria-pressed="false" onclick="setPortfolioCategory('gigs')"><i class="fas fa-microphone-alt"></i> Gigs</button>
+                                <button class="portfolio-category-tab" data-category="interviews" aria-pressed="false" onclick="setPortfolioCategory('interviews')"><i class="fas fa-comments"></i> Interviews</button>
+                                <button class="portfolio-category-tab" data-category="community" aria-pressed="false" onclick="setPortfolioCategory('community')"><i class="fas fa-users"></i> Community Works</button>
+                                <button class="portfolio-category-tab" data-category="schedule" aria-pressed="false" onclick="setPortfolioCategory('schedule')"><i class="fas fa-calendar-alt"></i> Schedule</button>
+                            </div>
+                            <div class="portfolio-grid-display" id="portfolioGridDisplay"></div>
                         </div>
                     </div>
-                    <div class="portfolio-category-tabs" id="portfolioCategoryTabs" role="group" aria-label="Portfolio categories">
-                        <button class="portfolio-category-tab active" data-category="assets" aria-pressed="true" onclick="setPortfolioCategory('assets')"><i class="fas fa-cube"></i> Assets</button>
-                        <button class="portfolio-category-tab" data-category="gigs" aria-pressed="false" onclick="setPortfolioCategory('gigs')"><i class="fas fa-microphone-alt"></i> Gigs</button>
-                        <button class="portfolio-category-tab" data-category="interviews" aria-pressed="false" onclick="setPortfolioCategory('interviews')"><i class="fas fa-comments"></i> Interviews</button>
-                        <button class="portfolio-category-tab" data-category="community" aria-pressed="false" onclick="setPortfolioCategory('community')"><i class="fas fa-users"></i> Community Works</button>
-                        <button class="portfolio-category-tab" data-category="schedule" aria-pressed="false" onclick="setPortfolioCategory('schedule')"><i class="fas fa-calendar-alt"></i> Schedule</button>
+
+                    <div class="profile-layout-grid">
+                        <div class="main-lane">
+                            <div class="profile-card section-content" id="section-biography">...</div>
+                            <div class="profile-card section-content" id="section-identity-record">...</div>
+                            <div class="profile-card section-content" id="section-accomplishments">...</div>
+                            <div class="profile-card section-content" id="section-professional-history">...</div>
+                        </div>
+                        <div class="side-lane">
+                            <div class="profile-card section-content" id="section-passports">...</div>
+                            <div class="profile-card section-content" id="section-roles">...</div>
+                            <div class="profile-card section-content" id="section-networks">...</div>
+                        </div>
                     </div>
-                    <div class="portfolio-grid-display" id="portfolioGridDisplay"></div>
+
+                    <div class="more-like-this">
+                        <h3><i class="fas fa-users"></i> More Like This</h3>
+                        <div class="more-like-grid" id="moreLikeGrid"></div>
+                    </div>
+
                 </div>
-                <div class="collaborators-sidebar">
+
+                <aside class="collaborators-sidebar">
                     <h4><i class="fas fa-handshake"></i> Collaborators</h4>
                     <div id="collaboratorsList"></div>
-                </div>
-            </div>
-
-            <div class="profile-layout-grid">
-                <div class="main-lane">
-                    <div class="profile-card section-content" id="section-biography">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-align-left" style="color:var(--text-dim);"></i> Biography</h3></div>
-                        <div class="profile-card-body">
-                            <div class="bio-location-line"><i class="fas fa-map-pin" style="color:var(--gold);margin-right:8px;"></i> Lives in <span id="profileLocationText">South Africa • Western Cape • Cape Town</span></div>
-                            <div class="bio-text" id="profileBioText">Award-winning music producer and composer with 10+ years of experience creating genre-defying electronic music. Collaborated with artists across Africa, Europe, and the Americas.</div>
-                        </div>
-                    </div>
-
-                    <div class="profile-card section-content" id="section-identity-record">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-id-card" style="color:var(--text-dim);"></i> Identity Record</h3></div>
-                        <div class="profile-card-body" id="identityContainer">
-                            <div class="identity-category">
-                                <div class="cat-title"><i class="fas fa-user-shield"></i> Personal Details</div>
-                                <div class="identity-field"><span class="ilabel">SeekReap ID</span><span class="ivalue mono">SR-2026-MR9KZW0B</span></div>
-                                <div class="identity-field"><span class="ilabel">Legal Full Name</span><span class="ivalue">John David Smith</span></div>
-                                <div class="identity-field"><span class="ilabel">Title</span><span class="ivalue">Mr</span></div>
-                                <div class="identity-field"><span class="ilabel">Gender</span><span class="ivalue">Male</span></div>
-                                <div class="identity-field"><span class="ilabel">Date of Birth</span><span class="ivalue">1990-01-15</span></div>
-                                <div class="identity-field"><span class="ilabel">Pronouns</span><span class="ivalue">He/Him</span></div>
-                                <div class="identity-field"><span class="ilabel">Country Code</span><span class="ivalue">ZA</span></div>
-                            </div>
-                            <div class="identity-category">
-                                <div class="cat-title"><i class="fas fa-paint-brush"></i> Creative Details</div>
-                                <div class="identity-field"><span class="ilabel">Display Name</span><span class="ivalue">NovaKai</span></div>
-                                <div class="identity-field"><span class="ilabel">Artistic Name</span><span class="ivalue">NovaKai</span></div>
-                                <div class="identity-field"><span class="ilabel">Location</span><span class="ivalue">South Africa</span></div>
-                                <div class="identity-field"><span class="ilabel">City</span><span class="ivalue">Cape Town</span></div>
-                                <div class="identity-field"><span class="ilabel">Company</span><span class="ivalue">Nova Studios</span></div>
-                            </div>
-                            <div class="identity-category">
-                                <div class="cat-title"><i class="fas fa-envelope-open-text"></i> Contact Details</div>
-                                <div class="identity-field"><span class="ilabel">Recovery Email</span><span class="ivalue"><a href="mailto:nova@seekreap.io">nova@seekreap.io</a></span></div>
-                                <div class="identity-field"><span class="ilabel">Primary Phone</span><span class="ivalue"><a href="tel:+27821234567">+27 82 123 4567</a></span></div>
-                                <div class="identity-field"><span class="ilabel">Contact Preference</span><span class="ivalue">email</span></div>
-                                <div class="identity-field"><span class="ilabel">Preferred Language</span><span class="ivalue">en</span></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="profile-card section-content" id="section-accomplishments">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-trophy" style="color:var(--gold);"></i> Career Accomplishments</h3></div>
-                        <div class="profile-card-body">
-                            <div class="achievements-grid" id="achievementsList">
-                                <div class="achievement-card"><div class="ach-icon"><i class="fas fa-trophy"></i></div><div class="ach-details"><div class="ach-category">Award</div><div class="ach-title">2x South African Music Award Winner</div></div><div class="ach-date">2023, 2025</div></div>
-                                <div class="achievement-card"><div class="ach-icon"><i class="fas fa-globe-africa"></i></div><div class="ach-details"><div class="ach-category">Festival</div><div class="ach-title">Featured artist at Afropunk Festival 2025</div></div><div class="ach-date">2025</div></div>
-                                <div class="achievement-card"><div class="ach-icon"><i class="fas fa-compact-disc"></i></div><div class="ach-details"><div class="ach-category">Release</div><div class="ach-title">Album "Nova Dawn" — 5M+ streams</div></div><div class="ach-date">2024</div></div>
-                                <div class="achievement-card"><div class="ach-icon"><i class="fas fa-star"></i></div><div class="ach-details"><div class="ach-category">Collaboration</div><div class="ach-title">Collaborated with 15+ international artists</div></div><div class="ach-date">2016—Present</div></div>
-                                <div class="achievement-card"><div class="ach-icon"><i class="fas fa-certificate"></i></div><div class="ach-details"><div class="ach-category">Credentials</div><div class="ach-title">311+ verified certificates issued</div></div><div class="ach-date">2020—Present</div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="profile-card section-content" id="section-professional-history">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-briefcase" style="color:var(--text-dim);"></i> Professional History</h3></div>
-                        <div class="profile-card-body" id="employmentContainer">
-                            <div class="employment-list">
-                                <div class="employment-item"><div class="org-icon"><i class="fas fa-building"></i></div><div class="org-details"><div class="org-name">Nova Studios</div><div class="job-title">Creative Director & Lead Producer</div><div class="org-meta"><span><i class="far fa-calendar"></i> Jan 2020 — Present</span><span class="current-badge"><i class="fas fa-check-circle"></i> Current</span><span><i class="fas fa-clock"></i> Full-time</span></div><div class="org-description">Leading music production and creative strategy.</div><div class="org-website"><a href="https://novastudios.co.za" target="_blank"><i class="fas fa-globe"></i> novastudios.co.za</a></div></div></div>
-                                <div class="employment-item"><div class="org-icon"><i class="fas fa-music"></i></div><div class="org-details"><div class="org-name">AfroSonic Records</div><div class="job-title">Senior Music Producer</div><div class="org-meta"><span><i class="far fa-calendar"></i> Jun 2018 — Dec 2019</span><span><i class="fas fa-clock"></i> Contract</span></div><div class="org-description">Produced tracks for emerging African artists.</div><div class="org-website"><a href="https://afrosonic.com" target="_blank"><i class="fas fa-globe"></i> afrosonic.com</a></div></div></div>
-                                <div class="employment-item"><div class="org-icon"><i class="fas fa-graduation-cap"></i></div><div class="org-details"><div class="org-name">Cape Town Music Institute</div><div class="job-title">Guest Lecturer — Music Production</div><div class="org-meta"><span><i class="far fa-calendar"></i> Sep 2022 — Present</span><span class="current-badge"><i class="fas fa-check-circle"></i> Current</span><span><i class="fas fa-clock"></i> Part-time</span></div><div class="org-description">Teaching music production techniques.</div><div class="org-website"><a href="https://ctmi.edu.za" target="_blank"><i class="fas fa-globe"></i> ctmi.edu.za</a></div></div></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="side-lane">
-                    <div class="profile-card section-content" id="section-passports">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-fingerprint" style="color:var(--gold);"></i> Identity Passports</h3></div>
-                        <div class="profile-card-body" id="identifiersContainer">
-                            <div class="identifiers-layout">
-                                <div class="identifier-group"><div class="identifier-group-name">Creative Identity</div><div class="identifier-cards">
-                                    <div class="passport-card"><div class="passport-header"><div class="passport-meta"><span class="passport-type">ISNI</span><span class="passport-full-name">International Standard Name Identifier</span></div><span class="passport-status status-verified"><i class="fas fa-check-circle"></i> Active</span></div><div class="passport-value-container"><span class="passport-value">0000-0001-2345-6789</span><button class="passport-copy-btn" onclick="copyToClipboard('0000-0001-2345-6789')"><i class="far fa-copy"></i></button></div><div class="passport-details"><div class="passport-detail-item"><span class="p-label">Purpose</span><span class="p-val">Global creator identity</span></div><div class="passport-detail-item"><span class="p-label">Issued By</span><span class="p-val">ISNI International</span></div><div class="passport-detail-item"><span class="p-label">Issued Date</span><span class="p-val">2026-03-11</span></div></div><div class="passport-ecosystem"><span class="ecosystem-label">Verified Uses</span><div class="ecosystem-tags"><span class="eco-tag">✓ Libraries</span><span class="eco-tag">✓ Publishers</span><span class="eco-tag">✓ Music databases</span></div></div><div class="passport-actions"><button class="passport-btn p-btn-secondary" onclick="copyToClipboard('0000-0001-2345-6789')">Copy Code</button><button class="passport-btn p-btn-primary" onclick="showToast('Opening registry for ISNI', 'info')">View Registry <i class="fas fa-external-link-alt"></i></button></div></div>
-                                </div></div>
-                                <div class="identifier-group"><div class="identifier-group-name">Music Rights</div><div class="identifier-cards">
-                                    <div class="passport-card"><div class="passport-header"><div class="passport-meta"><span class="passport-type">IPI</span><span class="passport-full-name">Interested Parties Information Name Number</span></div><span class="passport-status status-verified"><i class="fas fa-check-circle"></i> Active</span></div><div class="passport-value-container"><span class="passport-value">00123456789</span><button class="passport-copy-btn" onclick="copyToClipboard('00123456789')"><i class="far fa-copy"></i></button></div><div class="passport-details"><div class="passport-detail-item"><span class="p-label">Purpose</span><span class="p-val">Rightsholder identification</span></div><div class="passport-detail-item"><span class="p-label">Issued By</span><span class="p-val">SAMRO / CISAC</span></div><div class="passport-detail-item"><span class="p-label">Issued Date</span><span class="p-val">2025-09-18</span></div></div><div class="passport-ecosystem"><span class="ecosystem-label">Verified Uses</span><div class="ecosystem-tags"><span class="eco-tag">✓ CMOs</span><span class="eco-tag">✓ Publishers</span><span class="eco-tag">✓ DSP administration</span></div></div><div class="passport-actions"><button class="passport-btn p-btn-secondary" onclick="copyToClipboard('00123456789')">Copy Code</button><button class="passport-btn p-btn-primary" onclick="showToast('Opening registry for IPI', 'info')">View Registry <i class="fas fa-external-link-alt"></i></button></div></div>
-                                </div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="profile-card section-content" id="section-roles">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-user-tag" style="color:var(--gold);"></i> Artistic Footprint & Roles</h3></div>
-                        <div class="profile-card-body">
-                            <div class="roles-ecosystem" id="rolesContainer">
-                                <div class="role-card"><div class="role-header"><div><span class="role-title">Producer</span><div class="role-proficiency"><span class="role-stars">★★★★★</span><span>Level 5/5</span></div></div><span class="role-badge role-primary">Primary Role</span></div><div class="role-stats-grid"><div class="role-stat"><div class="role-stat-val">143</div><div class="role-stat-lbl">Works</div></div><div class="role-stat"><div class="role-stat-val">52</div><div class="role-stat-lbl">Collabs</div></div><div class="role-stat"><div class="role-stat-val">18</div><div class="role-stat-lbl">Active</div></div></div><div class="role-details-list"><div class="role-detail-row"><span class="r-lbl">Years Active:</span><span class="r-val">2016—Present</span></div><div class="role-detail-row"><span class="r-lbl">Key Expertise:</span><span class="r-val">Music Production, Mixing, Mastering</span></div><div class="role-detail-row"><span class="r-lbl">Industries:</span><span class="r-val">Music, Film, Gaming</span></div></div></div>
-                                <div class="role-card"><div class="role-header"><div><span class="role-title">Composer</span><div class="role-proficiency"><span class="role-stars">★★★★☆</span><span>Level 4/5</span></div></div><span class="role-badge role-secondary">Secondary Role</span></div><div class="role-stats-grid"><div class="role-stat"><div class="role-stat-val">89</div><div class="role-stat-lbl">Works</div></div><div class="role-stat"><div class="role-stat-val">21</div><div class="role-stat-lbl">Collabs</div></div><div class="role-stat"><div class="role-stat-val">4</div><div class="role-stat-lbl">Active</div></div></div><div class="role-details-list"><div class="role-detail-row"><span class="r-lbl">Years Active:</span><span class="r-val">2014—Present</span></div><div class="role-detail-row"><span class="r-lbl">Key Expertise:</span><span class="r-val">Orchestral Arranging, Film Scoring</span></div><div class="role-detail-row"><span class="r-lbl">Industries:</span><span class="r-val">Film, Theatre</span></div></div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="profile-card section-content" id="section-networks">
-                        <button class="card-close-btn" onclick="closeSectionCard()" aria-label="Close"><i class="fas fa-times"></i></button>
-                        <div class="profile-card-header"><h3><i class="fas fa-share-alt" style="color:var(--info);"></i> Linked Networks</h3></div>
-                        <div class="profile-card-body" id="networksContainer">
-                            <div class="social-links">
-                                <a href="https://novakai.com" target="_blank" class="social-link"><span><i class="fas fa-globe" style="margin-right:8px;color:var(--gold);"></i> Official Website</span><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/novakai" target="_blank" class="social-link"><span><i class="fab fa-github" style="margin-right:8px;color:var(--text-dim);"></i> GitHub</span><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://instagram.com/novakai" target="_blank" class="social-link"><span><i class="fab fa-instagram" style="margin-right:8px;color:var(--text-dim);"></i> Instagram</span><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://x.com/novakai" target="_blank" class="social-link"><span><i class="fab fa-x-twitter" style="margin-right:8px;color:var(--text-dim);"></i> X</span><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://youtube.com/@novakai" target="_blank" class="social-link"><span><i class="fab fa-youtube" style="margin-right:8px;color:var(--text-dim);"></i> YouTube</span><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://linkedin.com/in/novakai" target="_blank" class="social-link"><span><i class="fab fa-linkedin" style="margin-right:8px;color:var(--text-dim);"></i> LinkedIn</span><i class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-                        <div class="more-like-this">
-                <h3><i class="fas fa-users"></i> More Like This</h3>
-                <div class="more-like-grid" id="moreLikeGrid"></div>
+                </aside>
             </div>
         </div>
-    </div>
-</div>
+     </div>
 
 <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
 
@@ -969,6 +952,19 @@
         <button class="image-viewer-close" onclick="closeImageViewer()">&times;</button>
         <img id="imageViewerImg" src="" alt="Full view">
         <div class="image-viewer-caption" id="imageViewerCaption">Profile Photo</div>
+    </div>
+</div>
+
+<div class="now-playing" id="nowPlayingBar">
+    <img id="nowPlayingThumb" src="" alt="">
+    <div class="now-playing-info">
+        <div class="now-playing-title" id="nowPlayingTitle">—</div>
+        <div class="now-playing-sub" id="nowPlayingSub">—</div>
+    </div>
+    <div class="now-playing-progress"><div id="nowPlayingFill"></div></div>
+    <div class="now-playing-controls">
+        <button class="primary" id="nowPlayingPlayPause" onclick="togglePlayback()"><i class="fas fa-pause"></i></button>
+        <button onclick="closeNowPlaying()" title="Close"><i class="fas fa-times"></i></button>
     </div>
 </div>
 
@@ -1070,6 +1066,7 @@
     let currentFilter = 'all';
     let currentSearch = '';
     let currentCategory = 'assets';
+        let currentPrivacy = { gigs: 'public', interviews: 'public', community: 'public', schedule: 'public' };
 
     const collaborators = [
         { name: 'Luna Ray', handle: '@lunaray', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop', badge: 'Producer' },
@@ -1500,6 +1497,8 @@
         function renderPortfolioDisplay(category) {
         const grid = document.getElementById('portfolioGridDisplay');
         const count = document.getElementById('portfolioItemCount');
+        
+                updatePrivacyToggle(category);
 
         if (category === 'gigs') {
             grid.innerHTML = renderGigs();
@@ -1541,10 +1540,10 @@
 
         grid.innerHTML = items.map(item => {
             const overlayButtons = `
-                <button onclick="event.stopPropagation();showToast('Playing: ${item.title}', 'info')" title="Play"><i class="fas fa-play"></i></button>
+                                 <button onclick="event.stopPropagation();playWorkById('${item.id}')" title="Play"><i class="fas fa-play"></i></button>
                 <button onclick="event.stopPropagation();openShareDialog('${item.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
                 <button onclick="event.stopPropagation();showToast('Saved: ${item.title}', 'success')" title="Save"><i class="fas fa-bookmark"></i></button>
-                <button onclick="event.stopPropagation();showToast('Reported: ${item.title}', 'info')" title="Report"><i class="fas fa-flag"></i></button>
+                <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
             `;
             return `<div class="portfolio-display-item" id="work-${item.id}">
                 <div class="item-thumb">
@@ -1564,14 +1563,67 @@
             </div>`;
         }).join('');
     }
+    
+        let nowPlayingTimer = null;
+    let nowPlayingProgress = 0;
+    let nowPlayingIsPlaying = false;
 
-    function toggleWorkCredits(id, event) {
+    function playWork(item) {
+        const bar = document.getElementById('nowPlayingBar');
+        document.getElementById('nowPlayingThumb').src = item.image;
+        document.getElementById('nowPlayingTitle').textContent = item.title;
+        const credit = workCredits[item.id];
+        document.getElementById('nowPlayingSub').textContent =
+            credit ? credit.type : 'Work';
+        document.getElementById('nowPlayingFill').style.width = '0%';
+        document.getElementById('nowPlayingPlayPause').innerHTML = '<i class="fas fa-pause"></i>';
+        bar.classList.add('visible');
+        nowPlayingProgress = 0;
+        nowPlayingIsPlaying = true;
+        startPlaybackTimer();
+    }
+
+    function playWorkById(id) {
+        const item = portfolioItems['Portfolios'].find(x => x.id === id)
+            || (portfolioItems['Community Works'] || []).find(x => x.id === id);
+        if (item) playWork(item);
+    }
+
+    function startPlaybackTimer() {
+        if (nowPlayingTimer) clearInterval(nowPlayingTimer);
+        nowPlayingTimer = setInterval(() => {
+            if (!nowPlayingIsPlaying) return;
+            nowPlayingProgress += 1;
+            if (nowPlayingProgress > 100) nowPlayingProgress = 0;
+            document.getElementById('nowPlayingFill').style.width = nowPlayingProgress + '%';
+        }, 1000);
+    }
+
+    function togglePlayback() {
+        nowPlayingIsPlaying = !nowPlayingIsPlaying;
+        document.getElementById('nowPlayingPlayPause').innerHTML =
+            nowPlayingIsPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+    }
+
+    function closeNowPlaying() {
+        document.getElementById('nowPlayingBar').classList.remove('visible');
+        if (nowPlayingTimer) { clearInterval(nowPlayingTimer); nowPlayingTimer = null; }
+        nowPlayingIsPlaying = false;
+        nowPlayingProgress = 0;
+    }
+
+        function toggleWorkCredits(id, event) {
         if (event) { event.stopPropagation(); event.preventDefault(); }
         const dd = document.getElementById('credits-' + id);
         if (!dd) return;
+        const card = dd.closest('.portfolio-display-item');
         const open = dd.classList.contains('open');
         document.querySelectorAll('.credits-dropdown').forEach(d => d.classList.remove('open'));
-        if (!open) dd.classList.add('open');
+        document.querySelectorAll('.portfolio-display-item').forEach(c => c.style.zIndex = '');
+        if (!open) {
+            dd.classList.add('open');
+            if (card) card.style.zIndex = '3';
+        }
     }
 
     document.addEventListener('click', function (e) {
@@ -1589,6 +1641,30 @@
         const input = document.getElementById('portfolioSearchInput');
         currentSearch = input ? input.value.trim() : '';
         renderPortfolioDisplay(currentCategory);
+    }
+    
+        function setPrivacy(mode) {
+        const cat = currentCategory;
+        if (!['gigs', 'interviews', 'community', 'schedule'].includes(cat)) return;
+        currentPrivacy[cat] = mode;
+        document.querySelectorAll('#privacyToggle button').forEach(b =>
+            b.classList.toggle('active', b.dataset.privacy === mode)
+        );
+        showToast(`Visibility set to ${mode}`, 'success');
+        renderPortfolioDisplay(cat);
+    }
+
+    function updatePrivacyToggle(category) {
+        const el = document.getElementById('privacyToggle');
+        if (!el) return;
+        const show = ['gigs', 'interviews', 'community', 'schedule'].includes(category);
+        el.classList.toggle('visible', show);
+        if (show) {
+            const mode = currentPrivacy[category] || 'public';
+            el.querySelectorAll('button').forEach(b =>
+                b.classList.toggle('active', b.dataset.privacy === mode)
+            );
+        }
     }
 
     function setPortfolioCategory(category) {
