@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080A">
+  <title>Deactivate Account | SeekReap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9993A;
+      --gold-light: #E8C06A;
+      --gold-deep: #9B7520;
+      --black: #08080A;
+      --surface: #111115;
+      --surface-2: #18181E;
+      --surface-3: #222228;
+      --line: #2E2E36;
+      --white: #FAFAF8;
+      --muted: #A7A7AE;
+      --soft: #D4D1C9;
+      --warning: #E6B85C;
+      --danger: #D77C70;
+      --radius: 18px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(201,153,58,.13), transparent 48%),
+        var(--black);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    button, input, select { font: inherit; }
+    a { color: var(--gold-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .page-shell { width: min(100% - 36px, 900px); margin: 0 auto; padding: 34px 0 64px; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 11px; margin: 4px 0 30px; }
+    .brand-icon { width: 43px; height: 43px; flex: 0 0 auto; }
+    .brand-name { font: 600 34px/1 "Cormorant Garamond", serif; letter-spacing: -.5px; }
+    .brand-name .seek { color: var(--white); }
+    .brand-name .reap { color: var(--gold-light); }
+    .eyebrow { color: var(--gold-light); font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    .page-heading { text-align: center; margin-bottom: 27px; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 600; }
+    h1 { font-size: clamp(36px, 6vw, 49px); line-height: 1.06; margin: 8px 0 12px; }
+    .intro { color: var(--muted); max-width: 630px; margin: 0 auto; font-size: 14px; }
+    .card {
+      background: linear-gradient(145deg, rgba(24,24,30,.98), rgba(17,17,21,.98));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 22px 70px rgba(0,0,0,.28);
+      overflow: hidden;
+    }
+    .card + .card { margin-top: 17px; }
+    .card-inner { padding: clamp(20px, 4vw, 30px); }
+    .section-title { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font: 600 25px/1.2 "Cormorant Garamond", serif; }
+    .section-title svg { color: var(--gold-light); flex: 0 0 auto; }
+    .section-copy { color: var(--muted); margin: 0 0 20px; font-size: 13px; }
+    .status-panel {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 17px; border: 1px solid rgba(232,192,106,.27);
+      background: rgba(201,153,58,.075); border-radius: 13px;
+    }
+    .status-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: rgba(201,153,58,.15); color: var(--gold-light); flex: 0 0 auto; }
+    .status-panel strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .status-panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 17px; }
+    .info-item { border: 1px solid var(--line); background: rgba(8,8,10,.28); border-radius: 12px; padding: 15px; }
+    .info-item .item-icon { color: var(--gold-light); margin-bottom: 8px; }
+    .info-item strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .info-item p { color: var(--muted); font-size: 12px; margin: 0; }
+    .steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .steps li { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 0 0 17px; }
+    .steps li:last-child { padding-bottom: 0; }
+    .step-number { width: 27px; height: 27px; border: 1px solid var(--gold-deep); border-radius: 50%; display: grid; place-items: center; color: var(--gold-light); font-size: 12px; font-weight: 700; background: var(--surface-2); }
+    .steps strong { display: block; font-size: 13px; margin: 2px 0 3px; }
+    .steps p { margin: 0; color: var(--muted); font-size: 12px; }
+    .note { border-left: 3px solid var(--warning); background: rgba(230,184,92,.07); padding: 13px 15px; border-radius: 0 10px 10px 0; color: var(--soft); font-size: 12px; margin-top: 18px; }
+    .note strong { color: var(--warning); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 12px; color: var(--soft); font-weight: 600; }
+    input, select {
+      width: 100%; min-height: 47px; border-radius: 10px; border: 1px solid var(--line);
+      background: #0D0D11; color: var(--white); padding: 11px 13px; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,153,58,.12); }
+    input::placeholder { color: #777780; }
+    .help { color: var(--muted); font-size: 11px; margin: 0; }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 17px; color: var(--soft); font-size: 12px; }
+    .check-row input { width: 17px; min-height: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--gold); flex: 0 0 auto; }
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; }
+    .btn { min-height: 46px; padding: 11px 19px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .02em; transition: .2s ease; }
+    .btn-primary { color: #17130B; background: linear-gradient(110deg, var(--gold-light), var(--gold)); }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-secondary { color: var(--white); background: transparent; border-color: var(--line); }
+    .btn-secondary:hover { border-color: var(--gold-deep); background: rgba(255,255,255,.03); }
+    .btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+    .danger-link { color: var(--danger); font-size: 12px; }
+    .footer { text-align: center; color: #777780; font-size: 11px; padding: 24px 8px 0; }
+    .footer a { color: var(--muted); margin: 0 7px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: 18px; background: rgba(0,0,0,.78); backdrop-filter: blur(7px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(100%, 460px); background: var(--surface-2); border: 1px solid var(--line); border-radius: 17px; padding: 25px; box-shadow: 0 24px 90px rgba(0,0,0,.6); }
+    .modal h2 { font-size: 29px; margin: 0 0 7px; }
+    .modal p { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .message { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 12px; }
+    .message.show { display: block; }
+    .message.success { border: 1px solid rgba(108,176,130,.35); color: #B9E4C5; background: rgba(108,176,130,.09); }
+    .message.error { border: 1px solid rgba(215,124,112,.35); color: #F0B6AE; background: rgba(215,124,112,.09); }
+    @media (max-width: 620px) {
+      .page-shell { width: min(100% - 24px, 900px); padding-top: 23px; }
+      .brand { margin-bottom: 24px; }
+      .info-grid, .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .actions { flex-direction: column-reverse; align-items: stretch; }
+      .actions .btn { width: 100%; }
+      .actions .danger-link { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <a class="brand" href="index.html" aria-label="SeekReap home">
+      <svg class="brand-icon" viewBox="0 0 64 64" role="img" aria-label="SeekReap logo">
+        <defs>
+          <linearGradient id="goldA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8C06A"/><stop offset="1" stop-color="#9B7520"/></linearGradient>
+          <linearGradient id="goldB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAF8"/><stop offset="1" stop-color="#C9993A"/></linearGradient>
+        </defs>
+        <path d="M31 5 8 18v28l23 13 25-14V18L31 5Z" fill="none" stroke="url(#goldA)" stroke-width="2"/>
+        <path d="M39 19c-3-3-7-4-11-3-5 1-8 5-7 9 1 4 5 5 10 6 5 1 8 3 7 7-1 4-5 6-10 5-4 0-7-2-9-5" fill="none" stroke="url(#goldB)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M27 45V20m10 24V20l10 24V20" fill="none" stroke="url(#goldA)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name"><span class="seek">Seek</span><span class="reap">Reap</span></span>
+    </a>
+
+    <header class="page-heading">
+      <div class="eyebrow">Account settings</div>
+      <h1>Deactivate your account</h1>
+      <p class="intro">Taking a break from SeekReap? You can temporarily deactivate your account and return whenever you're ready. This is different from permanently deleting your account.</p>
+    </header>
+
+    <section class="card" aria-labelledby="before-heading">
+      <div class="card-inner">
+        <div class="status-panel">
+          <div class="status-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div>
+            <strong>Temporary and reversible</strong>
+            <p>Your account will be placed on hold. You can reactivate it by signing in again, subject to any security checks SeekReap requires.</p>
+          </div>
+        </div>
+        <h2 class="section-title" id="before-heading" style="margin-top:25px;">What happens when you deactivate?</h2>
+        <p class="section-copy">Review how deactivation affects your presence and activity on SeekReap.</p>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <strong>Your profile becomes hidden</strong>
+            <p>Your public creator or organisation profile will not be discoverable while your account is deactivated.</p>
+          </div>
+          <div class="info-item">
+            <div class="item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v14H4z"/><path d="m4 7 8 6 8-6"/></svg></div>
+            <strong>Platform access is paused</strong>
+            <p>You will not be able to use account features, publish content or interact on SeekReap until you reactivate.</p>
+          </div>
+          <div class="info-item">
+            <div class="item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 14h6M10 17h6"/></svg></div>
+            <strong>Your records are retained</strong>
+            <p>Your content, profile information and account records are retained so your account can be restored, subject to SeekReap policies.</p>
+          </div>
+          <div class="info-item">
+            <div class="item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <strong>Certificates and agreements</strong>
+            <p>Deactivation does not itself cancel ownership records, certificates, licences or agreements. Existing obligations may continue.</p>
+          </div>
+        </div>
+        <div class="note"><strong>Before you continue:</strong> Deactivation does not pause deadlines, payments, licences, collaboration commitments or other contractual obligations. Download any records you may need and resolve urgent matters first.</div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="process-heading">
+      <div class="card-inner">
+        <h2 class="section-title" id="process-heading">How reactivation works</h2>
+        <p class="section-copy">Your account is not permanently removed. When you are ready to return:</p>
+        <ol class="steps">
+          <li><span class="step-number">1</span><div><strong>Visit SeekReap</strong><p>Go to the usual sign-in page.</p></div></li>
+          <li><span class="step-number">2</span><div><strong>Sign in to your account</strong><p>Use your existing credentials and complete any verification requested.</p></div></li>
+          <li><span class="step-number">3</span><div><strong>Resume using SeekReap</strong><p>Your account can be restored in line with the platform's reactivation process.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="confirm-heading">
+      <div class="card-inner">
+        <h2 class="section-title" id="confirm-heading">Confirm deactivation</h2>
+        <p class="section-copy">For your security, confirm the account and tell us (optionally) why you are taking a break.</p>
+        <form id="deactivateForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="accountEmail">Account email address</label>
+              <input id="accountEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="accountPassword">Password</label>
+              <input id="accountPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            </div>
+            <div class="field full">
+              <label for="reason">Why are you deactivating? <span style="color:#888;font-weight:400;">(Optional)</span></label>
+              <select id="reason" name="reason">
+                <option value="">Choose a reason</option>
+                <option>Taking a break</option>
+                <option>Privacy concerns</option>
+                <option>Managing too many accounts</option>
+                <option>Not using SeekReap at the moment</option>
+                <option>Technical or account-related issue</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <label class="check-row" for="confirmUnderstand">
+            <input id="confirmUnderstand" type="checkbox" required>
+            <span>I understand that my SeekReap profile and access will be hidden or paused, and that deactivation does not cancel existing licences, agreements, payments or other obligations.</span>
+          </label>
+          <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+          <div class="actions">
+            <a class="danger-link" href="delete-account.html">Looking to leave permanently? Delete your account</a>
+            <button class="btn btn-primary" id="deactivateButton" type="submit" disabled>Continue to deactivate</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> SeekReap. All rights reserved.</div>
+      <div style="margin-top:8px;"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="help.html">Help Centre</a><a href="account-settings.html">Account settings</a></div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="eyebrow">Final confirmation</div>
+      <h2 id="modalTitle">Deactivate your SeekReap account?</h2>
+      <p>Your profile and account access will be paused. Your retained records will remain subject to SeekReap's privacy, retention and reactivation policies. You can return later by signing in.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" id="cancelModal">Go back</button>
+        <button class="btn btn-primary" type="button" id="confirmDeactivate">Confirm deactivation</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('deactivateForm');
+    const checkbox = document.getElementById('confirmUnderstand');
+    const button = document.getElementById('deactivateButton');
+    const modal = document.getElementById('confirmModal');
+    const message = document.getElementById('formMessage');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    checkbox.addEventListener('change', () => { button.disabled = !checkbox.checked; });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      message.className = 'message';
+      if (!form.reportValidity()) return;
+      modal.classList.add('open');
+      document.getElementById('cancelModal').focus();
+    });
+
+    document.getElementById('cancelModal').addEventListener('click', () => {
+      modal.classList.remove('open');
+      button.focus();
+    });
+
+    document.getElementById('confirmDeactivate').addEventListener('click', async () => {
+      const payload = {
+        email: document.getElementById('accountEmail').value.trim(),
+        password: document.getElementById('accountPassword').value,
+        reason: document.getElementById('reason').value
+      };
+
+      // BACKEND INTEGRATION REQUIRED:
+      // Replace this demonstration handler with your authenticated API request.
+      // Suggested endpoint: POST /api/account/deactivate
+      // The server must verify the current user, password, CSRF/session token,
+      // rate limits, and any active legal/financial restrictions before deactivation.
+      // Never store or log the submitted password in plaintext.
+      console.info('Deactivation request UI submitted. Connect this to the secure backend endpoint.', {
+        email: payload.email,
+        reason: payload.reason
+      });
+
+      modal.classList.remove('open');
+      message.textContent = 'The page is ready for backend integration. No account has been deactivated yet.';
+      message.className = 'message success show';
+    });
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
