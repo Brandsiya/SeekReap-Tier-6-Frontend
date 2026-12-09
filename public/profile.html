@@ -516,34 +516,201 @@
         .scroll-top-btn.visible { display: flex; }
 
         .toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg2); border-left: 4px solid var(--gold); padding: 16px 24px; border-radius: var(--radius-sm); font-size: 13px; z-index: 1100; box-shadow: var(--shadow-lg); animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1); max-width: 350px; transition: opacity 0.3s ease; color: var(--text); display: flex; align-items: center; gap: 10px; }
-        .now-playing {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    background: var(--bg2);
-    border-top: 1px solid var(--gold-border);
-    padding: 12px 24px;
-    display: none;
-    align-items: center;
-    gap: 16px;
-    z-index: 1200;
-    box-shadow: 0 -8px 24px rgba(0,0,0,0.4);
-}
-.now-playing.visible { display: flex; }
-.now-playing img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.now-playing-info { flex: 1; min-width: 0; }
-.now-playing-title { font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.now-playing-sub { font-size: 11px; color: var(--text-muted); }
-.now-playing-progress { flex: 2; height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; max-width: 300px; }
-.now-playing-progress > div { height: 100%; background: var(--gold); width: 0; transition: width 0.5s linear; }
-.now-playing-controls { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-.now-playing-controls button { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 16px; padding: 6px 10px; border-radius: 6px; transition: var(--transition); }
-.now-playing-controls button:hover { background: var(--bg3); color: var(--gold); }
-.now-playing-controls button.primary { background: var(--gold); color: #000; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
-.now-playing-controls button.primary:hover { background: var(--gold-light); }
-@media (max-width: 768px) {
-    .now-playing { padding: 10px 12px; gap: 10px; }
-    .now-playing-progress { display: none; }
-}
+         /* ─── MEDIA PLAYER ─── */
+        .media-player {
+            position: fixed;
+            z-index: 1500;
+            background: var(--bg2);
+            border: 1px solid var(--gold-border);
+            border-radius: var(--radius-sm);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: box-shadow 0.2s ease;
+        }
+        .media-player.open { display: flex; }
+
+        /* Docked mode — small, draggable */
+        .media-player[data-mode="docked"] {
+            width: 320px;
+            bottom: 20px;
+            right: 20px;
+            top: auto;
+            left: auto;
+        }
+        .media-player[data-mode="docked"] .mp-handle { cursor: grab; }
+        .media-player[data-mode="docked"] .mp-handle:active { cursor: grabbing; }
+        .media-player[data-mode="docked"] .mp-body { height: 180px; }
+
+        /* Half-screen mode — bottom panel, right of sidebar */
+        .media-player[data-mode="half"] {
+            left: var(--sidebar-width);
+            right: 0;
+            bottom: 0;
+            top: auto;
+            width: auto;
+            height: 45vh;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        }
+        .media-player[data-mode="half"] .mp-handle { cursor: default; }
+        .media-player[data-mode="half"] .mp-body { flex: 1; min-height: 0; }
+
+        /* Fullscreen mode */
+        .media-player[data-mode="fullscreen"] {
+            inset: 0;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            border: none;
+        }
+        .media-player[data-mode="fullscreen"] .mp-handle { display: none; }
+        .media-player[data-mode="fullscreen"] .mp-body { flex: 1; min-height: 0; }
+
+        /* Handle */
+        .mp-handle {
+            padding: 6px 12px;
+            background: var(--bg3);
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 11px;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        /* Body — media container */
+        .mp-body {
+            position: relative;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .mp-body video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+        .mp-body audio { display: none; }
+        .mp-body img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.15s ease; }
+        .mp-body .mp-audio-art {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 12px;
+        }
+        .mp-body .mp-audio-art img {
+            width: 120px; height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+        }
+        .mp-body .mp-audio-art .mp-audio-label {
+            font-size: 11px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+        }
+
+        /* Photo zoom controls — only visible for photo type */
+        .mp-zoom-controls {
+            display: none;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            gap: 6px;
+            z-index: 2;
+        }
+        .media-player[data-type="photo"] .mp-zoom-controls { display: flex; }
+        .mp-zoom-controls button {
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: #fff;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 13px;
+        }
+        .mp-zoom-controls button:hover { background: var(--gold); color: #000; }
+
+        /* Info bar */
+        .mp-info {
+            padding: 8px 12px;
+            border-top: 1px solid var(--border-light);
+            flex-shrink: 0;
+        }
+        .mp-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .mp-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        /* Controls */
+        .mp-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px 10px;
+            border-top: 1px solid var(--border-light);
+            flex-shrink: 0;
+        }
+        .mp-controls button {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .mp-controls button:hover { background: var(--bg3); color: var(--gold); }
+        #mpPlayPause {
+            background: var(--gold);
+            color: #000;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #mpPlayPause:hover { background: var(--gold-light); }
+        #mpSeek {
+            flex: 1;
+            min-width: 40px;
+            accent-color: var(--gold);
+            height: 4px;
+            cursor: pointer;
+        }
+        .mp-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        /* Hide audio-only controls when photo */
+        .media-player[data-type="photo"] .mp-controls button,
+        .media-player[data-type="photo"] .mp-controls #mpSeek,
+        .media-player[data-type="photo"] .mp-controls .mp-time,
+        .media-player[data-type="photo"] .mp-controls #mpMute {
+            display: none;
+        }
+
+        /* Content padding when player is active */
+        body.player-docked .main-content { padding-bottom: 220px; }
+        body.player-half .main-content { padding-bottom: 45vh; }
         @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
         /* ─── RESPONSIVE ─── */
@@ -1096,16 +1263,26 @@
     </div>
 </div>
 
-<div class="now-playing" id="nowPlayingBar">
-    <img id="nowPlayingThumb" src="" alt="">
-    <div class="now-playing-info">
-        <div class="now-playing-title" id="nowPlayingTitle">—</div>
-        <div class="now-playing-sub" id="nowPlayingSub">—</div>
+<div class="media-player" id="mediaPlayer" data-mode="docked" data-type="">
+    <div class="mp-handle" id="mpHandle"><i class="fas fa-grip-lines"></i></div>
+    <div class="mp-body" id="mpBody">
+        <div class="mp-zoom-controls">
+            <button onclick="mpZoomIn()" title="Zoom in"><i class="fas fa-search-plus"></i></button>
+            <button onclick="mpZoomOut()" title="Zoom out"><i class="fas fa-search-minus"></i></button>
+            <button onclick="mpZoomReset()" title="Reset zoom"><i class="fas fa-compress"></i></button>
+        </div>
     </div>
-    <div class="now-playing-progress"><div id="nowPlayingFill"></div></div>
-    <div class="now-playing-controls">
-        <button class="primary" id="nowPlayingPlayPause" onclick="togglePlayback()"><i class="fas fa-pause"></i></button>
-        <button onclick="closeNowPlaying()" title="Close"><i class="fas fa-times"></i></button>
+    <div class="mp-info">
+        <div class="mp-title" id="mpTitle">—</div>
+        <div class="mp-sub" id="mpSub">—</div>
+    </div>
+    <div class="mp-controls">
+        <button id="mpPlayPause" onclick="mpTogglePlay()"><i class="fas fa-play"></i></button>
+        <input type="range" id="mpSeek" min="0" max="100" value="0" oninput="mpSeek(this.value)">
+        <span class="mp-time" id="mpTime">0:00</span>
+        <button id="mpMute" onclick="mpToggleMute()"><i class="fas fa-volume-up"></i></button>
+        <button onclick="mpCycleMode()" title="Switch size"><i class="fas fa-expand" id="mpModeIcon"></i></button>
+        <button onclick="mpClose()" title="Close"><i class="fas fa-times"></i></button>
     </div>
 </div>
 
@@ -1217,44 +1394,45 @@
         { name: 'Zara Blake', handle: '@zarablake', avatar: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?q=80&w=100&auto=format&fit=crop', badge: 'Designer' }
     ];
 
+        // BACKEND TODO: mediaUrl comes from CDN / signed URL in production.
     const portfolioItems = {
         'Portfolios': [
-            { id: 'p1', title: 'Studio Console Geometry', image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=400&auto=format&fit=crop', category: 'music' },
-            { id: 'p2', title: 'Stage Flare Exposure', image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop', category: 'photo' },
-            { id: 'p3', title: 'Vocal Isolation Profile', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', category: 'music' },
-            { id: 'p4', title: 'Modular Synthesizer Grid', image: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=400&auto=format&fit=crop', category: 'design' },
-            { id: 'p5', title: 'Backstage Silhouette Study', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop', category: 'photo' },
-            { id: 'p6', title: 'Acoustic Diffuser Shadows', image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=400&auto=format&fit=crop', category: 'design' }
+            { id: 'p1', title: 'Studio Console Geometry', image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=400&auto=format&fit=crop', category: 'music', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' },
+            { id: 'p2', title: 'Stage Flare Exposure', image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop', category: 'photo', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop' },
+            { id: 'p3', title: 'Vocal Isolation Profile', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', category: 'music', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
+            { id: 'p4', title: 'Modular Synthesizer Grid', image: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=400&auto=format&fit=crop', category: 'design', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop' },
+            { id: 'p5', title: 'Backstage Silhouette Study', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop', category: 'photo', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop' },
+            { id: 'p6', title: 'Acoustic Diffuser Shadows', image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=400&auto=format&fit=crop', category: 'design', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop' }
         ],
         'Community Works': [
-            { id: 'cw1', title: 'Cape Flats Youth Beat Project', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop', category: 'music' },
-            { id: 'cw2', title: 'Community Radio Jingle Pack', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', category: 'music' },
-            { id: 'cw3', title: 'Heritage Day Mural Documentary', image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop', category: 'video' }
+            { id: 'cw1', title: 'Cape Flats Youth Beat Project', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop', category: 'music', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
+            { id: 'cw2', title: 'Community Radio Jingle Pack', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', category: 'music', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3' },
+            { id: 'cw3', title: 'Heritage Day Mural Documentary', image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop', category: 'video', mediaType: 'video', mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }
         ]
     };
     
-        const gigEvents = [
-        { title: 'Afropunk Festival', venue: 'Cape Town Stadium', date: 'Sat 14 Mar 2026', status: 'Headliner', poster: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=400&auto=format&fit=crop' },
-        { title: 'Boiler Room Live', venue: 'Johannesburg CBD', date: 'Fri 03 Apr 2026', status: 'Confirmed', poster: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop' },
-        { title: 'Nova Dawn Album Launch', venue: 'Nova Studios, Cape Town', date: 'Sat 22 Nov 2026', status: 'Sold Out', poster: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=400&auto=format&fit=crop' }
+    const gigEvents = [
+        { id: 'g1', title: 'Afropunk Festival', venue: 'Cape Town Stadium', date: 'Sat 14 Mar 2026', status: 'Headliner', poster: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'g2', title: 'Boiler Room Live', venue: 'Johannesburg CBD', date: 'Fri 03 Apr 2026', status: 'Confirmed', poster: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'g3', title: 'Nova Dawn Album Launch', venue: 'Nova Studios, Cape Town', date: 'Sat 22 Nov 2026', status: 'Sold Out', poster: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop' }
     ];
 
     const interviewItems = [
-        { kind: 'video', title: 'Behind Nova Dawn — TV Interview', source: 'SABC 3', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop' },
-        { kind: 'audio', title: 'The Producer Podcast · Ep. 42', source: 'Apple Podcasts', thumb: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=400&auto=format&fit=crop' },
-        { kind: 'paper', title: 'Mail & Guardian — Profile Feature', source: 'Mail & Guardian', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop' },
-        { kind: 'video', title: 'Afropunk Backstage Film', source: 'YouTube', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop' },
-        { kind: 'audio', title: 'Radio 2000 — Morning Show', source: 'SABC Radio', thumb: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=400&auto=format&fit=crop' },
-        { kind: 'paper', title: 'The Star — Album Review', source: 'The Star', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop' }
+        { id: 'i1', kind: 'video', title: 'Behind Nova Dawn — TV Interview', source: 'SABC 3', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4' },
+        { id: 'i2', kind: 'audio', title: 'The Producer Podcast · Ep. 42', source: 'Apple Podcasts', thumb: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=400&auto=format&fit=crop', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
+        { id: 'i3', kind: 'paper', title: 'Mail & Guardian — Profile Feature', source: 'Mail & Guardian', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'i4', kind: 'video', title: 'Afropunk Backstage Film', source: 'YouTube', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+        { id: 'i5', kind: 'audio', title: 'Radio 2000 — Morning Show', source: 'SABC Radio', thumb: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=400&auto=format&fit=crop', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
+        { id: 'i6', kind: 'paper', title: 'The Star — Album Review', source: 'The Star', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop' }
     ];
 
-    const communityItems = [
-        { type: 'video', title: 'Cape Flats Youth Beat Project', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop' },
-        { type: 'photo', title: 'Mural Restoration — Bo-Kaap', org: 'Cape Arts Trust', thumb: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop' },
-        { type: 'logo', title: 'Music For Change Initiative', org: 'Music For Change', thumb: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop' },
-        { type: 'photo', title: 'Community Radio Jingle Pack', org: 'Ubuntu FM', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop' },
-        { type: 'video', title: 'Heritage Day Documentary', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop' },
-        { type: 'logo', title: 'Youth Beat Program', org: 'Cape Music Trust', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop' }
+        const communityItems = [
+        { id: 'cc1', type: 'video', title: 'Cape Flats Youth Beat Project', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' },
+        { id: 'cc2', type: 'photo', title: 'Mural Restoration — Bo-Kaap', org: 'Cape Arts Trust', thumb: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'cc3', type: 'logo', title: 'Music For Change Initiative', org: 'Music For Change', thumb: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'cc4', type: 'photo', title: 'Community Radio Jingle Pack', org: 'Ubuntu FM', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=1200&auto=format&fit=crop' },
+        { id: 'cc5', type: 'video', title: 'Heritage Day Documentary', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4' },
+        { id: 'cc6', type: 'logo', title: 'Youth Beat Program', org: 'Cape Music Trust', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop' }
     ];
 
     const scheduleEvents = [
@@ -1270,7 +1448,7 @@
             <div class="portfolio-display-item gig-card">
                 <div class="item-thumb">
                     <img src="${e.poster}" alt="${e.title}">
-                    <div class="item-overlay"><button onclick="event.stopPropagation();showToast('Opening event: ${e.title}', 'info')" title="Open"><i class="fas fa-ticket-alt"></i></button></div>
+                                        <div class="item-overlay"><button onclick="event.stopPropagation();showToast('Opening event: ${e.title}', 'info')" title="Open"><i class="fas fa-ticket-alt"></i></button><button onclick="event.stopPropagation();playWorkById('${e.id}')" title="View poster"><i class="fas fa-expand"></i></button></div>
                 </div>
                 <div class="item-info">
                     <span class="item-title">${e.title}</span>
@@ -1292,7 +1470,7 @@
                 <div class="item-thumb">
                     <img src="${e.thumb}" alt="${e.title}">
                     <div class="item-overlay">
-                        <button onclick="event.stopPropagation();showToast('${tag}: ${e.title}', 'info')" title="Open"><i class="fas ${icon}"></i></button>
+                                                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Open"><i class="fas ${icon}"></i></button>
                     </div>
                     <span class="interview-tag">${tag}</span>
                 </div>
@@ -1315,7 +1493,7 @@
                 <div class="item-thumb">
                     <img src="${e.thumb}" alt="${e.title}">
                     <div class="item-overlay">
-                        <button onclick="event.stopPropagation();showToast('${tag}: ${e.title}', 'info')" title="Open"><i class="fas ${icon}"></i></button>
+                                                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Open"><i class="fas ${icon}"></i></button>
                     </div>
                     <span class="interview-tag">${tag}</span>
                 </div>
@@ -1705,52 +1883,201 @@
         }).join('');
     }
     
-        let nowPlayingTimer = null;
-    let nowPlayingProgress = 0;
-    let nowPlayingIsPlaying = false;
+         // ─── MEDIA PLAYER ───
+    let mpCurrentItem = null;
+    let mpCurrentMediaEl = null;
+    let mpMode = 'docked';
+    let mpZoomLevel = 1;
+    let mpAllItems = [];   // populated lazily
 
-    function playWork(item) {
-        const bar = document.getElementById('nowPlayingBar');
-        document.getElementById('nowPlayingThumb').src = item.image;
-        document.getElementById('nowPlayingTitle').textContent = item.title;
-        const credit = workCredits[item.id];
-        document.getElementById('nowPlayingSub').textContent =
-            credit ? credit.type : 'Work';
-        document.getElementById('nowPlayingFill').style.width = '0%';
-        document.getElementById('nowPlayingPlayPause').innerHTML = '<i class="fas fa-pause"></i>';
-        bar.classList.add('visible');
-        nowPlayingProgress = 0;
-        nowPlayingIsPlaying = true;
-        startPlaybackTimer();
+    function mpResolveAllItems() {
+        mpAllItems = [
+            ...portfolioItems['Portfolios'],
+            ...(portfolioItems['Community Works'] || []),
+            ...gigEvents,
+            ...interviewItems,
+            ...communityItems
+        ];
+    }
+
+    function mpFindItem(id) {
+        if (!mpAllItems.length) mpResolveAllItems();
+        return mpAllItems.find(x => x.id === id);
     }
 
     function playWorkById(id) {
-        const item = portfolioItems['Portfolios'].find(x => x.id === id)
-            || (portfolioItems['Community Works'] || []).find(x => x.id === id);
-        if (item) playWork(item);
+        const item = mpFindItem(id);
+        if (item) mpLoad(item);
     }
 
-    function startPlaybackTimer() {
-        if (nowPlayingTimer) clearInterval(nowPlayingTimer);
-        nowPlayingTimer = setInterval(() => {
-            if (!nowPlayingIsPlaying) return;
-            nowPlayingProgress += 1;
-            if (nowPlayingProgress > 100) nowPlayingProgress = 0;
-            document.getElementById('nowPlayingFill').style.width = nowPlayingProgress + '%';
-        }, 1000);
+    function mpLoad(item) {
+        const player = document.getElementById('mediaPlayer');
+        const body = document.getElementById('mpBody');
+        const titleEl = document.getElementById('mpTitle');
+        const subEl = document.getElementById('mpSub');
+        const seekEl = document.getElementById('mpSeek');
+        const timeEl = document.getElementById('mpTime');
+        const playBtn = document.getElementById('mpPlayPause');
+
+        mpStopCurrentMedia();
+        mpCurrentItem = item;
+        mpZoomLevel = 1;
+
+        // Clear body but keep zoom controls
+        const zoomEl = body.querySelector('.mp-zoom-controls');
+        body.innerHTML = '';
+        if (zoomEl) body.appendChild(zoomEl);
+        else body.innerHTML = '<div class="mp-zoom-controls"><button onclick="mpZoomIn()"><i class="fas fa-search-plus"></i></button><button onclick="mpZoomOut()"><i class="fas fa-search-minus"></i></button><button onclick="mpZoomReset()"><i class="fas fa-compress"></i></button></div>';
+
+        player.setAttribute('data-type', item.mediaType || 'photo');
+        player.classList.add('open');
+        mpApplyMode();
+
+        titleEl.textContent = item.title || 'Untitled';
+        const credit = workCredits[item.id];
+        subEl.textContent = credit ? credit.type : (item.mediaType || 'Work');
+
+        if (item.mediaType === 'video') {
+            const v = document.createElement('video');
+            v.src = item.mediaUrl;
+            v.controls = false;
+            v.playsInline = true;
+            body.appendChild(v);
+            mpCurrentMediaEl = v;
+            v.addEventListener('timeupdate', mpSyncProgress);
+            v.addEventListener('loadedmetadata', mpSyncProgress);
+            v.addEventListener('play', () => mpUpdatePlayIcon(true));
+            v.addEventListener('pause', () => mpUpdatePlayIcon(false));
+            v.play().catch(() => {});
+        } else if (item.mediaType === 'audio') {
+            const art = document.createElement('div');
+            art.className = 'mp-audio-art';
+            art.innerHTML = `<img src="${item.image || item.thumb || ''}" alt=""><div class="mp-audio-label">Now Playing</div>`;
+            body.appendChild(art);
+            const a = document.createElement('audio');
+            a.src = item.mediaUrl;
+            a.preload = 'metadata';
+            body.appendChild(a);
+            mpCurrentMediaEl = a;
+            a.addEventListener('timeupdate', mpSyncProgress);
+            a.addEventListener('loadedmetadata', mpSyncProgress);
+            a.addEventListener('play', () => mpUpdatePlayIcon(true));
+            a.addEventListener('pause', () => mpUpdatePlayIcon(false));
+            a.play().catch(() => {});
+        } else {
+            // photo / design
+            const img = document.createElement('img');
+            img.src = item.mediaUrl || item.image || item.thumb || item.poster;
+            img.alt = item.title || '';
+            img.id = 'mpPhotoImg';
+            body.appendChild(img);
+            mpCurrentMediaEl = null;
+            seekEl.value = 0;
+            timeEl.textContent = '';
+            mpUpdatePlayIcon(false);
+            playBtn.style.display = 'none';
+        }
+        if (item.mediaType !== 'photo') playBtn.style.display = '';
     }
 
-    function togglePlayback() {
-        nowPlayingIsPlaying = !nowPlayingIsPlaying;
-        document.getElementById('nowPlayingPlayPause').innerHTML =
-            nowPlayingIsPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+    function mpStopCurrentMedia() {
+        const body = document.getElementById('mpBody');
+        const mediaEls = body.querySelectorAll('video, audio');
+        mediaEls.forEach(el => {
+            try { el.pause(); el.src = ''; el.load(); } catch (_) {}
+        });
+        mpCurrentMediaEl = null;
     }
 
-    function closeNowPlaying() {
-        document.getElementById('nowPlayingBar').classList.remove('visible');
-        if (nowPlayingTimer) { clearInterval(nowPlayingTimer); nowPlayingTimer = null; }
-        nowPlayingIsPlaying = false;
-        nowPlayingProgress = 0;
+    function mpSyncProgress() {
+        if (!mpCurrentMediaEl) return;
+        const d = mpCurrentMediaEl.duration || 0;
+        const t = mpCurrentMediaEl.currentTime || 0;
+        const seekEl = document.getElementById('mpSeek');
+        const timeEl = document.getElementById('mpTime');
+        if (d > 0) {
+            seekEl.value = (t / d) * 100;
+            timeEl.textContent = mpFmt(t) + ' / ' + mpFmt(d);
+        }
+    }
+
+    function mpFmt(sec) {
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function mpUpdatePlayIcon(playing) {
+        const btn = document.getElementById('mpPlayPause');
+        if (!btn) return;
+        btn.innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+    }
+
+    function mpTogglePlay() {
+        if (!mpCurrentMediaEl) return;
+        if (mpCurrentMediaEl.paused) mpCurrentMediaEl.play().catch(() => {});
+        else mpCurrentMediaEl.pause();
+    }
+
+    function mpSeek(val) {
+        if (!mpCurrentMediaEl || !mpCurrentMediaEl.duration) return;
+        mpCurrentMediaEl.currentTime = (val / 100) * mpCurrentMediaEl.duration;
+    }
+
+    function mpToggleMute() {
+        if (!mpCurrentMediaEl) return;
+        mpCurrentMediaEl.muted = !mpCurrentMediaEl.muted;
+        document.getElementById('mpMute').innerHTML = mpCurrentMediaEl.muted
+            ? '<i class="fas fa-volume-mute"></i>'
+            : '<i class="fas fa-volume-up"></i>';
+    }
+
+    function mpClose() {
+        mpStopCurrentMedia();
+        mpCurrentItem = null;
+        const player = document.getElementById('mediaPlayer');
+        player.classList.remove('open');
+        document.body.classList.remove('player-docked', 'player-half', 'player-fullscreen');
+        mpMode = 'docked';
+        mpApplyMode();
+    }
+
+    function mpCycleMode() {
+        const modes = ['docked', 'half', 'fullscreen'];
+        const idx = modes.indexOf(mpMode);
+        mpMode = modes[(idx + 1) % modes.length];
+        mpApplyMode();
+    }
+
+    function mpApplyMode() {
+        const player = document.getElementById('mediaPlayer');
+        player.setAttribute('data-mode', mpMode);
+        const icon = document.getElementById('mpModeIcon');
+        if (icon) {
+            icon.className = mpMode === 'fullscreen' ? 'fas fa-compress'
+                : mpMode === 'half' ? 'fas fa-window-minimize'
+                : 'fas fa-expand';
+        }
+        document.body.classList.remove('player-docked', 'player-half', 'player-fullscreen');
+        if (player.classList.contains('open')) {
+            document.body.classList.add('player-' + mpMode);
+        }
+    }
+
+    function mpZoomIn() {
+        mpZoomLevel = Math.min(3, mpZoomLevel + 0.2);
+        mpApplyZoom();
+    }
+    function mpZoomOut() {
+        mpZoomLevel = Math.max(0.5, mpZoomLevel - 0.2);
+        mpApplyZoom();
+    }
+    function mpZoomReset() {
+        mpZoomLevel = 1;
+        mpApplyZoom();
+    }
+    function mpApplyZoom() {
+        const img = document.getElementById('mpPhotoImg');
+        if (img) img.style.transform = 'scale(' + mpZoomLevel + ')';
     }
     
         // ─── SAVE WORK ───
@@ -1929,6 +2256,61 @@
           
             </div>`).join('');
     }
+    
+        // ─── WHEEL ZOOM FOR PHOTOS ───
+    document.addEventListener('wheel', function (e) {
+        const player = document.getElementById('mediaPlayer');
+        if (!player || !player.classList.contains('open')) return;
+        if (player.getAttribute('data-type') !== 'photo') return;
+        if (!e.target.closest('.mp-body')) return;
+        e.preventDefault();
+        if (e.deltaY < 0) mpZoomIn();
+        else mpZoomOut();
+    }, { passive: false });
+    
+        // ─── DRAG (docked mode only) ───
+    (function initDrag() {
+        const handle = document.getElementById('mpHandle');
+        const player = document.getElementById('mediaPlayer');
+        if (!handle || !player) return;
+
+        let dragging = false;
+        let startX = 0, startY = 0;
+        let startRight = 20, startBottom = 20;
+
+        handle.addEventListener('pointerdown', (e) => {
+            if (player.getAttribute('data-mode') !== 'docked') return;
+            if (!player.classList.contains('open')) return;
+            dragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            const rect = player.getBoundingClientRect();
+            startRight = window.innerWidth - rect.right;
+            startBottom = window.innerHeight - rect.bottom;
+            handle.setPointerCapture(e.pointerId);
+            e.preventDefault();
+        });
+
+        handle.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            let newRight = Math.max(8, Math.min(window.innerWidth - 60, startRight - dx));
+            let newBottom = Math.max(8, Math.min(window.innerHeight - 60, startBottom - dy));
+            player.style.right = newRight + 'px';
+            player.style.bottom = newBottom + 'px';
+            player.style.left = 'auto';
+            player.style.top = 'auto';
+        });
+
+        const endDrag = (e) => {
+            if (!dragging) return;
+            dragging = false;
+            try { handle.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+        handle.addEventListener('pointerup', endDrag);
+        handle.addEventListener('pointercancel', endDrag);
+    })();
 </script>
 </body>
 </html>
