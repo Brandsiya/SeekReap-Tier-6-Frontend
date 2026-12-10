@@ -711,11 +711,12 @@
             white-space: nowrap;
         }
 
-        /* Hide audio-only controls when photo */
-        .media-player[data-type="photo"] .mp-controls button,
-        .media-player[data-type="photo"] .mp-controls #mpSeek,
-        .media-player[data-type="photo"] .mp-controls .mp-time,
-        .media-player[data-type="photo"] .mp-controls #mpMute {
+                /* Hide only the play/seek/time/mute controls when photo.
+           Prev, Next, mode-toggle, and close stay visible. */
+        .media-player[data-type="photo"] #mpPlayPause,
+        .media-player[data-type="photo"] #mpSeek,
+        .media-player[data-type="photo"] .mp-time,
+        .media-player[data-type="photo"] #mpMute {
             display: none;
         }
 
@@ -2011,10 +2012,7 @@
         // Photos in docked mode are too cramped to be professional.
         // Auto-promote them to half-screen when first loaded in docked mode.
         // The user can still cycle back with the mode button.
-        if (item.mediaType === 'photo' && mpMode === 'docked') {
-            mpMode = 'half';
-            mpApplyMode();
-        }
+        
     }
     
         // ─── PREV / NEXT NAVIGATION ───
