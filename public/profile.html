@@ -235,7 +235,7 @@
 .content-overlay-zone.has-active-card > .back-to-portfolio { display: inline-flex; }
 
         .profile-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); position: relative; }
-         .section-content.active { position: static; width: 100%; z-index: 1; box-shadow: var(--shadow-lg); margin-bottom: 0; }
+         .section-content.active { position: relative; width: 100%; z-index: 1; box-shadow: var(--shadow-lg); margin-bottom: 0; }
         .card-close-btn { position: absolute; top: 12px; right: 12px; z-index: 5; background: var(--bg3); border: none; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-dim); font-size: 14px; transition: var(--transition); }
         .card-close-btn:hover { background: var(--bg4); color: var(--text); }
         .profile-card-header { padding: 18px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; }
@@ -310,29 +310,6 @@
         .portfolio-display-item .item-title { font-weight: 600; font-size: 13px; color: var(--text); flex: 1; margin-right: 8px; }
         .portfolio-display-item .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .portfolio-display-item .item-actions button { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px 6px; transition: var(--transition); font-size: 14px; }
-     
-        .portfolio-display-item .card-x-btn {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: rgba(0,0,0,0.6);
-    border: none;
-    color: #fff;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 4;
-    opacity: 0;
-    transition: var(--transition);
-}
-.portfolio-display-item:hover .card-x-btn { opacity: 1; }
-.portfolio-display-item .card-x-btn:hover { background: var(--red); color: #fff; }
-
 
         .portfolio-display-item .item-actions button:hover { color: var(--gold); }
 
@@ -1954,8 +1931,7 @@ function loadMoreCollaborators() {
                                 <button onclick="event.stopPropagation();saveWorkToDashboard('${item.id}', '${item.title}')" title="Save to my dashboard"><i class="fas fa-bookmark"></i></button>
                 <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
             `;
-          return `<div class="portfolio-display-item" id="work-${item.id}">
-    <button class="card-x-btn" onclick="event.stopPropagation();hideWorkCard('${item.id}')" title="Hide card"><i class="fas fa-times"></i></button>
+return `<div class="portfolio-display-item" id="work-${item.id}">
     <div class="item-thumb">
         <img src="${item.image}" alt="${item.title}">
         <div class="item-overlay">${overlayButtons}</div>
@@ -2289,20 +2265,6 @@ function loadMoreCollaborators() {
             if (card) card.style.zIndex = '3';
         }
     }
-    
-    // Hides a work card from the current view (client-side only — does not delete
-// the work). The card returns on page reload / category switch.
-// BACKEND TODO: for real hide, POST /api/works/{id}/hide.
-function hideWorkCard(id) {
-    const card = document.getElementById('work-' + id);
-    if (card) {
-        card.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
-        card.style.opacity = '0';
-        card.style.transform = 'scale(0.95)';
-        setTimeout(() => card.remove(), 200);
-    }
-    showToast('Card hidden. Refresh to restore.', 'info');
-}
 
     document.addEventListener('click', function (e) {
         if (!e.target.closest('.item-actions')) {
