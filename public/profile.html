@@ -103,6 +103,10 @@
         .dropdown-item i { width: 18px; text-align: center; color: var(--text-dim); font-size: 14px; }
         .dropdown-item:hover i { color: var(--gold-light); }
         .dropdown-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 0; }
+        .dropdown-item-danger { color: var(--red) !important; }
+.dropdown-item-danger:hover { color: var(--red) !important; background: rgba(244, 67, 54, 0.08) !important; }
+.dropdown-item-danger i { color: var(--red) !important; }
+.dropdown-item-danger:hover i { color: var(--red) !important; }
         
         .header-plan-block { display: flex; align-items: center; gap: 6px; background: var(--gold-dim); padding: 4px 10px; border-radius: 20px; border: 1px solid var(--gold-border); flex-shrink: 0; }
         .plan-indicator { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -145,7 +149,7 @@
         .profile-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
         .badge-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 30px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
         .badge-verified { background: rgba(76, 175, 80, 0.15); color: var(--green); }
-        .badge-creator { background: var(--gold-light); color: var(--gold); border: 1px solid var(--gold-border); }
+        .badge-creator { background: var(--gold); color: #000; border: 1px solid var(--gold-dark); font-weight: 700; }
 
         .hero-metrics-actions-bar { border-top: 1px solid var(--border-light); padding: 16px 40px; display: flex; flex-direction: column; align-items: stretch; gap: 16px; background: linear-gradient(to bottom, var(--bg2), var(--bg3)); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
         .profile-stats-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; width: 100%; }
@@ -190,8 +194,15 @@
 .zone-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .content-overlay-zone.has-active-card .profile-layout-grid {
     grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    gap: 0;
     margin-top: 0;
 }
+.content-overlay-zone.has-active-card .main-lane:not(:has(.section-content.active)),
+.content-overlay-zone.has-active-card .side-lane:not(:has(.section-content.active)) {
+    display: none;
+}
+
 @media (max-width: 1024px) {
     .zone-layout { grid-template-columns: 1fr; }
     .collaborators-sidebar { order: -1; }
@@ -235,12 +246,15 @@
         .portfolio-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
         .portfolio-heading { font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
         .portfolio-heading i { color: var(--gold); }
-        .portfolio-search { display: flex; align-items: center; flex: 1 1 220px; max-width: 360px; background: var(--bg3); border: 1px solid var(--border); border-radius: 30px; padding: 0 6px 0 16px; transition: var(--transition); }
-        .portfolio-search:focus-within { border-color: var(--gold); background: var(--bg2); }
-        .portfolio-search input { flex: 1; min-width: 0; border: none; background: transparent; padding: 7px 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); outline: none; }
-        .portfolio-search input::placeholder { color: var(--text-muted); }
-        .portfolio-search-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--transition); flex-shrink: 0; }
-        .portfolio-search-btn:hover { background: var(--gold-dim); color: var(--gold); }
+        
+        /* Portfolio search — styled to match topbar search */
+.portfolio-search { display: flex; align-items: center; flex: 1 1 220px; max-width: 360px; background: var(--bg3); border: 1px solid rgba(255,255,255,0.08); border-radius: 30px; padding: 0 6px 0 16px; transition: var(--t); gap: 4px; }
+.portfolio-search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-dim); background: var(--bg3); }
+.portfolio-search input { flex: 1; min-width: 0; border: none; background: transparent; padding: 8px 0; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); outline: none; }
+.portfolio-search input::placeholder { color: var(--text-dim); }
+.portfolio-search-btn { background: none; border: none; color: var(--text-dim); cursor: pointer; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: var(--t); flex-shrink: 0; }
+.portfolio-search-btn:hover { background: var(--surface2); color: var(--gold-light); }
+        
         .portfolio-count { font-size: 12px; color: var(--text-muted); }
         .portfolio-filter-wrapper { display: flex; align-items: center; gap: 12px; }
         .portfolio-filter-select { background: var(--bg2); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--text-dim); cursor: pointer; transition: var(--transition); height: 30px; }
@@ -296,6 +310,30 @@
         .portfolio-display-item .item-title { font-weight: 600; font-size: 13px; color: var(--text); flex: 1; margin-right: 8px; }
         .portfolio-display-item .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .portfolio-display-item .item-actions button { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px 6px; transition: var(--transition); font-size: 14px; }
+     
+        .portfolio-display-item .card-x-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: #fff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 4;
+    opacity: 0;
+    transition: var(--transition);
+}
+.portfolio-display-item:hover .card-x-btn { opacity: 1; }
+.portfolio-display-item .card-x-btn:hover { background: var(--red); color: #fff; }
+
+
         .portfolio-display-item .item-actions button:hover { color: var(--gold); }
 
         .collaborators-sidebar { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px; box-shadow: var(--shadow); }
@@ -854,7 +892,7 @@
                 <div class="dropdown-divider"></div>
                 <button class="dropdown-item" onclick="simulateAction('Recommend creator form opening...')"><i class="fas fa-thumbs-up"></i> Recommend Creator</button>
                 <button class="dropdown-item" onclick="simulateAction('Report profile form opening...')"><i class="fas fa-flag"></i> Report Profile</button>
-                <button class="dropdown-item" onclick="simulateAction('User blocked.')"><i class="fas fa-ban"></i> Block User</button>
+                <button class="dropdown-item dropdown-item-danger" onclick="simulateAction('User blocked.')"><i class="fas fa-ban"></i> Block User</button>
             </div>
         </div>
 
@@ -1084,7 +1122,7 @@
                             <div class="portfolio-header-row">
                                 <h3 class="portfolio-heading"><i class="fas fa-folder-open"></i> <span id="portfolioDisplayTitle">Portfolios</span></h3>
                                 <div class="portfolio-search">
-                                    <input type="text" id="portfolioSearchInput" placeholder="Search Portfolios or ssets..." aria-label="Search portfolio" onkeydown="if (event.key === 'Enter') { runPortfolioSearch(); }">
+                                    <input type="text" id="portfolioSearchInput" placeholder="Search Portfolios or Assets..." aria-label="Search portfolio" onkeydown="if (event.key === 'Enter') { runPortfolioSearch(); }">
                                     <button class="portfolio-search-btn" onclick="runPortfolioSearch()" aria-label="Search"><i class="fas fa-search"></i></button>
                                 </div>
                                 <div class="portfolio-filter-wrapper">
@@ -1094,13 +1132,15 @@
                                         <button data-privacy="private" onclick="setPrivacy('private')"><i class="fas fa-lock"></i> Private</button>
                                     </div>
                                     <select class="portfolio-filter-select" id="portfolioFilter" onchange="filterPortfolioWorks(this.value)">
-                                        <option value="all">All Works</option>
-                                        <option value="music">Music</option>
-                                        <option value="video">Video</option>
-                                        <option value="photo">Photography</option>
-                                        <option value="design">Design</option>
-                                        <option value="writing">Writing</option>
-                                    </select>
+    <option value="all">All Works</option>
+    <option value="audio">Audio</option>
+    <option value="vocal">Vocal</option>
+    <option value="video">Video</option>
+    <option value="photo">Photography</option>
+    <option value="design">Design</option>
+    <option value="coding">Coding</option>
+    <option value="writing">Writing</option>
+</select>
                                 </div>
                             </div>
                             <div class="portfolio-category-tabs" id="portfolioCategoryTabs" role="group" aria-label="Portfolio categories">
@@ -1231,9 +1271,9 @@
                                <div class="more-like-this">
                         <h3><i class="fas fa-users"></i> More Like This</h3>
                         <div class="more-like-grid" id="moreLikeGrid"></div>
-                        <button class="view-more-btn" onclick="showToast('Loading more similar profiles...', 'info')">
-                            View more <i class="fas fa-arrow-right"></i>
-                        </button>
+                        <button class="view-more-btn" id="viewMoreSimilarBtn" onclick="loadMoreSimilarProfiles()">
+    View more <i class="fas fa-arrow-right"></i>
+</button>
                     </div>
 
                 </div>
@@ -1241,9 +1281,9 @@
                 <aside class="collaborators-sidebar">
                     <h4><i class="fas fa-handshake"></i> Collaborators</h4>
                     <div id="collaboratorsList"></div>
-                    <button class="view-more-btn" onclick="showToast('Loading more collaborators...', 'info')">
-                        View more <i class="fas fa-arrow-right"></i>
-                    </button>
+                    <button class="view-more-btn" id="viewMoreCollabBtn" onclick="loadMoreCollaborators()">
+    View more <i class="fas fa-arrow-right"></i>
+</button>
                 </aside>
 
             </div>
@@ -1410,6 +1450,16 @@
         { name: 'Eli Stone', handle: '@elistone', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop', badge: 'Composer' },
         { name: 'Zara Blake', handle: '@zarablake', avatar: 'https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?q=80&w=100&auto=format&fit=crop', badge: 'Designer' }
     ];
+    
+    // Extended collaborator pool — added when user clicks "View more" in the sidebar.
+// BACKEND TODO: GET /api/users/me/collaborators?page=2
+const extraCollaborators = [
+    { name: 'Thabo Mokoena', handle: '@thabomokoena', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop', badge: 'Producer' },
+    { name: 'Naledi Khumalo', handle: '@naledikhumalo', avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=100&auto=format&fit=crop', badge: 'Vocalist' },
+    { name: 'Sipho Ndlovu', handle: '@siphondlovu', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=100&auto=format&fit=crop', badge: 'Sound Engineer' },
+    { name: 'Amara Okafor', handle: '@amaraokafor', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop', badge: 'Photographer' },
+    { name: 'Jordan van der Merwe', handle: '@jordanvdm', avatar: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=100&auto=format&fit=crop', badge: 'Videographer' }
+];
 
         // BACKEND TODO: mediaUrl comes from CDN / signed URL in production.
     const portfolioItems = {
@@ -1819,6 +1869,29 @@
             { label: 'Format', value: 'Vector · SVG' }
         ]}
     };
+    
+    // Appends the extra collaborators to the sidebar list and hides the button.
+// Prevents duplicates if clicked twice.
+let collaboratorsLoaded = false;
+function loadMoreCollaborators() {
+    if (collaboratorsLoaded) return;
+    collaboratorsLoaded = true;
+    const container = document.getElementById('collaboratorsList');
+    const extra = extraCollaborators.map(c => {
+        return `<a href="/profile/${c.handle.replace('@', '')}" class="collaborator-item" onclick="event.preventDefault();showToast('Redirecting to ${c.name}\\'s profile', 'info')">
+            <img src="${c.avatar}" alt="${c.name}" class="collaborator-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <span class="collaborator-avatar-fallback" style="display:none;">${c.name.charAt(0)}</span>
+            <div class="collaborator-info">
+                <div class="collaborator-name">${c.name}</div>
+                <div class="collaborator-handle">${c.handle} <span class="collaborator-badge">${c.badge}</span></div>
+            </div>
+            <i class="fas fa-chevron-right arrow-icon"></i>
+        </a>`;
+    }).join('');
+    container.insertAdjacentHTML('beforeend', extra);
+    const btn = document.getElementById('viewMoreCollabBtn');
+    if (btn) btn.style.display = 'none';
+}
 
     function renderCredits(item) {
         const c = workCredits[item.id];
@@ -1881,11 +1954,12 @@
                                 <button onclick="event.stopPropagation();saveWorkToDashboard('${item.id}', '${item.title}')" title="Save to my dashboard"><i class="fas fa-bookmark"></i></button>
                 <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
             `;
-            return `<div class="portfolio-display-item" id="work-${item.id}">
-                <div class="item-thumb">
-                    <img src="${item.image}" alt="${item.title}">
-                    <div class="item-overlay">${overlayButtons}</div>
-                </div>
+          return `<div class="portfolio-display-item" id="work-${item.id}">
+    <button class="card-x-btn" onclick="event.stopPropagation();hideWorkCard('${item.id}')" title="Hide card"><i class="fas fa-times"></i></button>
+    <div class="item-thumb">
+        <img src="${item.image}" alt="${item.title}">
+        <div class="item-overlay">${overlayButtons}</div>
+    </div>
                 <div class="item-info">
                     <span class="item-title">${item.title}</span>
                     <div class="item-actions">
@@ -2215,6 +2289,20 @@
             if (card) card.style.zIndex = '3';
         }
     }
+    
+    // Hides a work card from the current view (client-side only — does not delete
+// the work). The card returns on page reload / category switch.
+// BACKEND TODO: for real hide, POST /api/works/{id}/hide.
+function hideWorkCard(id) {
+    const card = document.getElementById('work-' + id);
+    if (card) {
+        card.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.95)';
+        setTimeout(() => card.remove(), 200);
+    }
+    showToast('Card hidden. Refresh to restore.', 'info');
+}
 
     document.addEventListener('click', function (e) {
         if (!e.target.closest('.item-actions')) {
@@ -2354,6 +2442,19 @@
         { name: 'Maya Nova', role: 'Photographer · Art Director', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop' },
         { name: 'Eli Stone', role: 'Composer · Sound Designer', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop' }
     ];
+    
+    // Extended "More Like This" pool — added when user clicks "View more".
+// BACKEND TODO: GET /api/users/me/similar?page=2
+const extraSimilarProfiles = [
+    { name: 'Thandi Mkhize', role: 'Vocalist · Performer', avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=100&auto=format&fit=crop' },
+    { name: 'Ravi Patel', role: 'Music Producer · DJ', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=100&auto=format&fit=crop' },
+    { name: 'Nia Adams', role: 'Songwriter · Composer', avatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=100&auto=format&fit=crop' },
+    { name: 'David Osei', role: 'Sound Engineer · Mixer', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=100&auto=format&fit=crop' },
+    { name: 'Lerato Dube', role: 'Visual Artist · Illustrator', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=100&auto=format&fit=crop' },
+    { name: 'Michael Chen', role: 'Videographer · Director', avatar: 'https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=100&auto=format&fit=crop' },
+    { name: 'Fatima Hassan', role: 'Photographer · Retoucher', avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=100&auto=format&fit=crop' },
+    { name: 'James Nkosi', role: 'Producer · Arranger', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop' }
+];
 
     function renderMoreLikeThis() {
         const grid = document.getElementById('moreLikeGrid');
@@ -2368,6 +2469,26 @@
           
             </div>`).join('');
     }
+    
+// Appends the extra similar profiles and hides the button.
+let similarLoaded = false;
+function loadMoreSimilarProfiles() {
+    if (similarLoaded) return;
+    similarLoaded = true;
+    const grid = document.getElementById('moreLikeGrid');
+    const extra = extraSimilarProfiles.map(p => `
+        <div class="more-like-card" onclick="window.location.href='/profile/${p.name.toLowerCase().replace(/\s+/g, '')}'">
+            <img src="${p.avatar}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <span class="more-like-avatar-fallback" style="display:none;">${p.name.charAt(0)}</span>
+            <div class="more-like-name">${p.name}</div>
+            <div class="more-like-role">${p.role}</div>
+            <button class="more-like-follow" onclick="event.stopPropagation();window.location.href='/profile/${p.name.toLowerCase().replace(/\s+/g, '')}'">View</button>
+        </div>
+    `).join('');
+    grid.insertAdjacentHTML('beforeend', extra);
+    const btn = document.getElementById('viewMoreSimilarBtn');
+    if (btn) btn.style.display = 'none';
+}
     
         // ─── WHEEL ZOOM FOR PHOTOS ───
     document.addEventListener('wheel', function (e) {
