@@ -867,6 +867,10 @@
                 <button class="dropdown-item" onclick="simulateAction('Downloading Profile as PDF...')"><i class="fas fa-file-pdf"></i> Download as PDF</button>
                 <button class="dropdown-item" onclick="simulateAction('Downloading Profile as PNG...')"><i class="fas fa-file-image"></i> Download as PNG</button>
                 <div class="dropdown-divider"></div>
+                <div class="dropdown-divider"></div>
+<button class="dropdown-item" onclick="saveProfileToDashboard()"><i class="fas fa-bookmark"></i> Save Profile</button>
+<div class="dropdown-divider"></div>
+<button class="dropdown-item" onclick="simulateAction('Recommend creator form opening...')"><i class="fas fa-thumbs-up"></i> Recommend Creator</button>
                 <button class="dropdown-item" onclick="simulateAction('Recommend creator form opening...')"><i class="fas fa-thumbs-up"></i> Recommend Creator</button>
                 <button class="dropdown-item" onclick="simulateAction('Report profile form opening...')"><i class="fas fa-flag"></i> Report Profile</button>
                 <button class="dropdown-item dropdown-item-danger" onclick="simulateAction('User blocked.')"><i class="fas fa-ban"></i> Block User</button>
@@ -1446,7 +1450,10 @@ const extraCollaborators = [
             { id: 'p3', title: 'Vocal Isolation Profile', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', category: 'music', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3' },
             { id: 'p4', title: 'Modular Synthesizer Grid', image: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=400&auto=format&fit=crop', category: 'design', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop' },
             { id: 'p5', title: 'Backstage Silhouette Study', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop', category: 'photo', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop' },
-            { id: 'p6', title: 'Acoustic Diffuser Shadows', image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=400&auto=format&fit=crop', category: 'design', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop' }
+            { id: 'p6', title: 'Acoustic Diffuser Shadows', image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=400&auto=format&fit=crop', category: 'design', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop' },
+             { id: 'v1', title: 'Aurora — Vocal Performance', image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', category: 'vocal', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3' },
+{ id: 'v2', title: 'Whispers in the Dark — Vocal Cover', image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=400&auto=format&fit=crop', category: 'vocal', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3' },
+{ id: 'v3', title: 'Unplugged Session — Live Vocal', image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=400&auto=format&fit=crop', category: 'vocal', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3' }
         ],
         'Community Works': [
             { id: 'cw1', title: 'Cape Flats Youth Beat Project', image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop', category: 'music', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3' },
@@ -1456,27 +1463,27 @@ const extraCollaborators = [
     };
     
     const gigEvents = [
-        { id: 'g1', title: 'Afropunk Festival', venue: 'Cape Town Stadium', date: 'Sat 14 Mar 2026', status: 'Headliner', poster: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=1200&auto=format&fit=crop' },
-        { id: 'g2', title: 'Boiler Room Live', venue: 'Johannesburg CBD', date: 'Fri 03 Apr 2026', status: 'Confirmed', poster: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop' },
-        { id: 'g3', title: 'Nova Dawn Album Launch', venue: 'Nova Studios, Cape Town', date: 'Sat 22 Nov 2026', status: 'Sold Out', poster: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop' }
+        { id: 'g1', title: 'Afropunk Festival', venue: 'Cape Town Stadium', date: 'Sat 14 Mar 2026', status: 'Headliner', poster: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=1200&auto=format&fit=crop', category: 'music' },
+        { id: 'g2', title: 'Boiler Room Live', venue: 'Johannesburg CBD', date: 'Fri 03 Apr 2026', status: 'Confirmed', poster: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop', category: 'music' },
+        { id: 'g3', title: 'Nova Dawn Album Launch', venue: 'Nova Studios, Cape Town', date: 'Sat 22 Nov 2026', status: 'Sold Out', poster: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1200&auto=format&fit=crop', category: 'music' }
     ];
 
-    const interviewItems = [
-        { id: 'i1', kind: 'video', title: 'Behind Nova Dawn — TV Interview', source: 'SABC 3', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4' },
-        { id: 'i2', kind: 'audio', title: 'The Producer Podcast · Ep. 42', source: 'Apple Podcasts', thumb: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=400&auto=format&fit=crop', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3' },
-        { id: 'i3', kind: 'paper', title: 'Mail & Guardian — Profile Feature', source: 'Mail & Guardian', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop' },
-        { id: 'i4', kind: 'video', title: 'Afropunk Backstage Film', source: 'YouTube', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4' },
-        { id: 'i5', kind: 'audio', title: 'Radio 2000 — Morning Show', source: 'SABC Radio', thumb: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=400&auto=format&fit=crop', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3' },
-        { id: 'i6', kind: 'paper', title: 'The Star — Album Review', source: 'The Star', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop' }
+        const interviewItems = [
+        { id: 'i1', kind: 'video', title: 'Behind Nova Dawn — TV Interview', source: 'SABC 3', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4', category: 'video' },
+        { id: 'i2', kind: 'audio', title: 'The Producer Podcast · Ep. 42', source: 'Apple Podcasts', thumb: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=400&auto=format&fit=crop', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3', category: 'music' },
+        { id: 'i3', kind: 'paper', title: 'Mail & Guardian — Profile Feature', source: 'Mail & Guardian', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop', category: 'writing' },
+        { id: 'i4', kind: 'video', title: 'Afropunk Backstage Film', source: 'YouTube', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4', category: 'video' },
+        { id: 'i5', kind: 'audio', title: 'Radio 2000 — Morning Show', source: 'SABC Radio', thumb: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=400&auto=format&fit=crop', mediaType: 'audio', mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3', category: 'music' },
+        { id: 'i6', kind: 'paper', title: 'The Star — Album Review', source: 'The Star', thumb: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1200&auto=format&fit=crop', category: 'writing' }
     ];
 
-        const communityItems = [
-        { id: 'cc1', type: 'video', title: 'Cape Flats Youth Beat Project', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4' },
-        { id: 'cc2', type: 'photo', title: 'Mural Restoration — Bo-Kaap', org: 'Cape Arts Trust', thumb: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop' },
-        { id: 'cc3', type: 'logo', title: 'Music For Change Initiative', org: 'Music For Change', thumb: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop' },
-        { id: 'cc4', type: 'photo', title: 'Community Radio Jingle Pack', org: 'Ubuntu FM', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=1200&auto=format&fit=crop' },
-        { id: 'cc5', type: 'video', title: 'Heritage Day Documentary', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4' },
-        { id: 'cc6', type: 'logo', title: 'Youth Beat Program', org: 'Cape Music Trust', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop' }
+          const communityItems = [
+        { id: 'cc1', type: 'video', title: 'Cape Flats Youth Beat Project', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4', category: 'video' },
+        { id: 'cc2', type: 'photo', title: 'Mural Restoration — Bo-Kaap', org: 'Cape Arts Trust', thumb: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=1200&auto=format&fit=crop', category: 'photo' },
+        { id: 'cc3', type: 'logo', title: 'Music For Change Initiative', org: 'Music For Change', thumb: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop', category: 'design' },
+        { id: 'cc4', type: 'photo', title: 'Community Radio Jingle Pack', org: 'Ubuntu FM', thumb: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1516280440614-37939bbacd6a?q=80&w=1200&auto=format&fit=crop', category: 'photo' },
+        { id: 'cc5', type: 'video', title: 'Heritage Day Documentary', org: 'Nova Foundation', thumb: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=400&auto=format&fit=crop', mediaType: 'video', mediaUrl: 'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4', category: 'video' },
+        { id: 'cc6', type: 'logo', title: 'Youth Beat Program', org: 'Cape Music Trust', thumb: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400&auto=format&fit=crop', mediaType: 'photo', mediaUrl: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop', category: 'design' }
     ];
 
     const scheduleEvents = [
@@ -1487,39 +1494,72 @@ const extraCollaborators = [
         { day: 27, type: 'studio', label: 'Mixing Day' }
     ];
 
-    function renderGigs() {
-        return gigEvents.map(e => `
-            <div class="portfolio-display-item gig-card">
+        function renderGigs() {
+        let items = gigEvents;
+        if (currentFilter && currentFilter !== 'all') {
+            items = items.filter(item => item.category === currentFilter);
+        }
+        return items.map(e => {
+            const overlayButtons = `
+                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Play"><i class="fas fa-play"></i></button>
+                <button onclick="event.stopPropagation();openShareDialog('${e.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
+                <button onclick="event.stopPropagation();saveWorkToDashboard('${e.id}', '${e.title}')" title="Save to my dashboard"><i class="fas fa-bookmark"></i></button>
+                <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
+            `;
+            return `
+            <div class="portfolio-display-item gig-card" id="work-${e.id}">
                 <div class="item-thumb">
                     <img src="${e.poster}" alt="${e.title}">
-                                        <div class="item-overlay"><button onclick="event.stopPropagation();showToast('Opening event: ${e.title}', 'info')" title="Open"><i class="fas fa-ticket-alt"></i></button><button onclick="event.stopPropagation();playWorkById('${e.id}')" title="View poster"><i class="fas fa-expand"></i></button></div>
+                    <div class="item-overlay">${overlayButtons}</div>
                 </div>
                 <div class="item-info">
                     <span class="item-title">${e.title}</span>
+                    <div class="item-actions">
+                        <button onclick="event.stopPropagation();window.location.href='studio.html'" title="Open in Studio"><i class="fas fa-sliders-h"></i></button>
+                        <button onclick="event.stopPropagation();toggleWorkCredits('${e.id}', event)" title="View Credits"><i class="fas fa-list-ul"></i></button>
+                    </div>
+                </div>
+                <div class="credits-dropdown" id="credits-${e.id}">
+                    ${renderCredits(e)}
                 </div>
                 <div class="gig-meta">
                     <div class="credits-row"><span class="credits-role">Venue</span><span class="credits-name">${e.venue}</span></div>
                     <div class="credits-row"><span class="credits-role">Date</span><span class="credits-name">${e.date}</span></div>
                     <div class="credits-row"><span class="credits-role">Status</span><span class="credits-name">${e.status}</span></div>
                 </div>
-            </div>`).join('');
+            </div>`;
+        }).join('');
     }
 
-    function renderInterviews() {
-        return interviewItems.map(e => {
-            const icon = e.kind === 'video' ? 'fa-play-circle' : e.kind === 'audio' ? 'fa-headphones' : 'fa-newspaper';
-            const tag  = e.kind === 'video' ? 'Video' : e.kind === 'audio' ? 'Audio' : 'Press';
+        function renderInterviews() {
+        let items = interviewItems;
+        if (currentFilter && currentFilter !== 'all') {
+            items = items.filter(item => item.category === currentFilter);
+        }
+        return items.map(e => {
+            const tag = e.kind === 'video' ? 'Video' : e.kind === 'audio' ? 'Audio' : 'Press';
+            const overlayButtons = `
+                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Play"><i class="fas fa-play"></i></button>
+                <button onclick="event.stopPropagation();openShareDialog('${e.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
+                <button onclick="event.stopPropagation();saveWorkToDashboard('${e.id}', '${e.title}')" title="Save to my dashboard"><i class="fas fa-bookmark"></i></button>
+                <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
+            `;
             return `
-            <div class="portfolio-display-item interview-card">
+            <div class="portfolio-display-item interview-card" id="work-${e.id}">
                 <div class="item-thumb">
                     <img src="${e.thumb}" alt="${e.title}">
-                    <div class="item-overlay">
-                                                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Open"><i class="fas ${icon}"></i></button>
-                    </div>
+                    <div class="item-overlay">${overlayButtons}</div>
                     <span class="interview-tag">${tag}</span>
                 </div>
                 <div class="item-info">
                     <span class="item-title">${e.title}</span>
+                    <div class="item-actions">
+                        <button onclick="event.stopPropagation();window.location.href='studio.html'" title="Open in Studio"><i class="fas fa-sliders-h"></i></button>
+                        <button onclick="event.stopPropagation();toggleWorkCredits('${e.id}', event)" title="View Credits"><i class="fas fa-list-ul"></i></button>
+                    </div>
+                </div>
+                <div class="credits-dropdown" id="credits-${e.id}">
+                    ${renderCredits(e)}
                 </div>
                 <div class="gig-meta">
                     <div class="credits-row"><span class="credits-role">Source</span><span class="credits-name">${e.source}</span></div>
@@ -1528,21 +1568,35 @@ const extraCollaborators = [
         }).join('');
     }
 
-    function renderCommunity() {
-        return communityItems.map(e => {
-            const icon = e.type === 'video' ? 'fa-play-circle' : e.type === 'photo' ? 'fa-camera' : 'fa-building';
-            const tag  = e.type === 'video' ? 'Video' : e.type === 'photo' ? 'Photo' : 'Organization';
+        function renderCommunity() {
+        let items = communityItems;
+        if (currentFilter && currentFilter !== 'all') {
+            items = items.filter(item => item.category === currentFilter);
+        }
+        return items.map(e => {
+            const tag = e.type === 'video' ? 'Video' : e.type === 'photo' ? 'Photo' : 'Organization';
+            const overlayButtons = `
+                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Play"><i class="fas fa-play"></i></button>
+                <button onclick="event.stopPropagation();openShareDialog('${e.title}')" title="Share"><i class="fas fa-share-alt"></i></button>
+                <button onclick="event.stopPropagation();saveWorkToDashboard('${e.id}', '${e.title}')" title="Save to my dashboard"><i class="fas fa-bookmark"></i></button>
+                <button onclick="event.stopPropagation();window.location.href='report_work.html'" title="Report"><i class="fas fa-flag"></i></button>
+            `;
             return `
-            <div class="portfolio-display-item community-card">
+            <div class="portfolio-display-item community-card" id="work-${e.id}">
                 <div class="item-thumb">
                     <img src="${e.thumb}" alt="${e.title}">
-                    <div class="item-overlay">
-                                                <button onclick="event.stopPropagation();playWorkById('${e.id}')" title="Open"><i class="fas ${icon}"></i></button>
-                    </div>
+                    <div class="item-overlay">${overlayButtons}</div>
                     <span class="interview-tag">${tag}</span>
                 </div>
                 <div class="item-info">
                     <span class="item-title">${e.title}</span>
+                    <div class="item-actions">
+                        <button onclick="event.stopPropagation();window.location.href='studio.html'" title="Open in Studio"><i class="fas fa-sliders-h"></i></button>
+                        <button onclick="event.stopPropagation();toggleWorkCredits('${e.id}', event)" title="View Credits"><i class="fas fa-list-ul"></i></button>
+                    </div>
+                </div>
+                <div class="credits-dropdown" id="credits-${e.id}">
+                    ${renderCredits(e)}
                 </div>
                 <div class="gig-meta">
                     <div class="credits-row"><span class="credits-role">Organization</span><span class="credits-name">${e.org}</span></div>
@@ -1884,7 +1938,9 @@ function loadMoreCollaborators() {
         const grid = document.getElementById('portfolioGridDisplay');
         const count = document.getElementById('portfolioItemCount');
         
+        updatePrivacyToggle(category);
                 updatePrivacyToggle(category);
+        updateFilterVisibility(category);
 
         if (category === 'gigs') {
             grid.innerHTML = renderGigs();
@@ -1906,6 +1962,14 @@ function loadMoreCollaborators() {
             count.textContent = scheduleEvents.length;
             return;
         }
+        
+            // Show/hide the portfolio filter dropdown based on the active category.
+    // Schedule has no meaningful filter, so hide it there.
+    function updateFilterVisibility(category) {
+        const el = document.getElementById('portfolioFilter');
+        if (!el) return;
+        el.style.display = (category === 'schedule') ? 'none' : '';
+    }
 
         let items = portfolioItems['Portfolios'];
 
@@ -2251,6 +2315,19 @@ return `<div class="portfolio-display-item" id="work-${item.id}">
     function saveWorkToDashboard(workId, workTitle) {
         showToast('Saved to your dashboard: ' + workTitle, 'success');
     }
+        // ─── SAVE PROFILE ───
+    // Saves this profile into the viewer's saved-profiles collection.
+    // Same user-scoped behaviour as saveWorkToDashboard: the profile page
+    // itself never shows a saved list — only user_dashboard.html reads it.
+    // The viewer can return to this profile later from their dashboard.
+    //
+    // BACKEND TODO: POST /api/users/me/saved-profiles
+    //   body: { profileId, savedAt: new Date().toISOString() }
+    // GET endpoint for dashboard: GET /api/users/me/saved-profiles
+    //   → [{ profileId, savedAt, profileMetadata }]
+    function saveProfileToDashboard() {
+        showToast('Profile saved to your dashboard', 'success');
+    }
 
         function toggleWorkCredits(id, event) {
         if (event) { event.stopPropagation(); event.preventDefault(); }
@@ -2307,8 +2384,13 @@ return `<div class="portfolio-display-item" id="work-${item.id}">
         }
     }
 
-        function setPortfolioCategory(category) {
+         function setPortfolioCategory(category) {
         currentCategory = category;
+        // Reset the filter to "All Works" when switching categories, so a filter
+        // applied to one category doesn't silently hide everything in another.
+        currentFilter = 'all';
+        const filterEl = document.getElementById('portfolioFilter');
+        if (filterEl) filterEl.value = 'all';
         document.querySelectorAll('.portfolio-category-tab').forEach(tab => {
             const isActive = tab.getAttribute('data-category') === category;
             tab.classList.toggle('active', isActive);
