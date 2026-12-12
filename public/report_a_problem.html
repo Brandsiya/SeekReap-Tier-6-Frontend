@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report a Problem - SeekReap</title>
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- DARK THEME VARIABLES --- */
+    :root {
+      --bg-main: #0b0c10;
+      --bg-card: #1a1c23;
+      --bg-card-hover: #22252e;
+      --bg-input: #12141a;
+      
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      
+      --accent-gold: #fbbf24;
+      --accent-gold-hover: #f59e0b;
+      --accent-gold-dim: rgba(251, 191, 36, 0.1);
+      
+      --border-color: #2d303a;
+      --border-light: #374151;
+      
+      --error: #ef4444;
+      --success: #10b981;
+      
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 650px;
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-color);
+    }
+
+    .header {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .header-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-gold-dim);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    label i {
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      width: 14px;
+      text-align: center;
+    }
+
+    .required {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    /* Input Wrapper for Icons inside inputs */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper > i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+      padding-left: 42px !important;
+    }
+
+    .input-wrapper input:focus + i,
+    .input-wrapper select:focus + i {
+      color: var(--accent-gold);
+    }
+
+    /* Chevron for select */
+    .select-wrapper {
+      position: relative;
+    }
+    
+    .select-wrapper::after {
+      content: '\f078';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      pointer-events: none;
+    }
+
+    .select-wrapper select {
+      padding-left: 42px !important;
+      padding-right: 40px !important;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background-color: var(--bg-input);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px var(--accent-gold-dim);
+    }
+
+    select option {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      padding-left: 14px !important;
+    }
+
+    /* Textarea wrapper icon */
+    .textarea-wrapper {
+      position: relative;
+    }
+    .textarea-wrapper > i {
+      position: absolute;
+      left: 14px;
+      top: 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .textarea-wrapper textarea {
+      padding-left: 42px !important;
+    }
+    .textarea-wrapper textarea:focus + i {
+      color: var(--accent-gold);
+    }
+
+    /* --- FILE UPLOAD ZONE --- */
+    .file-upload {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      background-color: var(--bg-input);
+    }
+
+    .file-upload:hover {
+      border-color: var(--accent-gold);
+      background-color: var(--bg-card-hover);
+    }
+
+    .file-upload:hover .upload-icon {
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .file-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      font-size: 1.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      transition: all 0.2s;
+    }
+
+    .file-upload span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .file-name {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+    
+    .file-name i {
+      margin-right: 4px;
+    }
+
+    /* --- ERROR MESSAGES --- */
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+    
+    .error-msg i {
+      margin-right: 4px;
+    }
+
+    /* --- BUTTONS --- */
+    .btn-submit {
+      width: 100%;
+      background-color: var(--accent-gold);
+      color: #000;
+      border: none;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-gold-hover);
+    }
+
+    /* --- SUCCESS STATE --- */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 24px 0;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin: 0 auto 16px;
+      border: 2px solid var(--success);
+    }
+
+    .success-box h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .success-box p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .ticket-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-family: monospace;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-reset:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="formSection">
+      <div class="header">
+        <div class="header-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+          <h1>Report a Problem</h1>
+          <p>Encountered a bug or issue? Fill out the details below and our support team will look into it promptly.</p>
+        </div>
+      </div>
+
+      <form id="reportForm" novalidate>
+        <div class="row">
+          <div class="form-group">
+            <label for="fullName"><i class="fa-solid fa-user"></i> Full Name <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="fullName" placeholder="e.g. James William" required />
+              <i class="fa-regular fa-user"></i>
+            </div>
+            <div class="error-msg" id="nameError"><i class="fa-solid fa-circle-exclamation"></i> Please enter your name.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email"><i class="fa-solid fa-envelope"></i> Email Address <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="email" id="email" placeholder="you@example.com" required />
+              <i class="fa-regular fa-envelope"></i>
+            </div>
+            <div class="error-msg" id="emailError"><i class="fa-solid fa-circle-exclamation"></i> Please enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="category"><i class="fa-solid fa-list-check"></i> Issue Category <span class="required">*</span></label>
+            <div class="input-wrapper select-wrapper">
+              <select id="category" required>
+                <option value="">Select a category...</option>
+                <option value="bug">Bug / Technical Glitch</option>
+                <option value="account">Account & Login</option>
+                <option value="billing">Billing & Payments</option>
+                <option value="performance">Slow Performance</option>
+                <option value="other">Other</option>
+              </select>
+              <i class="fa-solid fa-tag"></i>
+            </div>
+            <div class="error-msg" id="categoryError"><i class="fa-solid fa-circle-exclamation"></i> Please choose a category.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="urgency"><i class="fa-solid fa-gauge-high"></i> Severity Level</label>
+            <div class="input-wrapper select-wrapper">
+              <select id="urgency">
+                <option value="low">Low — Minor inconvenience</option>
+                <option value="medium" selected>Medium — Affects workflow</option>
+                <option value="high">High — Feature unusable</option>
+                <option value="critical">Critical — System down</option>
+              </select>
+              <i class="fa-solid fa-signal"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject"><i class="fa-solid fa-heading"></i> Subject <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <input type="text" id="subject" placeholder="Brief summary of the issue" required />
+            <i class="fa-regular fa-message"></i>
+          </div>
+          <div class="error-msg" id="subjectError"><i class="fa-solid fa-circle-exclamation"></i> Please provide a short subject.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="description"><i class="fa-solid fa-align-left"></i> Description & Steps to Reproduce <span class="required">*</span></label>
+          <div class="textarea-wrapper">
+            <textarea id="description" placeholder="Describe what happened, what you expected to happen, and the steps to reproduce it..." required></textarea>
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <div class="error-msg" id="descError"><i class="fa-solid fa-circle-exclamation"></i> Please describe the problem in detail.</div>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fa-solid fa-paperclip"></i> Screenshot or Attachment (Optional)</label>
+          <div class="file-upload">
+            <input type="file" id="attachment" accept="image/*,.pdf,.log,.txt" />
+            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+            <span>Click or drag a file here to upload (PNG, JPG, PDF, TXT)</span>
+            <div class="file-name" id="fileName"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fa-solid fa-paper-plane"></i> Submit Report
+        </button>
+      </form>
+    </div>
+
+    <div class="success-box" id="successSection">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h2>Report Submitted</h2>
+      <p>Thank you for letting us know. We have logged your issue and sent a confirmation to your email.</p>
+      <div class="ticket-id" id="ticketRef"><i class="fa-solid fa-ticket"></i> Ticket #INC-0000</div>
+      <br />
+      <button class="btn-reset" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Submit Another Report</button>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("reportForm");
+    const fileInput = document.getElementById("attachment");
+    const fileNameDisplay = document.getElementById("fileName");
+    const formSection = document.getElementById("formSection");
+    const successSection = document.getElementById("successSection");
+    const ticketRef = document.getElementById("ticketRef");
+    const resetBtn = document.getElementById("resetBtn");
+
+    // File Upload Simulation
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) {
+        fileNameDisplay.innerHTML = `<i class="fa-solid fa-file"></i> Selected: ${fileInput.files[0].name}`;
+      } else {
+        fileNameDisplay.textContent = "";
+      }
+    });
+
+    // Form Submission & Validation
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      // Get Values
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const category = document.getElementById("category").value;
+      const subject = document.getElementById("subject").value.trim();
+      const description = document.getElementById("description").value.trim();
+
+      // Validation Logic
+      document.getElementById("nameError").style.display = fullName ? "none" : "block";
+      if (!fullName) isValid = false;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const validEmail = emailRegex.test(email);
+      document.getElementById("emailError").style.display = validEmail ? "none" : "block";
+      if (!validEmail) isValid = false;
+
+      document.getElementById("categoryError").style.display = category ? "none" : "block";
+      if (!category) isValid = false;
+
+      document.getElementById("subjectError").style.display = subject ? "none" : "block";
+      if (!subject) isValid = false;
+
+      document.getElementById("descError").style.display = description ? "none" : "block";
+      if (!description) isValid = false;
+
+      // If valid, simulate success state
+      if (isValid) {
+        // Generate a random ticket number
+        const randomTicket = Math.floor(1000 + Math.random() * 9000);
+        ticketRef.innerHTML = `<i class="fa-solid fa-ticket"></i> Ticket #INC-${randomTicket}`;
+
+        // Switch views
+        formSection.style.display = "none";
+        successSection.style.display = "block";
+      }
+    });
+
+    // Reset Form for Another Report
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      fileNameDisplay.textContent = "";
+      
+      // Hide error messages
+      document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+
+      // Switch views back
+      successSection.style.display = "none";
+      formSection.style.display = "block";
+    });
+  </script>
+</body>
+</html>
