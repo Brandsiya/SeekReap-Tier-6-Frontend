@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeekReap - Requests</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0c10;
+            --bg-card: #1a1c23;
+            --bg-card-hover: #22252e;
+            --bg-dropdown: #1e2028;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            
+            --accent-gold: #fbbf24;
+            --accent-gold-hover: #f59e0b;
+            --accent-gold-dim: rgba(251, 191, 36, 0.1);
+            
+            --border-color: #2d303a;
+            --border-light: #374151;
+            
+            --success: #10b981;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            
+            --font-main: 'Inter', sans-serif;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); background-color: var(--bg-main); color: var(--text-primary); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { cursor: pointer; font-family: inherit; border: none; }
+
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; width: 100%; }
+        
+        .top-header {
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-main);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+        .back-btn { background: transparent; color: var(--text-secondary); font-size: 20px; padding: 8px; border-radius: var(--radius-md); transition: all 0.2s; flex-shrink: 0; }
+        .back-btn:hover { background-color: var(--bg-card-hover); color: var(--accent-gold); }
+        .header-left h1 { font-size: 24px; font-weight: 600; white-space: nowrap; }
+
+        .header-center { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 480px; justify-self: center; }
+        .search-container { position: relative; flex: 1; }
+        .search-container i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 13px; }
+        .search-container input { width: 100%; padding: 10px 16px 10px 40px; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; color: var(--text-primary); outline: none; font-size: 14px; font-family: inherit; }
+        .search-container input:focus { border-color: var(--accent-gold); }
+        .search-magnify-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; transition: all 0.2s; }
+        .search-magnify-btn:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+
+        .header-right { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+        .icon-btn { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-size: 16px; flex-shrink: 0; }
+        .icon-btn:hover { background-color: var(--bg-card-hover); color: var(--accent-gold); border-color: var(--accent-gold); }
+        .header-right .btn-outline { padding: 10px 16px; font-size: 13px; height: 42px; white-space: nowrap; }
+
+        .btn-primary { background-color: var(--accent-gold); color: #000; padding: 12px 24px; border-radius: var(--radius-md); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; transition: background 0.2s; }
+        .btn-primary:hover { background-color: var(--accent-gold-hover); }
+
+        .btn-outline { background-color: transparent; color: var(--text-primary); border: 1px solid var(--border-light); padding: 12px 24px; border-radius: var(--radius-md); font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
+        .btn-outline:hover { background-color: var(--bg-card-hover); border-color: var(--accent-gold); color: var(--accent-gold); }
+
+        .btn-nuclear { background-color: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid var(--danger); padding: 12px 20px; border-radius: var(--radius-md); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 8px; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px; height: 42px; white-space: nowrap; }
+        .btn-nuclear:hover { background-color: var(--danger); color: #fff; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+
+        .request-btn-wrapper { position: relative; }
+        .dropdown-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; background-color: var(--bg-dropdown); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; z-index: 100; overflow: hidden; }
+        .dropdown-menu.active { display: block; }
+        .dropdown-item { padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 14px; transition: all 0.2s; cursor: pointer; }
+        .dropdown-item:hover { background-color: var(--bg-card-hover); color: var(--text-primary); }
+        .dropdown-item i { width: 16px; color: var(--accent-gold); }
+
+        .filter-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; gap: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 16px; flex-wrap: wrap; }
+        .filter-left-cluster { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .tabs { display: flex; gap: 24px; align-items: center; }
+        .tab { padding: 8px 0; color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+        .tab:hover { color: var(--text-primary); }
+        .tab.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+        .tab-count { background-color: var(--bg-card); padding: 2px 8px; border-radius: 10px; font-size: 11px; border: 1px solid var(--border-color); }
+        .tab.active .tab-count { background-color: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
+
+        .filter-btn-wrapper { position: relative; display: flex; align-items: center; }
+        .filter-btn-wrapper .btn-outline { padding: 8px 16px; font-size: 13px; height: 36px; }
+
+        .filter-right-cluster { display: flex; align-items: center; gap: 12px; }
+        .filter-right-cluster .btn-nuclear,
+        .filter-right-cluster .btn-primary { height: 42px; padding: 10px 20px; font-size: 13px; }
+
+        .bulk-action-bar { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px 20px; margin: 0 32px 16px 32px; display: none; justify-content: space-between; align-items: center; animation: fadeIn 0.2s; }
+        .bulk-action-bar.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .bulk-left { display: flex; align-items: center; gap: 16px; }
+        .bulk-left label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; font-weight: 500; }
+        .bulk-right { display: flex; gap: 12px; }
+
+        input[type="checkbox"] { appearance: none; width: 18px; height: 18px; border: 1px solid var(--border-light); border-radius: 4px; background-color: var(--bg-main); cursor: pointer; position: relative; transition: all 0.2s; vertical-align: middle; }
+        input[type="checkbox"]:checked { background-color: var(--accent-gold); border-color: var(--accent-gold); }
+        input[type="checkbox"]:checked::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 11px; color: #000; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .requests-container { flex: 1; padding: 0 32px 32px 32px; overflow-y: auto; }
+
+        .request-card { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px; transition: transform 0.2s, border-color 0.2s, background-color 0.2s, opacity 0.3s; display: flex; gap: 16px; position: relative; align-items: flex-start; }
+        .request-card:not(.archived):hover { border-color: var(--border-light); }
+
+        .request-card.unread, .request-card.read { border-color: rgba(251, 191, 36, 0.25); }
+        .request-card.unread::before, .request-card.read::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; background: var(--accent-gold); border-radius: 0 3px 3px 0; }
+        .request-card.unread::after, .request-card.read::after { content: ''; position: absolute; left: -3px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--bg-card); z-index: 2; transition: background 0.2s; }
+        .request-card.unread::after { top: 16px; background: var(--success); }
+        .request-card.read::after { bottom: 16px; background: var(--danger); }
+
+        .request-card.archived { background-color: rgba(26, 28, 35, 0.85); opacity: 0.92; }
+        .request-card.archived:hover { border-color: rgba(251, 191, 36, 0.35); background-color: var(--bg-card); opacity: 1; box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.15); }
+        .request-card.archived:hover .card-icon { color: var(--accent-gold-hover); }
+        .request-card.selected { border-color: var(--accent-gold); background-color: rgba(251, 191, 36, 0.03); }
+        
+        .card-checkbox-wrapper { padding-top: 14px; }
+        .card-icon { width: 48px; height: 48px; border-radius: 50%; background-color: var(--bg-main); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--accent-gold); flex-shrink: 0; transition: color 0.2s; }
+        .card-content { flex: 1; }
+
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 12px; }
+        .card-title { font-size: 16px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+        .card-type-badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background-color: var(--bg-sidebar); border: 1px solid var(--border-color); color: var(--text-secondary); font-weight: 500; }
+        
+        .card-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .card-time { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+        .menu-wrapper { position: relative; flex-shrink: 0; }
+        .menu-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 6px 8px; border-radius: 6px; transition: all 0.2s; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+        .menu-btn:hover { background-color: var(--bg-card-hover); color: var(--accent-gold); }
+        .menu-dropdown { display: none; position: absolute; right: 0; top: calc(100% + 6px); background-color: var(--bg-dropdown); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 12px 36px rgba(0,0,0,0.5); min-width: 180px; z-index: 50; padding: 4px 0; animation: fadeIn 0.15s ease; }
+        .menu-dropdown.open { display: block; }
+        .menu-dropdown button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; border: none; background: none; font-family: inherit; font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; text-align: left; font-weight: 500; }
+        .menu-dropdown button:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+        .menu-dropdown button i { width: 14px; text-align: center; }
+        .menu-dropdown button.danger { color: var(--danger); }
+        .menu-dropdown button.danger:hover { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        .card-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px; }
+        .card-actions { display: flex; gap: 12px; align-items: center; }
+
+        .btn-sm { padding: 8px 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600; transition: all 0.2s; }
+        .btn-approve { background-color: var(--accent-gold); color: #000; }
+        .btn-approve:hover { background-color: var(--accent-gold-hover); }
+        .btn-decline { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
+        .btn-decline:hover { background-color: rgba(239, 68, 68, 0.1); }
+        
+        .load-more-container { text-align: center; margin: 32px 0; }
+        .btn-load-more { background-color: transparent; color: var(--text-secondary); border: 1px solid var(--border-color); padding: 12px 32px; border-radius: 30px; font-size: 14px; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-load-more:hover { border-color: var(--accent-gold); color: var(--accent-gold); background-color: var(--accent-gold-dim); }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.7); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-overlay.active { display: flex; }
+        .modal { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); width: 500px; max-width: 90%; padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .modal-title { font-size: 20px; font-weight: 600; }
+        .close-btn { background: transparent; color: var(--text-muted); font-size: 20px; }
+        .close-btn:hover { color: var(--text-primary); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500; }
+        .form-control { width: 100%; padding: 12px; background-color: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); color: var(--text-primary); outline: none; font-family: inherit; }
+        .form-control:focus { border-color: var(--accent-gold); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 32px; }
+
+        .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+        .toast { background-color: var(--bg-card); border-left: 4px solid var(--accent-gold); padding: 16px 20px; border-radius: var(--radius-md); box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 12px; color: var(--text-primary); transform: translateX(100%); animation: slideIn 0.3s forwards; }
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        @keyframes slideIn { to { transform: translateX(0); } }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+        .hidden-by-filter { display: none !important; }
+
+        @media (max-width: 1100px) {
+            .top-header { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+            .header-left, .header-center, .header-right { justify-content: center; }
+            .header-right { flex-wrap: wrap; }
+            .filter-row { flex-direction: column; align-items: flex-start; }
+            .filter-right-cluster { width: 100%; justify-content: flex-end; }
+        }
+        @media (max-width: 700px) {
+            .header-right .btn-outline span { display: none; }
+            .header-right .btn-outline i { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        
+        <header class="top-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="showToast('Navigating back to Dashboard...', 'info')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1>Requests</h1>
+            </div>
+
+            <div class="header-center">
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search requests...">
+                </div>
+                <button class="search-magnify-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="header-right">
+                <button class="icon-btn" title="Refresh" onclick="refreshRequests()"><i class="fa-solid fa-rotate-right"></i></button>
+                <button class="btn-outline" id="markAllBtn" onclick="toggleMarkAllRead()">
+                    <i class="fa-solid fa-envelope-open-text"></i> <span>Mark All As Read</span>
+                </button>
+                <button class="btn-outline" id="archiveAllBtn" onclick="toggleArchiveAll()">
+                    <i class="fa-solid fa-box-archive"></i> <span>Archive All</span>
+                </button>
+                <button class="icon-btn" title="Request Settings" onclick="showToast('Opening Request Settings...', 'info')"><i class="fa-solid fa-gear"></i></button>
+            </div>
+        </header>
+
+        <!-- Filter row: tabs + Filter By (left) | Create Request + Create Nuclear Request (right) -->
+        <div class="filter-row">
+            <div class="filter-left-cluster">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('all', this)">All <span class="tab-count" id="count-all">11</span></div>
+                    <div class="tab" onclick="switchTab('incoming', this)">Incoming</div>
+                    <div class="tab" onclick="switchTab('outgoing', this)">Outgoing</div>
+                    <div class="tab" onclick="switchTab('archived', this)">Archived</div>
+                </div>
+                <div class="filter-btn-wrapper">
+                    <button class="btn-outline" id="filterBtn">
+                        <i class="fa-solid fa-filter"></i> <span id="filterBtnText">Filter By</span>
+                    </button>
+                    <div class="dropdown-menu" id="filterDropdown" style="right: 0; left: auto; top: calc(100% + 4px);">
+                        <div class="dropdown-item" onclick="applyFilter('Booking', this)"><i class="fa-solid fa-book"></i> Booking</div>
+                        <div class="dropdown-item" onclick="applyFilter('Endorsement', this)"><i class="fa-solid fa-thumbs-up"></i> Endorsement</div>
+                        <div class="dropdown-item" onclick="applyFilter('License', this)"><i class="fa-solid fa-file-contract"></i> License</div>
+                        <div class="dropdown-item" onclick="applyFilter('Collaboration', this)"><i class="fa-solid fa-handshake"></i> Collaboration</div>
+                        <div class="dropdown-item" onclick="applyFilter('Interview', this)"><i class="fa-solid fa-microphone"></i> Interview</div>
+                        <div class="dropdown-item" onclick="applyFilter('Feature', this)"><i class="fa-solid fa-star"></i> Feature</div>
+                        <div class="dropdown-item" onclick="applyFilter('One-Time Service', this)"><i class="fa-solid fa-briefcase"></i> One-Time Service</div>
+                        <div class="dropdown-item" onclick="applyFilter('Full-Time Service', this)"><i class="fa-solid fa-user-tie"></i> Full-Time Service</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-right-cluster">
+                <!-- Create Request first -->
+                <div class="request-btn-wrapper">
+                    <button class="btn-primary" id="requestBtn">
+                        <i class="fa-solid fa-plus"></i> Create Request
+                    </button>
+                    <div class="dropdown-menu" id="requestDropdown">
+                        <div class="dropdown-item" onclick="openRequestModal('Book Creator', 'Booking')"><i class="fa-solid fa-book"></i> Book Creator</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Endorse Creator', 'Endorsement')"><i class="fa-solid fa-thumbs-up"></i> Endorse Creator</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Request License', 'License')"><i class="fa-solid fa-file-contract"></i> Request License</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Request Collaboration', 'Collaboration')"><i class="fa-solid fa-handshake"></i> Request Collaboration</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Request Interview', 'Interview')"><i class="fa-solid fa-microphone"></i> Request Interview</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Request Feature', 'Feature')"><i class="fa-solid fa-star"></i> Request Feature</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Request Creator Service', 'One-Time Service')"><i class="fa-solid fa-briefcase"></i> Request Creator Service</div>
+                        <div class="dropdown-item" onclick="openRequestModal('Offer Creator Employment', 'Full-Time Service')"><i class="fa-solid fa-user-tie"></i> Offer Creator Employment</div>
+                    </div>
+                </div>
+
+                <!-- Create Nuclear Request — far right -->
+                <button class="btn-nuclear" onclick="showToast('Nuclear Request initiated. Immediate action required!', 'error')">
+                    <i class="fa-solid fa-radiation"></i> + Create Nuclear Request
+                </button>
+            </div>
+        </div>
+
+        <div class="bulk-action-bar" id="bulkActionBar">
+            <div class="bulk-left">
+                <label>
+                    <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)">
+                    <span id="selectedCountText">0 Selected</span>
+                </label>
+            </div>
+            <div class="bulk-right" id="bulkRight"></div>
+        </div>
+
+        <div class="requests-container">
+            
+            <div class="request-card unread" id="request-1" data-type="Booking" data-status="incoming">
+                <div class="card-checkbox-wrapper">
+                    <input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()">
+                </div>
+                <div class="card-icon"><i class="fa-solid fa-book"></i></div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <div class="card-title">Book Creator Request <span class="card-type-badge">Incoming</span></div>
+                        <div class="card-header-right">
+                            <div class="card-time">2 hours ago</div>
+                            <div class="menu-wrapper">
+                                <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-1')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                <div class="menu-dropdown" id="menu-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-desc">
+                        <strong>Luna Ray</strong> has sent a request to book you for an upcoming project. <br>
+                        <em>"Hi NovaKai, I loved your recent portfolio piece. I'd like to book you for a 3-day shoot next month."</em>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-sm btn-approve" onclick="handleAction('request-1', 'approved', 'Luna Ray')">Accept Request</button>
+                        <button class="btn-sm btn-decline" onclick="handleDecline('request-1', 'Luna Ray')">Decline</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="request-card unread" id="request-2" data-type="Collaboration" data-status="outgoing">
+                <div class="card-checkbox-wrapper">
+                    <input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()">
+                </div>
+                <div class="card-icon"><i class="fa-solid fa-paper-plane"></i></div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <div class="card-title">Collaboration Proposal <span class="card-type-badge">Outgoing</span></div>
+                        <div class="card-header-right">
+                            <div class="card-time">Yesterday</div>
+                            <div class="menu-wrapper">
+                                <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-2')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                <div class="menu-dropdown" id="menu-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-desc">
+                        You requested to collaborate with <strong>Kai Sterling</strong> on "Digital Horizon". <br>
+                        <span style="color: var(--accent-gold); font-size: 12px; display: inline-block; margin-top: 6px;"><i class="fa-solid fa-clock"></i> Pending response</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-sm btn-outline" onclick="showToast('Message sent to Kai Sterling', 'success')">Send Reminder</button>
+                        <button class="btn-sm btn-outline" onclick="showToast('Request cancelled', 'error')">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="request-card archived" id="request-3" data-type="License" data-status="archived">
+                <div class="card-checkbox-wrapper">
+                    <input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()">
+                </div>
+                <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <div class="card-title">License Request <span class="card-type-badge">Archived</span></div>
+                        <div class="card-header-right">
+                            <div class="card-time">3 days ago</div>
+                            <div class="menu-wrapper">
+                                <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-3')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                <div class="menu-dropdown" id="menu-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-desc">
+                        Request to license "Modular Synthesizer Grid" to <strong>Maya Nova</strong> was declined. <br>
+                        <em style="color: var(--danger); font-size: 13px; display: block; margin-top: 6px;">Reason: "Asset is currently under exclusive license until Q4."</em>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-sm btn-outline" onclick="showToast('Opening message history...', 'success')">View Message</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="hidden-requests" style="display: none;">
+                
+                <div class="request-card unread" data-type="Booking" data-status="incoming">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-book"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">Booking Request <span class="card-type-badge">Incoming</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">4 days ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h1')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h1"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc"><strong>Zara Blake</strong> wants to book your studio for a weekend session.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-approve" onclick="showToast('Booking accepted!', 'success')">Accept</button>
+                            <button class="btn-sm btn-decline" onclick="showToast('Booking declined.', 'error')">Decline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card unread" data-type="Endorsement" data-status="outgoing">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">Endorsement Request <span class="card-type-badge">Outgoing</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">5 days ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h2')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h2"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc">You requested an endorsement from <strong>Eli Stone</strong> for your new microphone series.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-outline" onclick="showToast('Reminder sent.', 'success')">Send Reminder</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card archived" data-type="License" data-status="archived">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">License Request <span class="card-type-badge">Archived</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">1 week ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h3')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h3"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc">License request for "Studio Console Geometry" by <strong>Maya Nova</strong> has been finalized and archived.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-outline" onclick="showToast('Viewing contract...', 'success')">View Contract</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card unread" data-type="Collaboration" data-status="incoming">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">Collaboration Request <span class="card-type-badge">Incoming</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">1 week ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h4')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h4"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc"><strong>Kai Sterling</strong> invited you to co-produce a new track.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-approve" onclick="showToast('Collaboration accepted!', 'success')">Accept</button>
+                            <button class="btn-sm btn-decline" onclick="showToast('Collaboration declined.', 'error')">Decline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card unread" data-type="Interview" data-status="outgoing">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-microphone"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">Interview Request <span class="card-type-badge">Outgoing</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">2 weeks ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h5')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h5"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc">You requested an interview with <strong>Luna Ray</strong> for your podcast.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-outline" onclick="showToast('Pending response...', 'info')">Pending</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card archived" data-type="Feature" data-status="archived">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">Feature Request <span class="card-type-badge">Archived</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">3 weeks ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h6')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h6"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc">Your request to be featured in the "Top 10 Creators" list was successfully processed.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-outline" onclick="showToast('Viewing feature...', 'success')">View Feature</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card unread" data-type="One-Time Service" data-status="incoming">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">One-Time Service <span class="card-type-badge">Incoming</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">1 month ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h7')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h7"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc"><strong>Zara Blake</strong> requested a one-time mixing and mastering service for a single.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-approve" onclick="showToast('Service accepted!', 'success')">Accept</button>
+                            <button class="btn-sm btn-decline" onclick="showToast('Service declined.', 'error')">Decline</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="request-card unread" data-type="Full-Time Service" data-status="outgoing">
+                    <div class="card-checkbox-wrapper"><input type="checkbox" class="request-checkbox" onchange="handleCheckboxChange()"></div>
+                    <div class="card-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <div class="card-title">Full-Time Service <span class="card-type-badge">Outgoing</span></div>
+                            <div class="card-header-right">
+                                <div class="card-time">1 month ago</div>
+                                <div class="menu-wrapper">
+                                    <button class="menu-btn" onclick="toggleCardMenu(event, 'menu-h8')" title="More"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    <div class="menu-dropdown" id="menu-h8"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-desc">You sent a full-time employment offer to <strong>Eli Stone</strong> to join your production team.</div>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-outline" onclick="showToast('Offer pending review.', 'info')">Pending</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-container" id="loadMoreContainer">
+                <button class="btn-load-more" id="loadMoreBtn" onclick="loadMoreRequests()">
+                    <i class="fa-solid fa-arrow-down"></i> Load More Requests
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="requestModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Create Request</div>
+                <button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="requestForm" onsubmit="submitRequest(event)">
+                <div class="form-group">
+                    <label>Request Type</label>
+                    <input type="text" class="form-control" id="requestTypeInput" readonly style="background-color: var(--bg-card); color: var(--accent-gold); font-weight: 600;">
+                </div>
+                <div class="form-group">
+                    <label>Recipient Name</label>
+                    <input type="text" class="form-control" placeholder="e.g. Luna Ray" required>
+                </div>
+                <div class="form-group">
+                    <label>Details / Message</label>
+                    <textarea class="form-control" placeholder="Provide specific details about your request..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-sm btn-approve">Send Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        let currentTab = 'all';
+        let currentFilterType = 'all';
+
+        const requestBtn = document.getElementById('requestBtn');
+        const requestDropdown = document.getElementById('requestDropdown');
+        const filterBtn = document.getElementById('filterBtn');
+        const filterDropdown = document.getElementById('filterDropdown');
+        const modalOverlay = document.getElementById('requestModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const requestTypeInput = document.getElementById('requestTypeInput');
+        const bulkActionBar = document.getElementById('bulkActionBar');
+        const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+        const selectedCountText = document.getElementById('selectedCountText');
+        const bulkRight = document.getElementById('bulkRight');
+        const markAllBtn = document.getElementById('markAllBtn');
+        const archiveAllBtn = document.getElementById('archiveAllBtn');
+
+        requestBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            requestDropdown.classList.toggle('active');
+            filterDropdown.classList.remove('active');
+        });
+
+        filterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            filterDropdown.classList.toggle('active');
+            requestDropdown.classList.remove('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!requestDropdown.contains(e.target) && e.target !== requestBtn) requestDropdown.classList.remove('active');
+            if (!filterDropdown.contains(e.target) && e.target !== filterBtn) filterDropdown.classList.remove('active');
+            document.querySelectorAll('.menu-dropdown.open').forEach(menu => {
+                if (!menu.parentElement.contains(e.target)) menu.classList.remove('open');
+            });
+        });
+
+        function isArchived(card) { return card.classList.contains('archived'); }
+        function isRead(card) { return card.classList.contains('read'); }
+
+        function refreshAllMenus() {
+            document.querySelectorAll('.request-card').forEach(card => {
+                const menu = card.querySelector('.menu-dropdown');
+                if (!menu) return;
+                if (isArchived(card)) {
+                    menu.innerHTML = `
+                        <button onclick="unarchiveCard(this.closest('.request-card'))"><i class="fa-solid fa-box-open"></i> Unarchive</button>
+                        <button class="danger" onclick="deleteCard(this.closest('.request-card'))"><i class="fa-solid fa-trash"></i> Delete</button>
+                    `;
+                } else if (isRead(card)) {
+                    menu.innerHTML = `
+                        <button onclick="markAsUnread(this.closest('.request-card'))"><i class="fa-solid fa-envelope"></i> Mark as Unread</button>
+                        <button onclick="archiveCard(this.closest('.request-card'))"><i class="fa-solid fa-box-archive"></i> Archive</button>
+                        <button class="danger" onclick="deleteCard(this.closest('.request-card'))"><i class="fa-solid fa-trash"></i> Delete</button>
+                    `;
+                } else {
+                    menu.innerHTML = `
+                        <button onclick="markAsRead(this.closest('.request-card'))"><i class="fa-solid fa-envelope-open-text"></i> Mark as Read</button>
+                        <button onclick="archiveCard(this.closest('.request-card'))"><i class="fa-solid fa-box-archive"></i> Archive</button>
+                        <button class="danger" onclick="deleteCard(this.closest('.request-card'))"><i class="fa-solid fa-trash"></i> Delete</button>
+                    `;
+                }
+            });
+        }
+
+        function toggleCardMenu(event, menuId) {
+            event.stopPropagation();
+            const menu = document.getElementById(menuId);
+            if (!menu) return;
+            document.querySelectorAll('.menu-dropdown.open').forEach(m => {
+                if (m.id !== menuId) m.classList.remove('open');
+            });
+            menu.classList.toggle('open');
+        }
+
+        function markAsRead(card) {
+            if (!card) return;
+            card.classList.remove('unread');
+            card.classList.add('read');
+            card.querySelectorAll('.menu-dropdown.open').forEach(m => m.classList.remove('open'));
+            showToast('Marked as read.', 'success');
+            applyFilters();
+        }
+
+        function markAsUnread(card) {
+            if (!card) return;
+            card.classList.remove('read');
+            card.classList.add('unread');
+            card.querySelectorAll('.menu-dropdown.open').forEach(m => m.classList.remove('open'));
+            showToast('Marked as unread.', 'info');
+            applyFilters();
+        }
+
+        function archiveCard(card) {
+            if (!card) return;
+            card.classList.remove('unread', 'read');
+            card.classList.add('archived');
+            card.dataset.status = 'archived';
+            const badge = card.querySelector('.card-type-badge');
+            if (badge) { badge.textContent = 'Archived'; badge.style.color = ''; badge.style.borderColor = ''; }
+            card.querySelectorAll('.menu-dropdown.open').forEach(m => m.classList.remove('open'));
+            showToast('Request archived.', 'success');
+            applyFilters();
+        }
+
+        function unarchiveCard(card) {
+            if (!card) return;
+            card.classList.remove('archived');
+            card.classList.add('read');
+            card.dataset.status = 'incoming';
+            const badge = card.querySelector('.card-type-badge');
+            if (badge) { badge.textContent = 'Incoming'; badge.style.color = ''; badge.style.borderColor = ''; }
+            card.querySelectorAll('.menu-dropdown.open').forEach(m => m.classList.remove('open'));
+            showToast('Request unarchived.', 'success');
+            applyFilters();
+        }
+
+        function deleteCard(card) {
+            if (!card) return;
+            card.style.opacity = '0';
+            setTimeout(() => {
+                card.remove();
+                handleCheckboxChange();
+                applyFilters();
+            }, 300);
+            showToast('Request deleted permanently.', 'error');
+        }
+
+        function switchTab(status, element) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            currentTab = status;
+            applyFilters();
+        }
+
+        function applyFilter(type, element) {
+            currentFilterType = type;
+            document.getElementById('filterBtnText').textContent = type;
+            document.getElementById('filterBtnText').style.color = 'var(--accent-gold)';
+            filterDropdown.classList.remove('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const cards = document.querySelectorAll('.request-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardStatus = card.dataset.status;
+                const cardType = card.dataset.type;
+                const matchesTab = (currentTab === 'all') || (cardStatus === currentTab);
+                const matchesType = (currentFilterType === 'all') || (cardType === currentFilterType);
+
+                if (matchesTab && matchesType) {
+                    card.classList.remove('hidden-by-filter');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden-by-filter');
+                }
+            });
+
+            if (currentTab === 'all' && currentFilterType === 'all') {
+                document.getElementById('count-all').textContent = document.querySelectorAll('.request-card').length;
+            } else {
+                document.getElementById('count-all').textContent = visibleCount;
+            }
+
+            refreshAllMenus();
+            updateToolbarButtons();
+            handleCheckboxChange();
+        }
+
+        function updateToolbarButtons() {
+            const visibleCards = Array.from(document.querySelectorAll('.request-card')).filter(c => !c.classList.contains('hidden-by-filter'));
+            const visibleActive = visibleCards.filter(c => !isArchived(c));
+            const visibleArchived = visibleCards.filter(c => isArchived(c));
+
+            const unreadVisible = visibleActive.filter(c => c.classList.contains('unread'));
+            if (unreadVisible.length > 0) {
+                markAllBtn.innerHTML = '<i class="fa-solid fa-envelope-open-text"></i> <span>Mark All As Read</span>';
+                markAllBtn.dataset.action = 'read';
+            } else {
+                markAllBtn.innerHTML = '<i class="fa-solid fa-envelope"></i> <span>Mark All As Unread</span>';
+                markAllBtn.dataset.action = 'unread';
+            }
+
+            if (visibleArchived.length > 0 && visibleActive.length === 0) {
+                archiveAllBtn.innerHTML = '<i class="fa-solid fa-box-open"></i> <span>Unarchive All</span>';
+                archiveAllBtn.dataset.action = 'unarchive';
+            } else {
+                archiveAllBtn.innerHTML = '<i class="fa-solid fa-box-archive"></i> <span>Archive All</span>';
+                archiveAllBtn.dataset.action = 'archive';
+            }
+        }
+
+        function toggleMarkAllRead() {
+            const action = markAllBtn.dataset.action;
+            const visibleCards = Array.from(document.querySelectorAll('.request-card')).filter(c => !c.classList.contains('hidden-by-filter'));
+            const visibleActive = visibleCards.filter(c => !isArchived(c));
+
+            if (action === 'read') {
+                let count = 0;
+                visibleActive.forEach(card => {
+                    if (card.classList.contains('unread')) {
+                        card.classList.remove('unread');
+                        card.classList.add('read');
+                        count++;
+                    }
+                });
+                showToast(`${count} request(s) marked as read.`, 'success');
+            } else {
+                let count = 0;
+                visibleActive.forEach(card => {
+                    if (card.classList.contains('read')) {
+                        card.classList.remove('read');
+                        card.classList.add('unread');
+                        count++;
+                    }
+                });
+                showToast(`${count} request(s) marked as unread.`, 'info');
+            }
+            applyFilters();
+        }
+
+        function toggleArchiveAll() {
+            const action = archiveAllBtn.dataset.action;
+            const visibleCards = Array.from(document.querySelectorAll('.request-card')).filter(c => !c.classList.contains('hidden-by-filter'));
+
+            if (action === 'archive') {
+                const active = visibleCards.filter(c => !isArchived(c));
+                if (active.length === 0) { showToast('Nothing to archive.', 'info'); return; }
+                if (!confirm(`Archive all ${active.length} visible active request(s)?`)) return;
+                active.forEach(card => {
+                    card.classList.remove('unread', 'read');
+                    card.classList.add('archived');
+                    card.dataset.status = 'archived';
+                    const badge = card.querySelector('.card-type-badge');
+                    if (badge) { badge.textContent = 'Archived'; badge.style.color = ''; badge.style.borderColor = ''; }
+                });
+                showToast(`${active.length} request(s) archived.`, 'success');
+            } else {
+                const archived = visibleCards.filter(c => isArchived(c));
+                if (archived.length === 0) { showToast('Nothing to unarchive.', 'info'); return; }
+                if (!confirm(`Unarchive all ${archived.length} visible archived request(s)?`)) return;
+                archived.forEach(card => {
+                    card.classList.remove('archived');
+                    card.classList.add('read');
+                    card.dataset.status = 'incoming';
+                    const badge = card.querySelector('.card-type-badge');
+                    if (badge) { badge.textContent = 'Incoming'; badge.style.color = ''; badge.style.borderColor = ''; }
+                });
+                showToast(`${archived.length} request(s) unarchived.`, 'success');
+            }
+            applyFilters();
+        }
+
+        function loadMoreRequests() {
+            const hiddenContainer = document.getElementById('hidden-requests');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            
+            if (hiddenContainer.style.display === 'none') {
+                hiddenContainer.style.display = 'block';
+                loadMoreBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i> Show Less';
+                showToast('8 additional requests loaded.', 'success');
+            } else {
+                hiddenContainer.style.display = 'none';
+                loadMoreBtn.innerHTML = '<i class="fa-solid fa-arrow-down"></i> Load More Requests';
+                document.querySelectorAll('.request-checkbox').forEach(cb => cb.checked = false);
+            }
+            applyFilters();
+        }
+
+        function handleCheckboxChange() {
+            const allCheckboxes = document.querySelectorAll('.request-checkbox');
+            const visibleCheckboxes = Array.from(allCheckboxes).filter(cb => !cb.closest('.request-card').classList.contains('hidden-by-filter'));
+            const checkedCheckboxes = Array.from(document.querySelectorAll('.request-checkbox:checked'));
+
+            if (checkedCheckboxes.length > 0) bulkActionBar.classList.add('active');
+            else bulkActionBar.classList.remove('active');
+
+            selectedCountText.textContent = `${checkedCheckboxes.length} Selected`;
+
+            if (checkedCheckboxes.length === visibleCheckboxes.length && visibleCheckboxes.length > 0) {
+                selectAllCheckbox.checked = true;
+                selectAllCheckbox.indeterminate = false;
+            } else if (checkedCheckboxes.length > 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = true;
+            } else {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+            }
+
+            document.querySelectorAll('.request-card').forEach(card => {
+                const cb = card.querySelector('.request-checkbox');
+                if (cb && cb.checked) card.classList.add('selected');
+                else card.classList.remove('selected');
+            });
+
+            renderBulkButtons(checkedCheckboxes);
+        }
+
+        function renderBulkButtons(checkedCheckboxes) {
+            if (checkedCheckboxes.length === 0) { bulkRight.innerHTML = ''; return; }
+            const cards = checkedCheckboxes.map(cb => cb.closest('.request-card'));
+            const allArchived = cards.every(c => isArchived(c));
+            const allRead = cards.every(c => isRead(c) || isArchived(c));
+
+            if (allArchived) {
+                bulkRight.innerHTML = `
+                    <button class="btn-sm btn-outline" onclick="bulkUnarchive()"><i class="fa-solid fa-box-open"></i> Unarchive</button>
+                    <button class="btn-sm btn-decline" onclick="bulkDelete()"><i class="fa-solid fa-trash"></i> Delete</button>
+                `;
+            } else {
+                const readBtn = allRead
+                    ? `<button class="btn-sm btn-outline" onclick="bulkMarkUnread()"><i class="fa-solid fa-envelope"></i> Mark as Unread</button>`
+                    : `<button class="btn-sm btn-outline" onclick="bulkMarkRead()"><i class="fa-solid fa-envelope-open-text"></i> Mark as Read</button>`;
+                bulkRight.innerHTML = `
+                    ${readBtn}
+                    <button class="btn-sm btn-outline" onclick="bulkArchive()"><i class="fa-solid fa-box-archive"></i> Archive</button>
+                    <button class="btn-sm btn-decline" onclick="bulkDelete()"><i class="fa-solid fa-trash"></i> Delete</button>
+                `;
+            }
+        }
+
+        function toggleSelectAll(source) {
+            const visibleCheckboxes = Array.from(document.querySelectorAll('.request-checkbox')).filter(cb => !cb.closest('.request-card').classList.contains('hidden-by-filter'));
+            visibleCheckboxes.forEach(cb => cb.checked = source.checked);
+            handleCheckboxChange();
+        }
+
+        function bulkMarkRead() {
+            const checked = document.querySelectorAll('.request-checkbox:checked');
+            checked.forEach(cb => {
+                const card = cb.closest('.request-card');
+                if (!isArchived(card)) { card.classList.remove('unread'); card.classList.add('read'); }
+                cb.checked = false;
+            });
+            showToast(`${checked.length} request(s) marked as read.`, 'success');
+            handleCheckboxChange();
+            applyFilters();
+        }
+
+        function bulkMarkUnread() {
+            const checked = document.querySelectorAll('.request-checkbox:checked');
+            checked.forEach(cb => {
+                const card = cb.closest('.request-card');
+                if (!isArchived(card)) { card.classList.remove('read'); card.classList.add('unread'); }
+                cb.checked = false;
+            });
+            showToast(`${checked.length} request(s) marked as unread.`, 'info');
+            handleCheckboxChange();
+            applyFilters();
+        }
+
+        function bulkArchive() {
+            const checked = document.querySelectorAll('.request-checkbox:checked');
+            checked.forEach(cb => {
+                const card = cb.closest('.request-card');
+                card.classList.remove('unread', 'read');
+                card.classList.add('archived');
+                card.dataset.status = 'archived';
+                const badge = card.querySelector('.card-type-badge');
+                if (badge) { badge.textContent = 'Archived'; badge.style.color = ''; badge.style.borderColor = ''; }
+                cb.checked = false;
+            });
+            showToast(`${checked.length} request(s) archived.`, 'success');
+            handleCheckboxChange();
+            applyFilters();
+        }
+
+        function bulkUnarchive() {
+            const checked = document.querySelectorAll('.request-checkbox:checked');
+            checked.forEach(cb => {
+                const card = cb.closest('.request-card');
+                card.classList.remove('archived');
+                card.classList.add('read');
+                card.dataset.status = 'incoming';
+                const badge = card.querySelector('.card-type-badge');
+                if (badge) { badge.textContent = 'Incoming'; badge.style.color = ''; badge.style.borderColor = ''; }
+                cb.checked = false;
+            });
+            showToast(`${checked.length} request(s) unarchived.`, 'success');
+            handleCheckboxChange();
+            applyFilters();
+        }
+
+        function bulkDelete() {
+            const checked = document.querySelectorAll('.request-checkbox:checked');
+            checked.forEach(cb => {
+                const card = cb.closest('.request-card');
+                card.style.opacity = '0';
+                setTimeout(() => card.remove(), 300);
+            });
+            showToast(`${checked.length} request(s) deleted permanently.`, 'error');
+            setTimeout(() => {
+                handleCheckboxChange();
+                selectAllCheckbox.checked = false;
+                applyFilters();
+            }, 300);
+        }
+
+        function refreshRequests() {
+            showToast('Refreshing requests...', 'info');
+            const container = document.querySelector('.requests-container');
+            container.style.opacity = '0.5';
+            setTimeout(() => {
+                container.style.opacity = '1';
+                showToast('Requests up to date.', 'success');
+            }, 800);
+        }
+
+        function handleAction(cardId, action, recipientName) {
+            const card = document.getElementById(cardId);
+            showToast(`You accepted the request from ${recipientName}. Notification sent!`, 'success');
+            card.classList.remove('unread', 'read');
+            card.classList.add('archived');
+            card.dataset.status = 'archived';
+            const badge = card.querySelector('.card-type-badge');
+            badge.textContent = 'Approved';
+            badge.style.color = 'var(--success)';
+            badge.style.borderColor = 'var(--success)';
+            card.querySelector('.card-actions').innerHTML = `<span style="color: var(--success); font-size: 13px;"><i class="fa-solid fa-check-circle"></i> You have accepted this request.</span>`;
+            applyFilters();
+        }
+
+        function handleDecline(cardId, recipientName) {
+            const reason = prompt(`Why are you declining ${recipientName}'s request? (This will be sent to their notifications)`);
+            if (reason !== null && reason.trim() !== '') {
+                const card = document.getElementById(cardId);
+                showToast(`Decline sent to ${recipientName}. Reason: "${reason}"`, 'error');
+                card.classList.remove('unread', 'read');
+                card.classList.add('archived');
+                card.dataset.status = 'archived';
+                const badge = card.querySelector('.card-type-badge');
+                badge.textContent = 'Declined';
+                badge.style.color = 'var(--danger)';
+                badge.style.borderColor = 'var(--danger)';
+                card.querySelector('.card-actions').innerHTML = `<span style="color: var(--danger); font-size: 13px;"><i class="fa-solid fa-info-circle"></i> You declined this request. Reason sent to user.</span>`;
+                applyFilters();
+            }
+        }
+
+        function openRequestModal(type, filterType) {
+            modalTitle.textContent = `Request: ${type}`;
+            requestTypeInput.value = type;
+            requestTypeInput.dataset.filterType = filterType;
+            modalOverlay.classList.add('active');
+            requestDropdown.classList.remove('active');
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.getElementById('requestForm').reset();
+        }
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        function submitRequest(e) {
+            e.preventDefault();
+            const type = requestTypeInput.value;
+            const recipient = e.target.querySelector('input[placeholder="e.g. Luna Ray"]').value;
+            closeModal();
+            showToast(`${type} request sent to ${recipient} successfully!`, 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            let icon = 'fa-info-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}" style="color: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--accent-gold)'}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes slideOut { to { transform: translateX(100%); opacity: 0; } }`;
+        document.head.appendChild(style);
+
+        applyFilters();
+    </script>
+</body>
+</html>
