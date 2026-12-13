@@ -34,6 +34,7 @@
     --radius-md: 8px;
     --radius-lg: 12px;
     --transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+    --topbar-height: 64px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -52,15 +53,14 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent-gold); }
 
-/* ─── MAIN CONTENT ─────────────────────────────────────────────────── */
+/* ─── MAIN CONTENT (FULL WIDTH) ───────────────────────────────────── */
 .main-content {
-    flex: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
     width: 100%;
+    min-height: 100vh;
+    padding-top: var(--topbar-height);
 }
 
+/* ─── FIXED TOPBAR ────────────────────────────────────────────────── */
 .topbar {
     background: var(--bg-main);
     border-bottom: 1px solid var(--border-color);
@@ -68,12 +68,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
-    height: 64px;
+    height: var(--topbar-height);
     gap: 16px;
-    flex-shrink: 0;
 }
 .topbar-left { display: flex; align-items: center; gap: 12px; }
 .topbar-left .back-btn {
@@ -92,11 +93,6 @@ body {
     height: 36px;
 }
 .topbar-left .back-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
-.topbar-left .page-title {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-}
 
 .topbar-search {
     position: relative;
@@ -129,11 +125,7 @@ body {
     box-shadow: 0 0 0 3px var(--accent-gold-dim);
 }
 
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
+.topbar-right { display: flex; align-items: center; gap: 8px; }
 .topbar-icon-btn {
     background: none;
     border: none;
@@ -151,12 +143,14 @@ body {
 }
 .topbar-icon-btn:hover { background: var(--bg-card-hover); color: var(--accent-gold); }
 
-/* ─── NOTIFICATIONS CONTAINER ──────────────────────────────────────── */
-.notifications-container {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 28px 32px 48px 32px;
-    width: 100%;
+/* ─── STICKY SUB-HEADER (Title + Summary + Filters) ────────────────── */
+.sub-header-sticky {
+    position: sticky;
+    top: var(--topbar-height);
+    z-index: 90;
+    background: var(--bg-main);
+    padding: 24px 32px 0 32px;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .notifications-header {
@@ -175,6 +169,51 @@ body {
     font-size: 13px;
     color: var(--text-muted);
     font-weight: 500;
+}
+
+/* ─── FILTER BAR ───────────────────────────────────────────────────── */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.filter-btn:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+.filter-btn.active { color: var(--accent-gold); background: var(--accent-gold-dim); }
+.filter-btn .badge {
+    font-size: 10px;
+    background: var(--bg-card-hover);
+    color: var(--text-secondary);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+.filter-btn.active .badge { background: var(--accent-gold); color: #000; }
+.filter-btn .badge.warning { background: var(--warning); color: #fff; }
+
+/* ─── SCROLLABLE CONTENT AREA ─────────────────────────────────────── */
+.notifications-container {
+    padding: 24px 32px 48px 32px;
+    width: 100%;
 }
 
 /* ─── BATCH & SELECTION BAR ────────────────────────────────────────── */
@@ -220,47 +259,6 @@ body {
 .btn-batch.danger { color: var(--danger); background: rgba(239, 68, 68, 0.1); border-color: transparent; }
 .btn-batch.danger:hover { background: var(--danger); color: #fff; }
 
-/* ─── FILTER BAR ───────────────────────────────────────────────────── */
-.filter-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 24px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color);
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-.filter-bar::-webkit-scrollbar { display: none; }
-.filter-btn {
-    background: none;
-    border: none;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-    padding: 7px 14px;
-    cursor: pointer;
-    border-radius: var(--radius-md);
-    transition: var(--transition);
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-.filter-btn:hover { color: var(--text-primary); background: var(--bg-card-hover); }
-.filter-btn.active { color: var(--accent-gold); background: var(--accent-gold-dim); }
-.filter-btn .badge {
-    font-size: 10px;
-    background: var(--bg-card-hover);
-    color: var(--text-secondary);
-    padding: 1px 6px;
-    border-radius: 10px;
-    font-weight: 700;
-}
-.filter-btn.active .badge { background: var(--accent-gold); color: #000; }
-.filter-btn .badge.warning { background: var(--warning); color: #fff; }
-
 /* ─── NOTIFICATION ITEMS ───────────────────────────────────────────── */
 .notification-group { margin-bottom: 24px; }
 .notification-group .group-header {
@@ -284,13 +282,8 @@ body {
     transition: var(--transition);
     position: relative;
 }
-.notification-item:hover {
-    border-color: var(--border-light);
-}
-.notification-item.unread {
-    background: var(--bg-card);
-    border-color: rgba(251, 191, 36, 0.25);
-}
+.notification-item:hover { border-color: var(--border-light); }
+.notification-item.unread { background: var(--bg-card); border-color: rgba(251, 191, 36, 0.25); }
 .notification-item.unread::before {
     content: '';
     position: absolute;
@@ -302,11 +295,7 @@ body {
     border-radius: 0 3px 3px 0;
 }
 
-.notification-select {
-    margin-top: 10px;
-    cursor: pointer;
-    accent-color: var(--accent-gold);
-}
+.notification-select { margin-top: 10px; cursor: pointer; accent-color: var(--accent-gold); }
 
 .notification-item .icon {
     width: 40px;
@@ -357,26 +346,10 @@ body {
     color: var(--text-secondary);
     font-weight: 600;
 }
-.notification-item .content .message {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-}
-.notification-item .content .time {
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
+.notification-item .content .message { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+.notification-item .content .time { font-size: 11px; color: var(--text-muted); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
 
-.notification-item .actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-}
+.notification-item .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .notification-item .actions .btn-action {
     padding: 5px 14px;
     border-radius: 6px;
@@ -389,43 +362,15 @@ body {
     background: var(--bg-card);
     color: var(--text-secondary);
 }
-.notification-item .actions .btn-action:hover {
-    background: var(--bg-card-hover);
-    color: var(--text-primary);
-    border-color: var(--border-color);
-}
-.notification-item .actions .btn-action.primary {
-    background: var(--accent-gold);
-    color: #000;
-    border-color: var(--accent-gold);
-}
-.notification-item .actions .btn-action.primary:hover {
-    background: var(--accent-gold-hover);
-    border-color: var(--accent-gold-hover);
-}
-.notification-item .actions .btn-action.success {
-    background: rgba(16, 185, 129, 0.1);
-    color: var(--success);
-    border-color: transparent;
-}
-.notification-item .actions .btn-action.success:hover {
-    background: var(--success);
-    color: #fff;
-}
-.notification-item .actions .btn-action.danger {
-    background: rgba(239, 68, 68, 0.1);
-    color: var(--danger);
-    border-color: transparent;
-}
-.notification-item .actions .btn-action.danger:hover {
-    background: var(--danger);
-    color: #fff;
-}
+.notification-item .actions .btn-action:hover { background: var(--bg-card-hover); color: var(--text-primary); border-color: var(--border-color); }
+.notification-item .actions .btn-action.primary { background: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
+.notification-item .actions .btn-action.primary:hover { background: var(--accent-gold-hover); border-color: var(--accent-gold-hover); }
+.notification-item .actions .btn-action.success { background: rgba(16, 185, 129, 0.1); color: var(--success); border-color: transparent; }
+.notification-item .actions .btn-action.success:hover { background: var(--success); color: #fff; }
+.notification-item .actions .btn-action.danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); border-color: transparent; }
+.notification-item .actions .btn-action.danger:hover { background: var(--danger); color: #fff; }
 
-.notification-item .menu-wrapper {
-    position: relative;
-    flex-shrink: 0;
-}
+.notification-item .menu-wrapper { position: relative; flex-shrink: 0; }
 .notification-item .menu-btn {
     background: none;
     border: none;
@@ -436,10 +381,7 @@ body {
     transition: var(--transition);
     font-size: 14px;
 }
-.notification-item .menu-btn:hover {
-    background: var(--bg-card-hover);
-    color: var(--text-primary);
-}
+.notification-item .menu-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
 .notification-item .menu-dropdown {
     display: none;
     position: absolute;
@@ -471,10 +413,7 @@ body {
     text-align: left;
     font-weight: 500;
 }
-.notification-item .menu-dropdown button:hover {
-    background: var(--border-color);
-    color: var(--text-primary);
-}
+.notification-item .menu-dropdown button:hover { background: var(--border-color); color: var(--text-primary); }
 .notification-item .menu-dropdown button.danger { color: var(--danger); }
 .notification-item .menu-dropdown button.danger:hover { background: rgba(239, 68, 68, 0.1); }
 
@@ -486,28 +425,11 @@ body {
     border-radius: var(--radius-lg);
     color: var(--text-muted);
 }
-.notifications-empty i {
-    font-size: 42px;
-    margin-bottom: 12px;
-    display: inline-block;
-    color: var(--border-light);
-}
-.notifications-empty p {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-.notifications-empty .sub {
-    font-size: 13px;
-    color: var(--text-secondary);
-    margin-top: 4px;
-    font-weight: 400;
-}
+.notifications-empty i { font-size: 42px; margin-bottom: 12px; display: inline-block; color: var(--border-light); }
+.notifications-empty p { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.notifications-empty .sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; font-weight: 400; }
 
-.load-more-container {
-    text-align: center;
-    padding: 20px 0 8px 0;
-}
+.load-more-container { text-align: center; padding: 20px 0 8px 0; }
 .load-more-btn {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -520,11 +442,7 @@ body {
     cursor: pointer;
     transition: var(--transition);
 }
-.load-more-btn:hover {
-    background: var(--bg-card-hover);
-    border-color: var(--accent-gold);
-    color: var(--accent-gold);
-}
+.load-more-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-gold); color: var(--accent-gold); }
 
 /* ─── TOAST NOTIFICATIONS ─────────────────────────────────────────── */
 .toast {
@@ -547,10 +465,7 @@ body {
     gap: 10px;
     color: var(--text-primary);
 }
-@keyframes slideIn {
-    from { transform: translateY(20px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
+@keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 /* ─── MODAL PREFERENCES ────────────────────────────────────────────── */
 .modal-overlay {
@@ -576,7 +491,6 @@ body {
     animation: scaleUp 0.2s ease;
 }
 @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
 .modal-header {
     padding: 16px 20px;
     border-bottom: 1px solid var(--border-color);
@@ -607,11 +521,7 @@ body {
 .modal-option:last-child { border-bottom: none; }
 .modal-option .label-title { font-weight: 600; font-size: 13px; }
 .modal-option .label-sub { font-size: 11px; color: var(--text-muted); }
-.toggle-switch {
-    position: relative;
-    width: 38px;
-    height: 22px;
-}
+.toggle-switch { position: relative; width: 38px; height: 22px; }
 .toggle-switch input { opacity: 0; width: 0; height: 0; }
 .slider {
     position: absolute;
@@ -637,11 +547,13 @@ input:checked + .slider:before { transform: translateX(16px); }
 
 /* ─── RESPONSIVE RULES ─────────────────────────────────────────────── */
 @media (max-width: 768px) {
+    .sub-header-sticky { padding: 16px 16px 0 16px; }
     .notifications-container { padding: 16px; }
     .notifications-header { flex-direction: column; align-items: flex-start; gap: 4px; }
     .notification-item { padding: 12px; }
     .batch-actions-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
     .batch-right { width: 100%; justify-content: flex-end; }
+    .topbar { padding: 0 16px; }
 }
 @media (max-width: 480px) {
     .notification-item { flex-direction: row; flex-wrap: wrap; }
@@ -649,39 +561,41 @@ input:checked + .slider:before { transform: translateX(16px); }
     .notification-item .content { width: calc(100% - 50px); }
     .notification-item .actions { width: 100%; }
     .notification-item .actions .btn-action { flex: 1; text-align: center; }
+    .topbar-search { display: none; }
 }
 </style>
 </head>
 <body>
 
+<!-- ─── FIXED TOPBAR ─── -->
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="back-btn" onclick="goBack()" title="Go back"><i class="fas fa-arrow-left"></i></button>
+    </div>
+
+    <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search notifications..." oninput="handleSearch(this.value)" />
+    </div>
+
+    <div class="topbar-right">
+        <button class="topbar-icon-btn" onclick="openPreferences()" title="Notification Settings">
+            <i class="fas fa-sliders-h"></i>
+        </button>
+        <button class="topbar-icon-btn" onclick="markAllRead()" title="Mark all as read">
+            <i class="fas fa-check-double"></i>
+        </button>
+        <button class="topbar-icon-btn" onclick="refreshNotifications()" title="Refresh">
+            <i class="fas fa-sync"></i>
+        </button>
+    </div>
+</header>
+
 <!-- ─── MAIN CONTENT ─── -->
 <div class="main-content">
-    <header class="topbar">
-        <div class="topbar-left">
-            <button class="back-btn" onclick="goBack()" title="Go back"><i class="fas fa-arrow-left"></i></button>
-            <span class="page-title">Notifications</span>
-        </div>
 
-        <div class="topbar-search">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Search notifications..." oninput="handleSearch(this.value)" />
-        </div>
-
-        <div class="topbar-right">
-            <button class="topbar-icon-btn" onclick="openPreferences()" title="Notification Settings">
-                <i class="fas fa-sliders-h"></i>
-            </button>
-            <button class="topbar-icon-btn" onclick="markAllRead()" title="Mark all as read">
-                <i class="fas fa-check-double"></i>
-            </button>
-            <button class="topbar-icon-btn" onclick="refreshNotifications()" title="Refresh">
-                <i class="fas fa-sync"></i>
-            </button>
-        </div>
-    </header>
-
-    <div class="notifications-container">
-        <!-- Header -->
+    <!-- Sticky Sub-Header: Title + Summary + Filters -->
+    <div class="sub-header-sticky">
         <div class="notifications-header">
             <div>
                 <h1>Notifications</h1>
@@ -689,21 +603,19 @@ input:checked + .slider:before { transform: translateX(16px); }
             </div>
         </div>
 
-        <!-- Filter Bar -->
         <div class="filter-bar" id="filterBar">
-            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">
-                All
-            </button>
-            <button class="filter-btn" data-filter="unread" onclick="setFilter('unread')">
-                Unread <span class="badge warning" id="unreadFilterBadge">20</span>
-            </button>
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">All</button>
+            <button class="filter-btn" data-filter="unread" onclick="setFilter('unread')">Unread <span class="badge warning" id="unreadFilterBadge">20</span></button>
             <button class="filter-btn" data-filter="rights-assets" onclick="setFilter('rights-assets')">Rights & Assets</button>
             <button class="filter-btn" data-filter="collaboration" onclick="setFilter('collaboration')">Collaboration</button>
             <button class="filter-btn" data-filter="social" onclick="setFilter('social')">Social</button>
             <button class="filter-btn" data-filter="account" onclick="setFilter('account')">Account</button>
             <button class="filter-btn" data-filter="system" onclick="setFilter('system')">System</button>
         </div>
+    </div>
 
+    <!-- Scrollable Content -->
+    <div class="notifications-container">
         <!-- Batch Selection Actions Bar -->
         <div class="batch-actions-bar" id="batchBar" style="display: none;">
             <div class="batch-left">
@@ -719,9 +631,7 @@ input:checked + .slider:before { transform: translateX(16px); }
         </div>
 
         <!-- Notifications List -->
-        <div id="notificationsList">
-            <!-- Rendered via Javascript -->
-        </div>
+        <div id="notificationsList"></div>
 
         <!-- Load More -->
         <div class="load-more-container" id="loadMoreContainer">
@@ -840,7 +750,6 @@ function timeAgo(date) {
     const minutes = Math.floor(diff / 60000);
     const hours = Math.floor(diff / 3600000);
     const days = Math.floor(diff / 86400000);
-
     if (minutes < 1) return 'Just now';
     if (minutes < 60) return minutes + 'm ago';
     if (hours < 24) return hours + 'h ago';
@@ -854,7 +763,6 @@ function getGroupKey(date) {
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const yesterday = new Date(today);
     yesterday.setDate(yesterday.getDate() - 1);
-
     if (then >= today) return 'Today';
     if (then >= yesterday) return 'Yesterday';
     return 'Earlier';
@@ -865,11 +773,9 @@ function getFilteredNotifications() {
         const matchesFilter = (currentFilter === 'all') ? true :
             (currentFilter === 'unread') ? !n.read_at :
             getCategory(n.type) === currentFilter;
-
         const matchesSearch = searchQuery === '' ||
             n.message.toLowerCase().includes(searchQuery) ||
             getTypeLabel(n.type).toLowerCase().includes(searchQuery);
-
         return matchesFilter && matchesSearch;
     });
 }
@@ -921,7 +827,6 @@ function renderNotifications() {
     groupOrder.forEach(group => {
         if (groups[group]) {
             html += `<div class="notification-group"><div class="group-header">${group}</div>`;
-
             groups[group].forEach(n => {
                 const isUnread = !n.read_at;
                 const iconClass = getIconClass(n.type);
@@ -931,7 +836,6 @@ function renderNotifications() {
                 const isChecked = selectedIds.has(n.id);
                 const hasActions = n.action_label && n.action_url;
                 const hasActionButtons = n.type === 'agreement_invited' || n.type === 'license_requested';
-
                 html += `
                     <div class="notification-item ${isUnread ? 'unread' : ''}" data-id="${n.id}">
                         <input type="checkbox" class="notification-select" ${isChecked ? 'checked' : ''} onchange="toggleSelect('${n.id}', this.checked)" />
@@ -964,11 +868,9 @@ function renderNotifications() {
                     </div>
                 `;
             });
-
             html += `</div>`;
         }
     });
-
     container.innerHTML = html;
 }
 
@@ -981,37 +883,21 @@ function setFilter(filter) {
     displayedCount = PAGE_SIZE;
     renderNotifications();
 }
-
-function handleSearch(val) {
-    searchQuery = val.trim().toLowerCase();
-    renderNotifications();
-}
-
-function loadMore() {
-    displayedCount += PAGE_SIZE;
-    renderNotifications();
-}
-
-function toggleSelect(id, checked) {
-    if (checked) selectedIds.add(id);
-    else selectedIds.delete(id);
-    renderNotifications();
-}
-
+function handleSearch(val) { searchQuery = val.trim().toLowerCase(); renderNotifications(); }
+function loadMore() { displayedCount += PAGE_SIZE; renderNotifications(); }
+function toggleSelect(id, checked) { if (checked) selectedIds.add(id); else selectedIds.delete(id); renderNotifications(); }
 function toggleSelectAll(checked) {
     const filtered = getFilteredNotifications().slice(0, displayedCount);
     if (checked) filtered.forEach(n => selectedIds.add(n.id));
     else selectedIds.clear();
     renderNotifications();
 }
-
 function markSelectedRead() {
     notifications.forEach(n => { if (selectedIds.has(n.id)) n.read_at = new Date().toISOString(); });
     selectedIds.clear();
     renderNotifications();
     showToast('Selected notifications marked as read', 'success');
 }
-
 function deleteSelected() {
     if (confirm('Delete selected notifications?')) {
         notifications = notifications.filter(n => !selectedIds.has(n.id));
@@ -1020,41 +906,34 @@ function deleteSelected() {
         showToast('Selected notifications removed', 'info');
     }
 }
-
 function markRead(notificationId) {
     const n = notifications.find(x => x.id === notificationId);
     if (n) { n.read_at = new Date().toISOString(); renderNotifications(); showToast('Marked as read', 'success'); }
 }
-
 function markUnread(notificationId) {
     const n = notifications.find(x => x.id === notificationId);
     if (n) { n.read_at = null; renderNotifications(); showToast('Marked as unread', 'info'); }
 }
-
 function deleteNotification(notificationId) {
     notifications = notifications.filter(n => n.id !== notificationId);
     selectedIds.delete(notificationId);
     renderNotifications();
     showToast('Notification deleted', 'info');
 }
-
 function markAllRead() {
     notifications.forEach(n => n.read_at = new Date().toISOString());
     renderNotifications();
     showToast('All notifications marked as read', 'success');
 }
-
 function refreshNotifications() {
     notifications = [...notifications].sort(() => Math.random() - 0.5);
     renderNotifications();
     showToast('Notifications synchronized', 'info');
 }
-
 function goBack() {
     if (document.referrer) window.history.back();
     else window.location.href = '/dashboard.html';
 }
-
 function toggleMenu(event, notificationId) {
     event.stopPropagation();
     const menu = document.getElementById(`menu-${notificationId}`);
@@ -1063,7 +942,6 @@ function toggleMenu(event, notificationId) {
     });
     menu.classList.toggle('open');
 }
-
 function handleAction(notificationId, url, label) {
     const n = notifications.find(x => x.id === notificationId);
     if (n && !n.read_at) n.read_at = new Date().toISOString();
