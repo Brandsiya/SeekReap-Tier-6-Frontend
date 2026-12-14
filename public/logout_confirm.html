@@ -216,11 +216,49 @@ body {
   color: var(--accent-gold);
 }
 
-/* ─── RESPONSIVE ─── */
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .auth-card { padding: 28px 20px; }
+  html, body { overflow-y: auto; }            /* allow scroll on short viewports */
+  body { padding: 20px 12px; align-items: flex-start; }
+
+  .auth-card {
+    padding: 28px 20px;
+    border-radius: 14px;
+    max-width: 100%;
+  }
+
+  .brand { margin-bottom: 18px; }
   .brand-icon { width: 44px; height: 44px; }
   .brand-name { font-size: 22px; }
+
+  .logout-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .form-title { font-size: 22px; margin-bottom: 14px; }
+  .auth-form p { font-size: 0.85rem; margin-bottom: 24px !important; }
+
+  .btn-row { gap: 10px; }
+  .btn-cancel,
+  .btn-confirm {
+    padding: 14px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Stack the two buttons vertically on very narrow screens */
+  .btn-row { flex-direction: column; }
+  .btn-cancel,
+  .btn-confirm { width: 100%; }
+}
+
+/* ─── SHORT VIEWPORT (landscape phones / small windows) ─── */
+@media (max-height: 560px) {
+  html, body { overflow-y: auto; }
+  body { align-items: flex-start; padding: 16px; }
+  .auth-card { padding: 24px 20px; }
+  .brand-icon { width: 40px; height: 40px; }
+  .logout-icon { font-size: 2rem; margin-bottom: 10px; }
+  .form-title { margin-bottom: 12px; }
+  .auth-form p { margin-bottom: 20px !important; }
 }
   </style>
 </head>
@@ -256,7 +294,7 @@ body {
     <div class="auth-form" style="text-align:center;">
       <span class="logout-icon">🔓</span>
       <h2 class="form-title">Sign <span>Out</span>?</h2>
-      <p style="color:var(--white-dim);font-size:0.9rem;margin-bottom:32px;">
+      <p>
         You'll need to sign in again to access your dashboard and content.
       </p>
 
@@ -287,29 +325,34 @@ body {
       el.innerHTML = `<div class="msg msg-${type}"><i class="fas fa-info-circle"></i><span>${text}</span></div>`;
     }
 
-    function goBack() {
-      if (document.referrer && !document.referrer.includes('logout')) {
-        history.back();
-      } else {
-        window.location.href = 'certification_portal.html';
-      }
-    }
+// Cancel → go back to the previous page (same-site referrer)
+function goBack() {
+  // If we arrived from another page on the site, go back there.
+  if (document.referrer && !document.referrer.includes('logout') && !document.referrer.includes('signup_signin')) {
+    history.back();
+  } else {
+    // Fallback: if no referrer (direct visit) go to dashboard.
+    window.location.replace('user_dashboard.html');
+  }
+}
 
-    async function confirmLogout() {
-      const btn = document.getElementById('confirm-btn');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing out…';
-      try {
-        const sb = await getClient();
-        const { error } = await sb.auth.signOut();
-        if (error) throw error;
-        window.location.replace('signup_signin.html');
-      } catch (err) {
-        showMsg(err.message);
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-arrow-right-from-bracket"></i> Sign Out';
-      }
-    }
+// Confirm → sign out, then redirect to the sign-in page
+async function confirmLogout() {
+  const btn = document.getElementById('confirm-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing out…';
+  try {
+    const sb = await getClient();
+    const { error } = await sb.auth.signOut();
+    if (error) throw error;
+    // Always land on the sign-in page after sign-out
+    window.location.replace('signup_signin.html');
+  } catch (err) {
+    showMsg(err.message);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-arrow-right-from-bracket"></i> Sign Out';
+  }
+}
   </script>
 </body>
 </html>
