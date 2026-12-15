@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SeekReap · Sign Up / Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/signup_signin.css">
+  <style>
+/* ─── DARK THEME VARIABLES (matches Notifications & Requests) ─── */
+:root {
+  --bg-main: #0b0c10;
+  --bg-card: #1a1c23;
+  --bg-card-hover: #22252e;
+  --bg-input: #12141a;
+
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  --accent-gold: #fbbf24;
+  --accent-gold-hover: #f59e0b;
+  --accent-gold-dim: rgba(251, 191, 36, 0.1);
+
+  --border-color: #2d303a;
+  --border-light: #374151;
+
+  --success: #10b981;
+  --danger: #ef4444;
+  --info: #3b82f6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background-image: radial-gradient(circle at 20% 0%, rgba(251,191,36,0.06), transparent 45%),
+                    radial-gradient(circle at 100% 100%, rgba(251,191,36,0.04), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* ─── AUTH CARD ─── */
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* ─── BRAND ─── */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.brand-icon { width: 56px; height: 56px; }
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.brand-seek { color: var(--text-primary); }
+.brand-reap { color: var(--accent-gold); }
+
+/* ─── TABS ─── */
+.tabs {
+  display: flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active {
+  background: var(--accent-gold-dim);
+  color: var(--accent-gold);
+}
+
+/* ─── TITLES ─── */
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  text-align: center;
+}
+.form-title span { color: var(--accent-gold); }
+
+/* ─── FORM FIELDS ─── */
+.input-group { margin-bottom: 16px; }
+.input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.field-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 1;
+}
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 42px 12px 40px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.22s, box-shadow 0.22s;
+}
+.input-wrapper input::placeholder { color: var(--text-muted); }
+.input-wrapper input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--accent-gold-dim);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.toggle-password:hover { color: var(--accent-gold); }
+
+/* ─── SELECT (from your existing block) ─── */
+select {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.22s, box-shadow 0.22s;
+}
+select:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px var(--accent-gold-dim);
+}
+select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* ─── CHECKBOX ROW ─── */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 20px;
+  flex-wrap: wrap;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.checkbox-label input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg-main);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.checkbox-label input[type="checkbox"]:checked {
+  background: var(--accent-gold);
+  border-color: var(--accent-gold);
+}
+.checkbox-label input[type="checkbox"]:checked::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 10px;
+  color: #000;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: var(--accent-gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+.forgot-link:hover { color: var(--accent-gold-hover); text-decoration: underline; }
+
+/* ─── AUTH BUTTON ─── */
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-gold);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.1s;
+}
+.auth-btn:hover { background: var(--accent-gold-hover); }
+.auth-btn:active { transform: translateY(1px); }
+.auth-btn i { font-size: 14px; }
+
+/* ─── SWITCH LINK ─── */
+.switch-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.switch-link a {
+  color: var(--accent-gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+.switch-link a:hover { color: var(--accent-gold-hover); text-decoration: underline; }
+
+/* ─── MESSAGES (errors / success) ─── */
+#message-container:empty { display: none; }
+#message-container {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+#message-container.error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: var(--danger);
+}
+#message-container.success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--success);
+}
+
+/* ─── UTILITY ─── */
+.hidden { display: none !important; }
+.auth-form.hidden { display: none; }
+
+.required-field::after {
+  content: " *";
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .auth-card { padding: 28px 20px; }
+  .brand-icon { width: 44px; height: 44px; }
+  .brand-name { font-size: 22px; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 200 200" fill="none">
+        <defs>
+          <linearGradient id="aGS" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FAFAF8"/>
+            <stop offset="100%" stop-color="#E8C06A"/>
+          </linearGradient>
+          <linearGradient id="aGR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C9993A"/>
+            <stop offset="100%" stop-color="#9B7520"/>
+          </linearGradient>
+        </defs>
+        <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M100 50 L100 60 M97 55 L103 65 M93 60 L107 72 M88 75 L112 85 M85 90 L115 92" stroke="url(#aGR)" opacity="0.9"/>
+          <path d="M85 105 L115 105 M88 115 L112 115 M93 125 L107 125 M97 135 L103 135 M100 140 L100 150" stroke="url(#aGR)"/>
+          <circle cx="100" cy="100" r="3" fill="url(#aGS)" opacity="0.8"/>
+        </g>
+        <text x="65" y="175" font-size="80" font-weight="700" fill="url(#aGS)" opacity="0.95">S</text>
+        <text x="115" y="175" font-size="80" font-weight="700" fill="url(#aGR)">R</text>
+      </svg>
+      <span class="brand-name"><span class="brand-seek">Seek</span><span class="brand-reap">Reap</span></span>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="signin-tab" onclick="switchTab('signin')">Sign In</div>
+      <div class="tab" id="signup-tab" onclick="switchTab('signup')">Sign Up</div>
+    </div>
+
+    <div id="message-container"></div>
+
+    <!-- SIGN IN FORM -->
+    <div id="signin-form" class="auth-form">
+      <h2 class="form-title">Welcome <span>Back</span></h2>
+      <div class="input-group">
+        <label>Email Address</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope field-icon"></i>
+          <input type="email" id="signin-email" placeholder="creator@seekreap.io" autocomplete="email">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock field-icon"></i>
+          <input type="password" id="signin-password" placeholder="••••••••" autocomplete="current-password">
+          <i class="fas fa-eye toggle-password" onclick="togglePassword('signin-password', this)"></i>
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="remember-me">
+          <span>Remember me</span>
+        </label>
+        <a href="reset_password.html" class="forgot-link">Forgot password?</a>
+      </div>
+      <button class="auth-btn" id="signin-btn">
+        <i class="fas fa-arrow-right"></i> Sign In
+      </button>
+      <div class="switch-link">
+        No account yet? <a href="#" onclick="switchTab('signup'); return false;">Create one</a>
+      </div>
+    </div>
+
+    <!-- SIGN UP FORM - email + password only; richer profile details -->
+    <!-- (name, artistic name, title, gender, country) are collected      -->
+    <!-- later in Account Settings, not required to create an account.    -->
+    <div id="signup-form" class="auth-form hidden">
+      <h2 class="form-title">Join <span>SeekReap</span></h2>
+
+      <div class="form-row">
+        <div class="input-group" style="flex:1;">
+          <label class="required-field">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope field-icon"></i>
+            <input type="email" id="signup-email" placeholder="creator@seekreap.io" autocomplete="email">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="input-group">
+          <label class="required-field">Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock field-icon"></i>
+            <input type="password" id="signup-password" placeholder="••••••••" autocomplete="new-password">
+            <i class="fas fa-eye toggle-password" onclick="togglePassword('signup-password', this)"></i>
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="required-field">Confirm Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock field-icon"></i>
+            <input type="password" id="signup-confirm" placeholder="••••••••" autocomplete="new-password">
+            <i class="fas fa-eye toggle-password" onclick="togglePassword('signup-confirm', this)"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkbox-row" style="margin-bottom:28px;">
+        <label class="checkbox-label">
+          <input type="checkbox" id="accept-terms">
+          <span>I agree to the <a href="Terms.html">Terms of Service</a> &amp; <a href="Privacy_Policy.html">Privacy Policy</a></span>
+        </label>
+      </div>
+      
+      <button class="auth-btn" id="signup-btn">
+        <i class="fas fa-user-plus"></i> Create Account
+
+      </button>
+      <div class="switch-link">
+        Already a member? <a href="#" onclick="switchTab('signin'); return false;">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="/supabase-config.js"></script>
+  <script src="/assets/js/routes.js"></script>
+  <script src="/assets/js/signup_signin.js"></script>
+  <script src="/assets/js/email-confirm-handler.js"></script>
+</body>
+</html>
