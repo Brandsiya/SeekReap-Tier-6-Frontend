@@ -89,7 +89,7 @@
     .check-row{display:flex;align-items:flex-start;gap:10px;margin-top:17px;color:var(--soft);font-size:12px}
     .check-row input{width:17px;min-height:17px;height:17px;margin:2px 0 0;accent-color:var(--gold);flex:0 0 auto}
     .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
-    .btn{min-height:46px;padding:11px 19px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.02em;transition:.2s ease}
+.actions-buttons{display:flex;gap:10px;align-items:center;margin-left:auto}    .btn{min-height:46px;padding:11px 19px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.02em;transition:.2s ease}
     
     .btn-danger { color: #fff; background: linear-gradient(135deg, #ef4444, #b03030); }
     .btn-danger:hover { filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45); }
@@ -120,9 +120,10 @@
   .info-grid, .form-grid { grid-template-columns: 1fr; }
   .field.full { grid-column: auto; }
 
-  .actions { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+    .actions { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
   .actions .btn { width: 100%; }
   .actions .soft-link { text-align: center; }
+  .actions-buttons { flex-direction: column; width: 100%; gap: 10px; margin-left: 0; }
 
   .modal { padding: 22px 18px; }
   .modal h2 { font-size: 25px; }
@@ -236,9 +237,12 @@
         <label class="check-row" for="confirmTerms"><input id="confirmTerms" type="checkbox" required><span>I understand that deleting my account does not cancel existing contracts, licences, payment obligations or third-party rights.</span></label>
         <label class="check-row" for="confirmDelete"><input id="confirmDelete" type="checkbox" required><span>I want to submit a request to permanently delete my SeekReap account, subject to the platform's verification, review and lawful-retention process.</span></label>
         <div id="formMessage" class="message" role="status" aria-live="polite"></div>
-        <div class="actions">
+                <div class="actions">
           <a class="soft-link" href="deactivate_account.html">Prefer a temporary break? Deactivate your account</a>
-          <button class="btn btn-danger" id="deleteButton" type="submit">Continue to deletion</button>
+          <div class="actions-buttons">
+            <button type="button" class="btn btn-secondary" id="cancelDelete">Cancel</button>
+            <button class="btn btn-danger" id="deleteButton" type="submit">Continue to deletion</button>
+          </div>
         </div>
       </form>
     </div>
@@ -313,6 +317,22 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open');
   });
+  
+    // ─── Cancel / Go back ─────────────────────────────
+  function cancelFlow() {
+    try {
+      const ref = new URL(document.referrer);
+      const sameOrigin = ref.origin === window.location.origin;
+      const avoidExitZone = !ref.pathname.includes('deactivate') && !ref.pathname.includes('delete');
+      if (sameOrigin && avoidExitZone) {
+        history.back();
+        return;
+      }
+    } catch (_) { /* no referrer or invalid URL */ }
+    window.location.replace('user_dashboard.html');
+  }
+
+  document.getElementById('cancelDelete').addEventListener('click', cancelFlow);
 </script>
 </body>
 </html>
