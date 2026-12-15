@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
 :root {
       /* ─── Unified dark theme tokens ─── */
@@ -119,6 +120,42 @@
     input::placeholder { color: var(--text-muted); }
     .help { color: var(--muted); font-size: 11px; margin: 0; }
     .check-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 17px; color: var(--soft); font-size: 12px; }
+/* ─── Input icon + password toggle ─── */
+
+.input-wrap { position: relative; }
+.input-wrap > i.field-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 13px;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+.input-wrap input { padding-left: 38px; }
+.input-wrap select { padding-left: 38px; }
+
+.input-wrap input:focus ~ i.field-icon,
+.input-wrap select:focus ~ i.field-icon { color: var(--accent-gold); }
+
+.input-wrap.has-toggle input { padding-right: 40px; }
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px;
+  font-size: 13px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.toggle-password:hover,
+.toggle-password:focus-visible { color: var(--accent-gold); outline: none; }
     .check-row input { width: 17px; min-height: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--gold); flex: 0 0 auto; }
     .actions-buttons { display: flex; gap: 10px; align-items: center; margin-left: auto; }
     /* Link on the left, primary button on the right */
@@ -300,16 +337,26 @@
         <form id="deactivateForm">
           <div class="form-grid">
             <div class="field">
-              <label for="accountEmail">Account email address</label>
-              <input id="accountEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="accountPassword">Password</label>
-              <input id="accountPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-            </div>
-            <div class="field full">
-            <label for="reason">Why are you deactivating? <span style="color:var(--text-muted);font-weight:400;">(Optional)</span></label>
-              <select id="reason" name="reason">
+  <label for="accountEmail">Account email address</label>
+  <div class="input-wrap">
+    <input id="accountEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <i class="fa-solid fa-envelope field-icon" aria-hidden="true"></i>
+  </div>
+</div>
+
+<div class="field">
+  <label for="accountPassword">Password</label>
+  <div class="input-wrap has-toggle">
+    <input id="accountPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+    <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
+    <button type="button" class="toggle-password" onclick="togglePassword(this)" aria-label="Show password" aria-pressed="false">
+      <i class="fa-solid fa-eye"></i>
+    </button>
+  </div>
+</div>
+            <div class="field full"><label for="reason">Why are you deactivating? <span style="color:var(--text-muted);font-weight:400">(Optional)</span></label>
+  <div class="input-wrap">
+    <select id="reason" name="reason">
                 <option value="">Choose a reason</option>
                 <option>Taking a break</option>
                 <option>Privacy concerns</option>
@@ -317,9 +364,11 @@
                 <option>Not using SeekReap at the moment</option>
                 <option>Technical or account-related issue</option>
                 <option>Other</option>
-              </select>
-            </div>
-          </div>
+                  </select>
+    <i class="fa-solid fa-comment-dots field-icon" aria-hidden="true"></i>
+  </div>
+</div>
+</div>
           <label class="check-row" for="confirmUnderstand">
             <input id="confirmUnderstand" type="checkbox" required>
             <span>I understand that my SeekReap profile and access will be hidden or paused, and that deactivation does not cancel existing licences, agreements, payments or other obligations.</span>
@@ -411,6 +460,20 @@
     }
 
     document.getElementById('cancelDeactivate').addEventListener('click', cancelFlow);
+    
+    // Toggle password visibility for any .toggle-password button
+function togglePassword(btn) {
+  const wrap = btn.closest('.input-wrap');
+  const input = wrap && wrap.querySelector('input');
+  if (!input) return;
+  const showing = input.type === 'text';
+  input.type = showing ? 'password' : 'text';
+  btn.innerHTML = showing
+    ? '<i class="fa-solid fa-eye"></i>'
+    : '<i class="fa-solid fa-eye-slash"></i>';
+  btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  btn.setAttribute('aria-pressed', String(!showing));
+}
   </script>
 </body>
 </html>
