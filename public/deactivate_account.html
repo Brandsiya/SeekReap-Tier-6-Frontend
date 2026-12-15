@@ -9,52 +9,52 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-  /* ─── Unified dark theme tokens (Notifications / Requests / Sign Up / Sign Out) ─── */
-  --bg-main: #0b0c10;
-  --bg-card: #1a1c23;
-  --bg-card-hover: #22252e;
-  --bg-input: #12141a;
+:root {
+      /* ─── Unified dark theme tokens ─── */
+      --bg-main: #0b0c10;
+      --bg-card: #1a1c23;
+      --bg-card-hover: #22252e;
+      --bg-input: #12141a;
 
-  --text-primary: #ffffff;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
 
-  --accent-gold: #fbbf24;
-  --accent-gold-hover: #f59e0b;
-  --accent-gold-dim: rgba(251, 191, 36, 0.1);
+      --accent-gold: #fbbf24;
+      --accent-gold-hover: #f59e0b;
+      --accent-gold-dim: rgba(251, 191, 36, 0.1);
 
-  --border-color: #2d303a;
-  --border-light: #374151;
+      --border-color: #2d303a;
+      --border-light: #374151;
 
-  --success: #10b981;
-  --danger: #ef4444;
-  --info: #3b82f6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --info: #3b82f6;
 
-  /* ─── Legacy aliases kept so existing rule references still resolve ─── */
-  --gold: var(--accent-gold);
-  --gold-light: var(--accent-gold);
-  --gold-deep: var(--accent-gold-hover);
-  --black: var(--bg-main);
-  --surface: var(--bg-card);
-  --surface-2: var(--bg-card);
-  --surface-3: var(--bg-card-hover);
-  --line: var(--border-color);
-  --white: var(--text-primary);
-  --muted: var(--text-secondary);
-  --soft: var(--text-secondary);
-  --warning: var(--accent-gold);
-  --danger: var(--danger);
-  --radius: 12px;
-  color-scheme: dark;
-}
+      /* ─── Legacy aliases (keeps existing rule references resolving) ─── */
+      --gold: var(--accent-gold);
+      --gold-light: var(--accent-gold);
+      --gold-deep: var(--accent-gold-hover);
+      --black: var(--bg-main);
+      --surface: var(--bg-card);
+      --surface-2: var(--bg-card);
+      --surface-3: var(--bg-card-hover);
+      --line: var(--border-color);
+      --white: var(--text-primary);
+      --muted: var(--text-secondary);
+      --soft: var(--text-secondary);
+      --warning: var(--accent-gold);
+      --danger: var(--danger);
+      --radius: 12px;
+      color-scheme: dark;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-        background:
-    radial-gradient(ellipse at 50% -18%, rgba(251,191,36,.06), transparent 48%),
-    var(--bg-main);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(251,191,36,.06), transparent 48%),
+        var(--bg-main);
       color: var(--white);
       font-family: "DM Sans", sans-serif;
       font-size: 15px;
@@ -113,22 +113,39 @@
     label { font-size: 12px; color: var(--soft); font-weight: 600; }
     input, select {
       width: 100%; min-height: 47px; border-radius: 10px; border: 1px solid var(--line);
-      background: #0D0D11; color: var(--white); padding: 11px 13px; outline: none;
+      background: var(--bg-input); color: var(--white); padding: 11px 13px; outline: none;
     }
-    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,153,58,.12); }
+    input:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--accent-gold-dim); }
     input::placeholder { color: var(--text-muted); }
     .help { color: var(--muted); font-size: 11px; margin: 0; }
     .check-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 17px; color: var(--soft); font-size: 12px; }
     .check-row input { width: 17px; min-height: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--gold); flex: 0 0 auto; }
-    .actions { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+    /* Link on the left, primary button on the right */
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
     .btn { min-height: 46px; padding: 11px 19px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .02em; transition: .2s ease; }
     .btn-primary { color: #17130B; background: linear-gradient(110deg, var(--gold-light), var(--gold)); }
     .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-secondary { color: var(--white); background: transparent; border-color: var(--line); }
     .btn-secondary:hover { border-color: var(--gold-deep); background: rgba(255,255,255,.03); }
     .btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
-    .danger-link { color: var(--danger); font-size: 12px; }
-    .footer { text-align: center; color: var(--text-muted); font-size: 11px; padding: 24px 8px 0; }
+
+    /* Danger link — red, mirrors "delete" direction */
+   /* Danger link — matches the deletion button's red gradient */
+.danger-link {
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ef4444, #b03030);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.danger-link:hover {
+  filter: brightness(1.15);
+}
+
     .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: 18px; background: rgba(0,0,0,.78); backdrop-filter: blur(7px); }
     .modal-backdrop.open { display: grid; }
     .modal { width: min(100%, 460px); background: var(--surface-2); border: 1px solid var(--line); border-radius: 17px; padding: 25px; box-shadow: 0 24px 90px rgba(0,0,0,.6); }
@@ -138,66 +155,69 @@
     .message { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 12px; }
     .message.show { display: block; }
     .message.success { border: 1px solid rgba(16,185,129,.4); color: var(--success); background: rgba(16,185,129,.1); }
-.message.error { border: 1px solid rgba(239,68,68,.4); color: var(--danger); background: rgba(239,68,68,.1); }
- 
+    .message.error { border: 1px solid rgba(239,68,68,.4); color: var(--danger); background: rgba(239,68,68,.1); }
+
+    /* Destructive-confirm styling — matches Sign Out / Delete page's red commit button */
+    #confirmDeactivate {
+      background: linear-gradient(135deg, #ef4444, #b03030);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(239, 68, 68, 0.3);
+    }
+    #confirmDeactivate:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45);
+      transform: translateY(-1px);
+    }
+
     /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
-@media (max-width: 620px) {
-  .brand { margin-bottom: 24px; }
-  .brand-name { font-size: 28px; }
-  .brand-icon { width: 38px; height: 38px; }
+    @media (max-width: 620px) {
+      .brand { margin-bottom: 24px; }
+      .brand-name { font-size: 28px; }
+      .brand-icon { width: 38px; height: 38px; }
 
-  body { padding: 0; }
-  .page-shell { padding: 20px 12px 40px; width: 100%; }
+      body { padding: 0; }
+      .page-shell { padding: 20px 12px 40px; width: 100%; }
 
-  h1 { font-size: clamp(30px, 8vw, 38px); }
-  .intro { font-size: 13px; }
+      h1 { font-size: clamp(30px, 8vw, 38px); }
+      .intro { font-size: 13px; }
 
-  .info-grid, .form-grid { grid-template-columns: 1fr; }
-  .field.full { grid-column: auto; }
+      .info-grid, .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
 
-  .actions .btn { width: 100%; }
-  .modal { padding: 22px 18px; }
-  .modal h2 { font-size: 25px; }
-  .modal-actions { flex-direction: column-reverse; align-items: stretch; }
-  .modal-actions .btn { width: 100%; }
+      /* Stack primary button on top, link below — mirrors Delete page */
+      .actions { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+      .actions .btn { width: 100%; }
+      .actions .danger-link { text-align: center; }
 
-  .footer { font-size: 10px; padding: 20px 8px 0; }
-}
+      .modal { padding: 22px 18px; }
+      .modal h2 { font-size: 25px; }
+      .modal-actions { flex-direction: column-reverse; align-items: stretch; }
+      .modal-actions .btn { width: 100%; }
+    }
 
-/* Very narrow phones: stack brand on two lines cleanly and reduce paddings */
-@media (max-width: 380px) {
-  .page-shell { padding: 18px 0 40px; }
-  .card-inner { padding: 18px; }
-  .brand-name { font-size: 24px; }
-  .info-item { padding: 13px; }
-  .steps li { padding-bottom: 14px; }
-  .status-panel { padding: 14px; gap: 11px; }
-  .status-icon { width: 32px; height: 32px; }
-  .btn { min-height: 44px; padding: 10px 15px; font-size: 11.5px; }
-  input, select { min-height: 44px; padding: 10px 12px; }
-}
+    /* Very narrow phones */
+    @media (max-width: 380px) {
+      .page-shell { padding: 18px 0 40px; }
+      .card-inner { padding: 18px; }
+      .brand-name { font-size: 24px; }
+      .info-item { padding: 13px; }
+      .steps li { padding-bottom: 14px; }
+      .status-panel { padding: 14px; gap: 11px; }
+      .status-icon { width: 32px; height: 32px; }
+      .btn { min-height: 44px; padding: 10px 15px; font-size: 11.5px; }
+      input, select { min-height: 44px; padding: 10px 12px; }
+    }
 
-/* Short landscape viewports (phones on their side, small windows) */
-@media (max-height: 560px) {
-  .page-shell { padding-top: 16px; }
-  .brand { margin-bottom: 16px; }
-  .brand-icon { width: 34px; height: 34px; }
-  .brand-name { font-size: 24px; }
-  h1 { font-size: clamp(26px, 5vw, 34px); margin: 6px 0 8px; }
-  .page-heading { margin-bottom: 18px; }
-  .card-inner { padding: 18px; }
-}
-/* Destructive-confirm styling — matches Sign Out page's red commit button */
-#confirmDeactivate {
-  background: linear-gradient(135deg, #ef4444, #b03030);
-  color: #fff;
-  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.3);
-}
-#confirmDeactivate:hover {
-  filter: brightness(1.05);
-  box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45);
-  transform: translateY(-1px);
-}
+    /* Short landscape viewports */
+    @media (max-height: 560px) {
+      .page-shell { padding-top: 16px; }
+      .brand { margin-bottom: 16px; }
+      .brand-icon { width: 34px; height: 34px; }
+      .brand-name { font-size: 24px; }
+      h1 { font-size: clamp(26px, 5vw, 34px); margin: 6px 0 8px; }
+      .page-heading { margin-bottom: 18px; }
+      .card-inner { padding: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -311,10 +331,6 @@
         </form>
       </div>
     </section>
-
-    <footer class="footer">
-  <div>© <span id="year"></span> SeekReap. All rights reserved.</div>
-</footer>
   </main>
 
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -336,7 +352,6 @@
     const modal = document.getElementById('confirmModal');
     const message = document.getElementById('formMessage');
 
-    document.getElementById('year').textContent = new Date().getFullYear();
     checkbox.addEventListener('change', () => { button.disabled = !checkbox.checked; });
 
     form.addEventListener('submit', (event) => {
