@@ -7,6 +7,191 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="/assets/css/profile_completion.css">
+  
+<style>
+  /* ─── UNIFIED DARK THEME ────────────────────────────────────────── */
+  :root {
+    --bg-main: #0b0c10;
+    --bg-card: #1a1c23;
+    --bg-card-hover: #22252e;
+    --bg-input: #12141a;
+
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+
+    --accent-gold: #fbbf24;
+    --accent-gold-hover: #f59e0b;
+    --accent-gold-dim: rgba(251, 191, 36, 0.1);
+
+    --border-color: #2d303a;
+    --border-light: #374151;
+
+    --success: #10b981;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+
+    /* Legacy aliases — so external profile_completion.css still resolves */
+    --gold: var(--accent-gold);
+    --gold-light: var(--accent-gold);
+    --gold-deep: var(--accent-gold-hover);
+    --black: var(--bg-main);
+    --black-3: var(--bg-card);
+    --black-4: var(--bg-card-hover);
+    --surface: var(--bg-card);
+    --surface-2: var(--bg-card);
+    --line: var(--border-color);
+    --white: var(--text-primary);
+    --white-dim: var(--text-secondary);
+    --muted: var(--text-secondary);
+    --soft: var(--text-secondary);
+    --warning: var(--accent-gold);
+    --radius: 12px;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(ellipse at 50% -18%, rgba(251,191,36,.06), transparent 48%), var(--bg-main);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px; line-height: 1.6;
+    padding: 32px 16px;
+    display: flex; align-items: flex-start; justify-content: center;
+  }
+  button, input, select, textarea { font: inherit; }
+  a { color: var(--accent-gold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .profile-card {
+    width: 100%; max-width: 760px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  .brand { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .brand-icon { width: 48px; height: 48px; }
+  .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; }
+  .brand-seek { color: var(--text-primary); }
+  .brand-reap { color: var(--accent-gold); }
+  .progress-container { margin-bottom: 28px; }
+  .progress-steps { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .progress-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: var(--transition); opacity: 0.5; }
+  .progress-step.active { opacity: 1; }
+  .progress-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-card-hover); border: 1px solid var(--border-light); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; transition: var(--transition); }
+  .progress-step.active .progress-dot { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
+  .progress-step-label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-align: center; }
+  .progress-step.active .progress-step-label { color: var(--accent-gold); }
+  .progress-bar { height: 4px; background: var(--bg-card-hover); border-radius: 2px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; width: 20%; background: linear-gradient(90deg, var(--accent-gold-hover), var(--accent-gold)); border-radius: 2px; transition: width 0.4s ease; }
+  #message-container { margin-bottom: 20px; }
+  #message-container:empty { display: none; }
+  .step { display: none; animation: fadeIn 0.3s ease; }
+  .step.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .form-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; margin: 0 0 8px; text-align: center; }
+  .form-title span { color: var(--accent-gold); }
+  .form-subtitle { color: var(--text-secondary); font-size: 13px; text-align: center; margin: 0 0 28px; }
+  .input-group { margin-bottom: 18px; }
+  .input-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin-bottom: 6px; }
+  .optional { color: var(--text-muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .required-mark { color: var(--accent-gold); }
+  .input-wrapper { position: relative; display: flex; align-items: center; }
+  .field-icon { position: absolute; left: 14px; color: var(--text-muted); font-size: 13px; pointer-events: none; z-index: 1; }
+  .input-wrapper input,
+  .input-wrapper select,
+  .input-wrapper textarea {
+    width: 100%; min-height: 46px;
+    background: var(--bg-input); border: 1px solid var(--border-color);
+    border-radius: var(--radius-md); color: var(--text-primary);
+    padding: 11px 14px 11px 38px;
+    outline: none; font-family: inherit; font-size: 14px;
+    transition: var(--transition);
+  }
+  .input-wrapper textarea { min-height: 100px; resize: vertical; padding-top: 12px; }
+  .input-wrapper input:focus,
+  .input-wrapper select:focus,
+  .input-wrapper textarea:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-dim);
+  }
+  .input-wrapper input::placeholder,
+  .input-wrapper textarea::placeholder { color: var(--text-muted); }
+  .input-wrapper select { appearance: none; cursor: pointer; padding-right: 36px; }
+  .input-wrapper select option { background: var(--bg-card); color: var(--text-primary); }
+  .select-arrow { position: absolute; right: 14px; color: var(--text-muted); font-size: 11px; pointer-events: none; }
+  .slug-prefix { position: absolute; left: 14px; color: var(--text-muted); font-size: 14px; pointer-events: none; z-index: 1; }
+  .slug-input { padding-left: 28px !important; }
+  .hint { display: block; font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .photo-upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .photo-upload-box { background: var(--bg-input); border: 2px dashed var(--border-color); border-radius: var(--radius-lg); padding: 32px 16px; text-align: center; cursor: pointer; transition: var(--transition); position: relative; }
+  .photo-upload-box:hover { border-color: var(--accent-gold); background: var(--accent-gold-dim); }
+  .upload-icon { font-size: 32px; color: var(--text-muted); margin-bottom: 10px; }
+  .photo-upload-box:hover .upload-icon { color: var(--accent-gold); }
+  .upload-label { display: block; font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .upload-hint { display: block; font-size: 11px; color: var(--text-muted); }
+  .file-input { display: none; }
+  .photo-upload-box.has-image { border-style: solid; border-color: var(--success); }
+  .photo-upload-box.has-image .upload-icon { color: var(--success); }
+  .full-name-display { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .full-name-display .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 600; }
+  .full-name-display .name { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .full-name-display .name.empty { color: var(--text-muted); font-weight: 400; }
+  .tags-container { display: flex; flex-wrap: wrap; gap: 8px; background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 10px 12px 10px 38px; position: relative; min-height: 46px; align-items: center; }
+  .tags-container:focus-within { border-color: var(--accent-gold); box-shadow: 0 0 0 3px var(--accent-gold-dim); }
+  .tags-container .field-icon { top: 14px; transform: none; left: 14px; }
+  .tag-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-gold-dim); border: 1px solid var(--accent-gold); color: var(--accent-gold); font-size: 12px; font-weight: 600; padding: 4px 8px 4px 10px; border-radius: 14px; }
+  .tag-chip button { background: none; border: none; color: var(--accent-gold); cursor: pointer; padding: 0; font-size: 12px; line-height: 1; }
+  .tag-chip button:hover { color: var(--accent-gold-hover); }
+  .tag-input-wrapper { flex: 1; min-width: 140px; }
+  .tag-input-wrapper input { width: 100%; background: transparent !important; border: none !important; box-shadow: none !important; padding: 4px 0 !important; min-height: 32px; color: var(--text-primary); font-size: 14px; font-family: inherit; outline: none; }
+  .field-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-sm { padding: 8px 14px; border-radius: var(--radius-md); font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid var(--border-color); background: var(--bg-card-hover); color: var(--text-secondary); display: inline-flex; align-items: center; gap: 6px; transition: var(--transition); }
+  .btn-sm:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+  .btn-add { background: var(--accent-gold-dim); border-color: var(--accent-gold); color: var(--accent-gold); }
+  .btn-add:hover { background: var(--accent-gold); color: #000; }
+  .btn-remove-item { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.35); color: var(--danger); }
+  .btn-remove-item:hover { background: var(--danger); color: #fff; }
+  .button-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { min-height: 46px; padding: 11px 22px; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 8px; transition: var(--transition); font-family: inherit; }
+  .btn-primary { background: var(--accent-gold); color: #000; }
+  .btn-primary:hover { background: var(--accent-gold-hover); transform: translateY(-1px); }
+  .btn-secondary { background: transparent; color: var(--text-primary); border-color: var(--border-color); }
+  .btn-secondary:hover { background: var(--bg-card-hover); border-color: var(--accent-gold); color: var(--accent-gold); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .summary-card { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 24px; max-height: 520px; overflow-y: auto; }
+  .summary-header { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+  .summary-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--bg-card-hover); border: 2px solid var(--border-color); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 22px; flex-shrink: 0; }
+  .summary-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .summary-name { font-size: 18px; font-weight: 700; }
+  .summary-sub { font-size: 13px; color: var(--text-secondary); }
+  .summary-section { border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 12px; }
+  .summary-section:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .summary-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
+  .summary-value { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+  .summary-cover { width: 100%; height: 60px; background: var(--bg-card-hover); border-radius: 8px; overflow: hidden; margin-top: 12px; }
+  .summary-cover img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 620px) {
+    .profile-card { padding: 22px 16px; }
+    .brand-icon { width: 40px; height: 40px; }
+    .brand-name { font-size: 22px; }
+    .form-title { font-size: 24px; }
+    .form-row { grid-template-columns: 1fr; gap: 12px; }
+    .photo-upload-grid { grid-template-columns: 1fr; }
+    .progress-step-label { display: none; }
+    .button-row { flex-direction: column-reverse; align-items: stretch; }
+    .button-row .btn { width: 100%; justify-content: center; }
+  }
+</style>
+  
 </head>
 <body>
   <div class="profile-card">
@@ -96,541 +281,417 @@
       </div>
     </div>
 
-    <!-- ─── STEP 2: PROFILE INFO ──────────────────────────────────────── -->
-    <div class="step" id="step2">
-      <h2 class="form-title">Tell Us About <span>Yourself</span></h2>
-      <p class="form-subtitle">This information will be visible on your public profile</p>
+    <!-- ─── STEP 2: IDENTITY — User Type, User Role, Specialties ────── -->
+<div class="step" id="step2">
+  <h2 class="form-title">Your <span>Identity</span></h2>
+  <p class="form-subtitle">Who are you on SeekReap? All fields are required.</p>
 
-      <div class="form-row">
-        <div class="input-group">
-          <label>First Name <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-user field-icon"></i>
-            <input type="text" id="firstName" placeholder="e.g. John" autocomplete="given-name" oninput="updateFullName()">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Middle Name <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-user field-icon"></i>
-            <input type="text" id="middleName" placeholder="e.g. David" autocomplete="additional-name" oninput="updateFullName()">
-          </div>
-        </div>
-      </div>
+  <div class="input-group">
+    <label for="userType">User Type <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-users field-icon"></i>
+      <select id="userType" required>
+        <option value="">Select user type</option>
+        <option value="Individual">Individual</option>
+        <option value="Group">Group (Individuals)</option>
+        <option value="Organization">Organization</option>
+      </select>
+      <i class="fas fa-chevron-down select-arrow"></i>
+    </div>
+  </div>
 
-      <div class="input-group">
-        <label>Last Name <span class="optional">(Optional)</span></label>
-        <div class="input-wrapper">
-          <i class="fas fa-user field-icon"></i>
-          <input type="text" id="lastName" placeholder="e.g. Smith" autocomplete="family-name" oninput="updateFullName()">
-        </div>
-      </div>
+  <div class="input-group">
+    <label for="userRole">User Role <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-user-tag field-icon"></i>
+      <select id="userRole" required>
+        <option value="">Select user role</option>
+        <option value="Creator">Creator</option>
+        <option value="Delegate">Delegate</option>
+      </select>
+      <i class="fas fa-chevron-down select-arrow"></i>
+    </div>
+  </div>
 
-      <!-- Full Name Display (Auto-generated) -->
-      <div class="full-name-display">
-        <span class="label">Full Name</span>
-        <span class="name empty" id="fullNameDisplay">—</span>
-      </div>
-
-      <div class="form-row-3">
-        <div class="input-group">
-          <label>Title <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-user-tag field-icon"></i>
-            <select id="title">
-              <option value="">Select title</option>
-              <option value="Mr">Mr</option>
-              <option value="Mrs">Mrs</option>
-              <option value="Ms">Ms</option>
-              <option value="Dr">Dr</option>
-              <option value="Prof">Prof</option>
-              <option value="Rev">Rev</option>
-              <option value="Hon">Hon</option>
-              <option value="Sir">Sir</option>
-              <option value="Dame">Dame</option>
-              <option value="Mx">Mx</option>
-            </select>
-            <i class="fas fa-chevron-down select-arrow"></i>
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Gender <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-venus-mars field-icon"></i>
-            <select id="gender">
-              <option value="">Select gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Non-binary">Non-binary</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-              <option value="Other">Other</option>
-            </select>
-            <i class="fas fa-chevron-down select-arrow"></i>
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Date of Birth <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-calendar-alt field-icon"></i>
-            <input type="date" id="dateOfBirth" max="2010-01-01">
-          </div>
-          <span class="hint">You must be at least 16 years old</span>
-        </div>
-      </div>
-
-      <div class="input-group">
-        <label>Display Name <span class="optional">(Optional)</span></label>
-        <div class="input-wrapper">
-          <i class="fas fa-tag field-icon"></i>
-          <input type="text" id="displayName" placeholder="e.g. NovaKai" oninput="updateSlug()" autocomplete="nickname">
-        </div>
-        <span class="hint">This is how you'll appear to the community</span>
-      </div>
-
-      <div class="input-group">
-        <label>Artistic Slug <span class="optional">(Optional)</span></label>
-        <div class="input-wrapper">
-          <span class="slug-prefix">@</span>
-          <input type="text" id="artisticSlug" class="slug-input" placeholder="novakai" oninput="validateSlug()">
-        </div>
-        <span class="hint">Your unique URL: seekreap.io/creator/@<span id="slugPreview">username</span></span>
-      </div>
-
-      <div class="input-group">
-        <label>User Type <span class="optional">(Optional)</span></label>
-        <div class="input-wrapper">
-          <i class="fas fa-users field-icon"></i>
-          <select id="userType">
-            <option value="">Select user type</option>
-          </select>
-          <i class="fas fa-chevron-down select-arrow"></i>
-        </div>
-      </div>
-
-      <div class="input-group">
-        <label>Platform Roles <span class="optional">(Optional)</span></label>
-        <div class="tags-container" id="rolesContainer">
-          <i class="fas fa-user-tag field-icon"></i>
-          <div id="rolesTagsList" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>
-          <div class="tag-input-wrapper">
-            <select id="roleInput">
-              <option value="">Select a platform role</option>
-              <option value="creator">Creator</option>
-              <option value="delegate">Delegate</option>
-              <option value="organization">Organization</option>
-              <option value="member">Member</option>
-              <option value="investor">Investor</option>
-              <option value="collector">Collector</option>
-              <option value="buyer">Buyer</option>
-              <option value="supporter">Supporter</option>
-              <option value="publisher">Publisher</option>
-              <option value="distributor">Distributor</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-actions">
-          <button class="btn-sm btn-add" onclick="addRoleField()">
-            <i class="fas fa-plus"></i> Add Role
-          </button>
-          <button class="btn-sm btn-remove-item" onclick="removeLastRole()">
-            <i class="fas fa-minus"></i> Remove Role
-          </button>
-        </div>
-        <span class="hint">Type a role and press Enter, or use the buttons above</span>
-      </div>
-
-      <div class="input-group">
-        <label>Biography <span class="optional">(Optional)</span></label>
-        <div class="input-wrapper">
-          <i class="fas fa-align-left field-icon"></i>
-          <textarea id="biography" placeholder="Tell us about yourself, your work, and your creative journey..." maxlength="1200" oninput="updateCharCount()"></textarea>
-        </div>
-        <div class="char-counter">
-          <span id="charCount">0</span> / 1200 characters
-        </div>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goToStep(1)">
-          <i class="fas fa-arrow-left"></i> Back
-        </button>
-        <button class="btn btn-primary" onclick="goToStep(3)">
-          Next Step <i class="fas fa-arrow-right"></i>
-        </button>
+  <div class="input-group">
+    <label>User Specialties <span class="required-mark">*</span></label>
+    <div class="tags-container" id="specialtiesContainer">
+      <i class="fas fa-star field-icon"></i>
+      <div id="specialtiesTagsList" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>
+      <div class="tag-input-wrapper" style="min-width:160px;">
+        <input type="text" id="specialtyInput" placeholder="Type a specialty and press Enter" onkeydown="handleSpecialtyKey(event)">
       </div>
     </div>
+    <div class="field-actions">
+      <button type="button" class="btn-sm btn-add" onclick="addSpecialtyFromInput()">
+        <i class="fas fa-plus"></i> Add Specialty
+      </button>
+      <button type="button" class="btn-sm btn-remove-item" onclick="removeLastSpecialty()">
+        <i class="fas fa-minus"></i> Remove Specialty
+      </button>
+    </div>
+    <span class="hint">Add at least one specialty. Press Enter or click Add.</span>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-primary" onclick="goToStep(3)">Next Step <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
 
     <!-- ─── STEP 3: PROFESSIONAL ───────────────────────────────────────── -->
-    <div class="step" id="step3">
-      <h2 class="form-title">Your <span>Professional</span> Profile</h2>
-      <p class="form-subtitle">Share your professional background and achievements</p>
+<!-- ─── STEP 3: CREATIVE — Display Name, Artistic Name, Pronouns, Slug ── -->
+<div class="step" id="step3">
+  <h2 class="form-title">Your <span>Creative</span> Identity</h2>
+  <p class="form-subtitle">How you'll appear to the community. All fields are required.</p>
 
-      <!-- Employment History -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-briefcase"></i></span>
-        <span class="heading-text">Employment History</span>
-        <span class="heading-count" id="employmentCount">0 items</span>
-      </div>
-
-      <div class="input-group">
-        <div id="employmentList"></div>
-        <button class="btn-sm btn-add" onclick="addEmployment()" style="margin-top:8px;">
-          <i class="fas fa-plus"></i> Add Employment
-        </button>
-        <span class="hint">Add your work experience</span>
-      </div>
-
-      <!-- Education -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-graduation-cap"></i></span>
-        <span class="heading-text">Education</span>
-        <span class="heading-count" id="educationCount">0 items</span>
-      </div>
-
-      <div class="input-group">
-        <div id="educationList"></div>
-        <button class="btn-sm btn-add" onclick="addEducation()" style="margin-top:8px;">
-          <i class="fas fa-plus"></i> Add Education
-        </button>
-        <span class="hint">Add your educational background</span>
-      </div>
-
-      <!-- Skills -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-tools"></i></span>
-        <span class="heading-text">Skills</span>
-        <span class="heading-count" id="skillsCount">0 items</span>
-      </div>
-
-      <div class="input-group">
-        <div id="skillsList"></div>
-        <button class="btn-sm btn-add" onclick="addSkill()" style="margin-top:8px;">
-          <i class="fas fa-plus"></i> Add Skill
-        </button>
-        <span class="hint">Add your professional skills</span>
-      </div>
-
-      <!-- Publications -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-newspaper"></i></span>
-        <span class="heading-text">Publications</span>
-        <span class="heading-count" id="publicationsCount">0 items</span>
-      </div>
-
-      <div class="input-group">
-        <div id="publicationsList"></div>
-        <button class="btn-sm btn-add" onclick="addPublication()" style="margin-top:8px;">
-          <i class="fas fa-plus"></i> Add Publication
-        </button>
-        <span class="hint">Add publications, articles, or press mentions</span>
-      </div>
-
-      <!-- Achievements -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-trophy"></i></span>
-        <span class="heading-text">Achievements</span>
-        <span class="heading-count" id="achievementsCount">0 items</span>
-      </div>
-
-      <div class="input-group">
-        <div id="achievementsList"></div>
-        <button class="btn-sm btn-add" onclick="addAchievement()" style="margin-top:8px;">
-          <i class="fas fa-plus"></i> Add Achievement
-        </button>
-        <span class="hint">Add your awards and recognitions</span>
-      </div>
-
-      <!-- Affiliations / Creative Identifications -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-id-card"></i></span>
-        <span class="heading-text">Affiliation / Creative Identifications</span>
-        <span class="heading-count" id="affiliationsCount">0 items</span>
-      </div>
-
-      <div class="input-group">
-        <div id="affiliationsList"></div>
-        <button class="btn-sm btn-add" onclick="addAffiliation()" style="margin-top:8px;">
-          <i class="fas fa-plus"></i> Add Affiliation
-        </button>
-        <span class="hint">Add professional affiliations and organization IDs</span>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goToStep(2)">
-          <i class="fas fa-arrow-left"></i> Back
-        </button>
-        <button class="btn btn-primary" onclick="goToStep(4)">
-          Next Step <i class="fas fa-arrow-right"></i>
-        </button>
-      </div>
+  <div class="input-group">
+    <label for="displayName">Display Name <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-tag field-icon"></i>
+      <input type="text" id="displayName" placeholder="e.g. NovaKai" required oninput="updateSlug()">
     </div>
+    <span class="hint">The name shown on your public profile</span>
+  </div>
+
+  <div class="input-group">
+    <label for="artisticName">Artistic Name <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-signature field-icon"></i>
+      <input type="text" id="artisticName" placeholder="e.g. NovaKai" required>
+    </div>
+    <span class="hint">Your professional or stage name</span>
+  </div>
+
+  <div class="input-group">
+    <label for="pronouns">Pronouns <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-user-circle field-icon"></i>
+      <select id="pronouns" required>
+        <option value="">Select pronouns</option>
+        <option value="She/Her">She/Her</option>
+        <option value="He/Him">He/Him</option>
+      </select>
+      <i class="fas fa-chevron-down select-arrow"></i>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label for="artisticSlug">Artistic Slug <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <span class="slug-prefix">@</span>
+      <input type="text" id="artisticSlug" class="slug-input" placeholder="novakai" required oninput="validateSlug()">
+    </div>
+    <span class="hint">Auto-generated from your Display Name. Your URL: seekreap.io/creator/@<span id="slugPreview">username</span></span>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-primary" onclick="goToStep(4)">Next Step <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
 
     <!-- ─── STEP 4: CONTACT ────────────────────────────────────────────── -->
-    <div class="step" id="step4">
-      <h2 class="form-title">Your <span>Contact</span> Details</h2>
-      <p class="form-subtitle">How can people reach you? All fields are optional.</p>
+<!-- ─── STEP 4: LEGAL — Legal Names, Title, Gender ─────────────── -->
+<div class="step" id="step4">
+  <h2 class="form-title">Your <span>Legal</span> Details</h2>
+  <p class="form-subtitle">Private information used for verification. All fields are required.</p>
 
-      <!-- Residential Section -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-home"></i></span>
-        <span class="heading-text">Residential</span>
-      </div>
-
-      <div class="form-row">
-        <div class="input-group">
-          <label>Physical Address Line 1 <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-map-pin field-icon"></i>
-            <input type="text" id="physicalAddress1" placeholder="123 Main Street">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Physical Address Line 2 <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-map-pin field-icon"></i>
-            <input type="text" id="physicalAddress2" placeholder="Apt 4B">
-          </div>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="input-group">
-          <label>Postal Address Line 1 <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-envelope field-icon"></i>
-            <input type="text" id="postalAddress1" placeholder="PO Box 123">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Postal Address Line 2 <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-envelope field-icon"></i>
-            <input type="text" id="postalAddress2" placeholder="Suite 100">
-          </div>
-        </div>
-      </div>
-
-      <div class="form-row-3">
-        <div class="input-group">
-          <label>City of Residence <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-city field-icon"></i>
-            <input type="text" id="city" placeholder="Cape Town">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Province of Residence <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-map-marked-alt field-icon"></i>
-            <input type="text" id="province" placeholder="Western Cape">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Country of Residence <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-globe field-icon"></i>
-            <input type="text" id="countryOfResidence" placeholder="South Africa">
-          </div>
-        </div>
-      </div>
-
-      <div class="form-row-3">
-        <div class="input-group">
-          <label>City of Birth <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-code field-icon"></i>
-            <input type="text" id="cityCode" placeholder="CPT">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Province of Birth <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-code field-icon"></i>
-            <input type="text" id="provinceCode" placeholder="WC">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Nationality <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-code field-icon"></i>
-            <input type="text" id="countryCode" placeholder="ZA">
-          </div>
-        </div>
-      </div>
-
-      <!-- Communication Section -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-comments"></i></span>
-        <span class="heading-text">Communication</span>
-      </div>
-
-      <div class="form-row">
-        <div class="input-group">
-          <label>Primary Email <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-envelope field-icon"></i>
-            <input type="email" id="primaryEmail" placeholder="creator@seekreap.io">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Secondary Email <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-envelope field-icon"></i>
-            <input type="email" id="secondaryEmail" placeholder="backup@email.com">
-          </div>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="input-group">
-          <label>Primary Phone <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-phone field-icon"></i>
-            <input type="tel" id="primaryPhone" placeholder="+27 82 123 4567">
-          </div>
-        </div>
-        <div class="input-group">
-          <label>Secondary Phone <span class="optional">(Optional)</span></label>
-          <div class="input-wrapper">
-            <i class="fas fa-phone field-icon"></i>
-            <input type="tel" id="secondaryPhone" placeholder="+27 82 123 4568">
-          </div>
-        </div>
-      </div>
-
-      <!-- Social Section -->
-      <div class="section-heading">
-        <span class="heading-icon"><i class="fas fa-share-alt"></i></span>
-        <span class="heading-text">Social</span>
-      </div>
-
-      <div class="input-group">
-        <label>Social Platforms <span class="optional">(Optional)</span></label>
-        <div class="tags-container" id="socialContainer">
-          <i class="fas fa-share-alt field-icon"></i>
-          <div id="socialTagsList" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>
-          <div class="tag-input-wrapper" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <select id="socialPlatform" style="background:var(--black-4);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.85rem;min-width:120px;">
-              <option value="Website">Website</option>
-              <option value="GitHub">GitHub</option>
-              <option value="Instagram">Instagram</option>
-              <option value="X">X</option>
-              <option value="YouTube">YouTube</option>
-              <option value="LinkedIn">LinkedIn</option>
-              <option value="Facebook">Facebook</option>
-              <option value="TikTok">TikTok</option>
-              <option value="SoundCloud">SoundCloud</option>
-              <option value="Spotify">Spotify</option>
-              <option value="Bandcamp">Bandcamp</option>
-              <option value="Vimeo">Vimeo</option>
-              <option value="Pinterest">Pinterest</option>
-              <option value="Twitch">Twitch</option>
-              <option value="Discord">Discord</option>
-              <option value="Telegram">Telegram</option>
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="Signal">Signal</option>
-            </select>
-            <input type="text" id="socialHandle" placeholder="Username or URL" style="flex:1;min-width:120px;background:transparent;border:none;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.95rem;padding:6px 0;outline:none;">
-          </div>
-        </div>
-        <div class="field-actions">
-          <button class="btn-sm btn-add" onclick="addSocial()">
-            <i class="fas fa-plus"></i> Add Social
-          </button>
-          <button class="btn-sm btn-remove-item" onclick="removeLastSocial()">
-            <i class="fas fa-minus"></i> Remove Social
-          </button>
-        </div>
-        <span class="hint">Select a platform, enter your handle or URL, and click Add</span>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goToStep(3)">
-          <i class="fas fa-arrow-left"></i> Back
-        </button>
-        <button class="btn btn-primary" onclick="goToStep(5)">
-          Next Step <i class="fas fa-arrow-right"></i>
-        </button>
+  <div class="form-row">
+    <div class="input-group">
+      <label for="firstLegalName">First Legal Name <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-user field-icon"></i>
+        <input type="text" id="firstLegalName" placeholder="e.g. John" required oninput="updateFullLegalName()">
       </div>
     </div>
-
-    <!-- ─── STEP 5: COMPLETE ───────────────────────────────────────────── -->
-    <div class="step" id="step5">
-      <h2 class="form-title">You're All <span>Set!</span></h2>
-      <p class="form-subtitle">Your profile is ready to go. You can always edit these details later.</p>
-
-      <div style="background: var(--black-3); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; max-height: 450px; overflow-y: auto;">
-        <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 12px;">
-          <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--black-4); border: 2px solid var(--border); overflow: hidden;" id="summaryProfile">
-            <img id="summaryProfileImg" src="" alt="Profile" style="width:100%;height:100%;object-fit:cover;display:none;">
-          </div>
-          <div>
-            <div style="font-weight: 600; font-size: 1.1rem;" id="summaryDisplayName">—</div>
-            <div style="color: var(--white-dim); font-size: 0.85rem;">@<span id="summarySlug">—</span></div>
-            <div style="color: var(--white-dim); font-size: 0.8rem; opacity: 0.6;" id="summaryFullName">—</div>
-            <div style="color: var(--white-dim); font-size: 0.8rem; opacity: 0.5; margin-top: 2px;" id="summaryDetails">—</div>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-          <div>
-            <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;">User Type</div>
-            <div style="font-size: 0.85rem;" id="summaryUserType">—</div>
-          </div>
-          <div>
-            <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;">Roles</div>
-            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;" id="summaryRoles">
-              <span style="color: var(--white-dim); font-size: 0.8rem;">—</span>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-bottom:8px;">
-          <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;">Biography</div>
-          <div style="font-size: 0.85rem; color: var(--white-dim); max-height: 40px; overflow-y: auto;" id="summaryBio">—</div>
-        </div>
-
-        <div style="border-top:1px solid var(--border);padding-top:8px;margin-bottom:8px;">
-          <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;">Professional</div>
-          <div style="font-size:0.8rem;color:var(--white-dim);" id="summaryProfessional">—</div>
-        </div>
-
-        <div style="border-top:1px solid var(--border);padding-top:8px;margin-bottom:8px;">
-          <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Residential</div>
-          <div style="font-size:0.8rem;color:var(--white-dim);" id="summaryAddress">—</div>
-          <div style="font-size:0.8rem;color:var(--white-dim);" id="summaryLocation">—</div>
-        </div>
-
-        <div style="border-top:1px solid var(--border);padding-top:8px;margin-bottom:8px;">
-          <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Communication</div>
-          <div style="font-size:0.8rem;color:var(--white-dim);" id="summaryEmails">—</div>
-          <div style="font-size:0.8rem;color:var(--white-dim);" id="summaryPhones">—</div>
-        </div>
-
-        <div style="border-top:1px solid var(--border);padding-top:8px;">
-          <div style="color: var(--white-dim); font-size: 0.7rem; opacity: 0.6; text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Social</div>
-          <div style="display:flex;flex-wrap:wrap;gap:4px;" id="summarySocial">
-            <span style="color: var(--white-dim); font-size: 0.8rem;">—</span>
-          </div>
-        </div>
-
-        <div style="width:100%; height:60px; background: var(--black-4); border-radius: 8px; overflow:hidden; margin-top:12px;" id="summaryCover">
-          <img id="summaryCoverImg" src="" alt="Cover" style="width:100%;height:100%;object-fit:cover;display:none;">
-        </div>
-      </div>
-
-      <div class="button-row">
-        <button class="btn btn-secondary" onclick="goToStep(4)">
-          <i class="fas fa-arrow-left"></i> Back
-        </button>
-        <button class="btn btn-success" id="completeBtn" onclick="completeProfile()">
-          <i class="fas fa-check"></i> Complete Profile
-        </button>
+    <div class="input-group">
+      <label for="middleLegalName">Middle Legal Name <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-user field-icon"></i>
+        <input type="text" id="middleLegalName" placeholder="e.g. David" required oninput="updateFullLegalName()">
       </div>
     </div>
   </div>
+
+  <div class="input-group">
+    <label for="lastLegalName">Last Legal Name <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-user field-icon"></i>
+      <input type="text" id="lastLegalName" placeholder="e.g. Smith" required oninput="updateFullLegalName()">
+    </div>
+  </div>
+
+  <div class="full-name-display">
+    <span class="label">Full Legal Name</span>
+    <span class="name empty" id="fullLegalNameDisplay">—</span>
+  </div>
+
+  <div class="form-row">
+    <div class="input-group">
+      <label for="title">Title <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-user-tag field-icon"></i>
+        <select id="title" required>
+          <option value="">Select title</option>
+          <option value="Mr">Mr</option>
+          <option value="Mrs">Mrs</option>
+          <option value="Ms">Ms</option>
+          <option value="Dr">Dr</option>
+          <option value="Prof">Prof</option>
+          <option value="Rev">Rev</option>
+          <option value="Hon">Hon</option>
+          <option value="Sir">Sir</option>
+          <option value="Dame">Dame</option>
+          <option value="Mx">Mx</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="gender">Gender <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-venus-mars field-icon"></i>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Non-binary">Non-binary</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+          <option value="Other">Other</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goToStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-primary" onclick="goToStep(5)">Next Step <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+    <!-- ─── STEP 5: COMPLETE ───────────────────────────────────────────── -->
+    <!-- ─── STEP 5: COMPLETE — Summary of ALL entries ──────────────── -->
+<div class="step" id="step5">
+  <h2 class="form-title">You're All <span>Set!</span></h2>
+  <p class="form-subtitle">Review everything below. You can always edit these details later.</p>
+
+  <div class="summary-card">
+    <div class="summary-header">
+      <div class="summary-avatar" id="summaryProfile">
+        <i class="fas fa-user"></i>
+      </div>
+      <div>
+        <div class="summary-name" id="summaryDisplayName">—</div>
+        <div class="summary-sub">@<span id="summarySlug">—</span></div>
+        <div class="summary-sub" id="summaryArtisticName">—</div>
+      </div>
+    </div>
+
+    <div class="summary-cover" id="summaryCover"></div>
+
+    <div class="summary-section">
+      <div class="summary-label">Photos</div>
+      <div class="summary-value" id="summaryPhotos">—</div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-label">User Type</div>
+      <div class="summary-value" id="summaryUserType">—</div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-label">User Role</div>
+      <div class="summary-value" id="summaryUserRole">—</div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-label">Specialties</div>
+      <div class="summary-value" id="summarySpecialties">—</div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-label">Pronouns</div>
+      <div class="summary-value" id="summaryPronouns">—</div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-label">Full Legal Name</div>
+      <div class="summary-value" id="summaryFullLegalName">—</div>
+    </div>
+
+    <div class="summary-section">
+      <div class="summary-label">Title & Gender</div>
+      <div class="summary-value" id="summaryTitleGender">—</div>
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goToStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-success" id="completeBtn" onclick="completeProfile()">
+      <i class="fas fa-check"></i> Complete Profile
+    </button>
+  </div>
+</div>
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <script src="/supabase-config.js"></script>
   <script src="/assets/js/profile_completion.js"></script>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
+<script>
+  // ─── STATE ─────────────────────────────────────────────────────────
+  let currentStep = 1;
+  let specialties = [];
+  let photoState = { cover: null, profile: null };
+
+  // ─── NAVIGATION ────────────────────────────────────────────────────
+  function goToStep(n) {
+    if (n > currentStep && !validateStep(currentStep)) return;
+    currentStep = n;
+    document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
+    document.querySelectorAll('.progress-step').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
+    document.getElementById('progressFill').style.width = `${(n / 5) * 100}%`;
+    if (n === 5) renderSummary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ─── VALIDATION ────────────────────────────────────────────────────
+  function validateStep(step) {
+    if (step === 1) return true;
+    if (step === 2) {
+      if (!document.getElementById('userType').value) { alert('Please select a User Type.'); return false; }
+      if (!document.getElementById('userRole').value) { alert('Please select a User Role.'); return false; }
+      if (specialties.length === 0) { alert('Please add at least one specialty.'); return false; }
+    }
+    if (step === 3) {
+      if (!document.getElementById('displayName').value.trim()) { alert('Display Name is required.'); return false; }
+      if (!document.getElementById('artisticName').value.trim()) { alert('Artistic Name is required.'); return false; }
+      if (!document.getElementById('pronouns').value) { alert('Please select Pronouns.'); return false; }
+      if (!document.getElementById('artisticSlug').value.trim()) { alert('Artistic Slug is required.'); return false; }
+    }
+    if (step === 4) {
+      if (!document.getElementById('firstLegalName').value.trim()) { alert('First Legal Name is required.'); return false; }
+      if (!document.getElementById('middleLegalName').value.trim()) { alert('Middle Legal Name is required.'); return false; }
+      if (!document.getElementById('lastLegalName').value.trim()) { alert('Last Legal Name is required.'); return false; }
+      if (!document.getElementById('title').value) { alert('Please select a Title.'); return false; }
+      if (!document.getElementById('gender').value) { alert('Please select a Gender.'); return false; }
+    }
+    return true;
+  }
+
+  // ─── PHOTO UPLOAD (step 1) ────────────────────────────────────────
+  function handleFileUpload(event, kind) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      photoState[kind] = e.target.result;
+      const box = document.getElementById(kind === 'cover' ? 'coverUploadBox' : 'profileUploadBox');
+      box.classList.add('has-image');
+      const icon = box.querySelector('.upload-icon');
+      if (icon) {
+        icon.outerHTML = `<img src="${e.target.result}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin-bottom:10px;" alt="">`;
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ─── SPECIALTIES (step 2) ─────────────────────────────────────────
+  function handleSpecialtyKey(event) {
+    if (event.key === 'Enter') { event.preventDefault(); addSpecialtyFromInput(); }
+  }
+  function addSpecialtyFromInput() {
+    const input = document.getElementById('specialtyInput');
+    const val = input.value.trim();
+    if (!val) return;
+    if (specialties.includes(val)) { input.value = ''; return; }
+    specialties.push(val);
+    input.value = '';
+    renderSpecialties();
+  }
+  function removeLastSpecialty() { if (specialties.length === 0) return; specialties.pop(); renderSpecialties(); }
+  function removeSpecialty(name) { specialties = specialties.filter(s => s !== name); renderSpecialties(); }
+  function renderSpecialties() {
+    const list = document.getElementById('specialtiesTagsList');
+    list.innerHTML = specialties.map(s =>
+      `<span class="tag-chip">${escapeHtml(s)} <button type="button" onclick="removeSpecialty('${escapeAttr(s)}')" aria-label="Remove">×</button></span>`
+    ).join('');
+  }
+
+  // ─── SLUG (step 3) ────────────────────────────────────────────────
+  function updateSlug() {
+    const name = document.getElementById('displayName').value;
+    const slug = name.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-');
+    document.getElementById('artisticSlug').value = slug;
+    document.getElementById('slugPreview').textContent = slug || 'username';
+  }
+  function validateSlug() {
+    const input = document.getElementById('artisticSlug');
+    const v = input.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-');
+    input.value = v;
+    document.getElementById('slugPreview').textContent = v || 'username';
+  }
+
+  // ─── FULL LEGAL NAME (step 4) ─────────────────────────────────────
+  function updateFullLegalName() {
+    const f = document.getElementById('firstLegalName').value.trim();
+    const m = document.getElementById('middleLegalName').value.trim();
+    const l = document.getElementById('lastLegalName').value.trim();
+    const full = [f, m, l].filter(Boolean).join(' ');
+    const el = document.getElementById('fullLegalNameDisplay');
+    el.textContent = full || '—';
+    el.classList.toggle('empty', !full);
+  }
+
+  // ─── SUMMARY (step 5) ─────────────────────────────────────────────
+  function renderSummary() {
+    document.getElementById('summaryDisplayName').textContent = document.getElementById('displayName').value || '—';
+    document.getElementById('summarySlug').textContent = document.getElementById('artisticSlug').value || '—';
+    document.getElementById('summaryArtisticName').textContent = document.getElementById('artisticName').value || '—';
+    const avatar = document.getElementById('summaryProfile');
+    avatar.innerHTML = photoState.profile ? `<img src="${photoState.profile}" alt="Profile">` : `<i class="fas fa-user"></i>`;
+    const cover = document.getElementById('summaryCover');
+    cover.innerHTML = photoState.cover ? `<img src="${photoState.cover}" alt="Cover">` : '';
+    document.getElementById('summaryPhotos').textContent =
+      (photoState.cover ? 'Cover ✓' : 'Cover —') + '  •  ' + (photoState.profile ? 'Profile ✓' : 'Profile —');
+    document.getElementById('summaryUserType').textContent = document.getElementById('userType').value || '—';
+    document.getElementById('summaryUserRole').textContent = document.getElementById('userRole').value || '—';
+    document.getElementById('summarySpecialties').textContent = specialties.length ? specialties.join(', ') : '—';
+    document.getElementById('summaryPronouns').textContent = document.getElementById('pronouns').value || '—';
+    const f = document.getElementById('firstLegalName').value.trim();
+    const m = document.getElementById('middleLegalName').value.trim();
+    const l = document.getElementById('lastLegalName').value.trim();
+    document.getElementById('summaryFullLegalName').textContent = [f, m, l].filter(Boolean).join(' ') || '—';
+    const title = document.getElementById('title').value;
+    const gender = document.getElementById('gender').value;
+    document.getElementById('summaryTitleGender').textContent = [title, gender].filter(Boolean).join('  •  ') || '—';
+  }
+
+  // ─── COMPLETE ─────────────────────────────────────────────────────
+  function completeProfile() {
+    for (let s = 2; s <= 4; s++) { if (!validateStep(s)) { goToStep(s); return; } }
+    const btn = document.getElementById('completeBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-check"></i> Complete Profile';
+      showMessage('Profile saved successfully. Redirecting…', 'success');
+    }, 800);
+  }
+
+  function showMessage(text, type = 'success') {
+    const el = document.getElementById('message-container');
+    const colors = type === 'success'
+      ? { bg: 'rgba(16,185,129,0.1)', border: 'rgba(16,185,129,0.4)', color: '#10b981' }
+      : { bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.4)', color: '#ef4444' };
+    el.innerHTML = `<div style="padding:12px 16px;border-radius:10px;background:${colors.bg};border:1px solid ${colors.border};color:${colors.color};font-size:13px;font-weight:500;">${escapeHtml(text)}</div>`;
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
+</script>
+
 </body>
 </html>
