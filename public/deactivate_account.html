@@ -398,7 +398,9 @@
     </div>
   </div>
 
-  <script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
+<script>
     const form = document.getElementById('deactivateForm');
     const checkbox = document.getElementById('confirmUnderstand');
     const button = document.getElementById('deactivateButton');
@@ -420,32 +422,50 @@
       button.focus();
     });
 
-    document.getElementById('confirmDeactivate').addEventListener('click', async () => {
-  const payload = {
-    email: document.getElementById('accountEmail').value.trim(),
-    password: document.getElementById('accountPassword').value,
-    reason: document.getElementById('reason').value
-  };
-
-  // BACKEND INTEGRATION REQUIRED:
-  // POST /api/account/deactivate — server must verify user, password, CSRF/session,
-  // rate limits, and any active legal/financial restrictions before deactivation.
-  console.info('Deactivation request UI submitted. Connect this to the secure backend endpoint.', {
-    email: payload.email,
-    reason: payload.reason
+    function getClient(ms = 6000) {
+  if (window.supabaseClient) return Promise.resolve(window.supabaseClient);
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('Auth system unavailable. Refresh and try again.')), ms);
+    document.addEventListener('supabaseReady', () => { clearTimeout(t); resolve(window.supabaseClient); }, { once: true });
   });
+}
+function showMsg(text, type) {
+  message.textContent = text;
+  message.className = 'message ' + type + ' show';
+}
 
-  // Close modal, show confirmation briefly, then redirect
-  modal.classList.remove('open');
-  message.textContent = 'Account deactivated. Redirecting…';
-  message.className = 'message success show';
-
-  setTimeout(() => {
-    window.location.replace('user_dashboard.html');
-  }, 1200);
+document.getElementById('confirmDeactivate').addEventListener('click', async () => {
+  const confirmBtn = document.getElementById('confirmDeactivate');
+  const email = document.getElementById('accountEmail').value.trim();
+  const password = document.getElementById('accountPassword').value;
+  const reason = document.getElementById('reason').value;
+  confirmBtn.disabled = true;
+  try {
+    const sb = await getClient();
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+      window.location.replace('signup_signin.html?redirect=' + encodeURIComponent('/deactivate_account.html'));
+      return;
+    }
+    if ((session.user.email || '').toLowerCase() !== email.toLowerCase()) {
+      throw new Error('That email does not match the account you are signed in with.');
+    }
+    const { error: authErr } = await sb.auth.signInWithPassword({ email, password });
+    if (authErr) throw new Error('Incorrect password. Please try again.');
+    const { error } = await sb.rpc('deactivate_my_account', { p_reason: reason || null });
+    if (error) throw error;
+    await sb.auth.signOut();
+    modal.classList.remove('open');
+    showMsg('Account deactivated. Redirecting…', 'success');
+    setTimeout(() => window.location.replace('signup_signin.html'), 1200);
+  } catch (err) {
+    modal.classList.remove('open');
+    showMsg(err.message || 'Something went wrong.', 'error');
+    confirmBtn.disabled = false;
+  }
 });
 
-    // ─── Cancel / Go back ─────────────────────────────
+// ─── Cancel / Go back ─────────────────────────────
     function cancelFlow() {
       try {
         const ref = new URL(document.referrer);
