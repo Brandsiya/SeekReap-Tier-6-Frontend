@@ -192,6 +192,7 @@
   .page-heading { margin-bottom: 18px; }
   .card-inner { padding: 18px; }
 }
+  .message.error{border:1px solid rgba(239,68,68,.4);color:var(--danger);background:rgba(239,68,68,.1)}
   </style>
 </head>
 <body>
@@ -322,6 +323,8 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
 <script>
   const form = document.getElementById('deleteForm');
   const modal = document.getElementById('confirmModal');
@@ -341,6 +344,16 @@
   document.getElementById('cancelModal').addEventListener('click', () => { modal.classList.remove('open'); document.getElementById('deleteButton').focus(); });
 
   submitFinal.addEventListener('click', async () => {
+    const TIER4 = window.TIER4_URL || 'https://seekreap-tier-4-orchestrator-1.onrender.com';
+    const getClient = (ms = 6000) => {
+      if (window.supabaseClient) return Promise.resolve(window.supabaseClient);
+      return new Promise((resolve, reject) => {
+        const t = setTimeout(() => reject(new Error('Auth system unavailable. Refresh and try again.')), ms);
+        document.addEventListener('supabaseReady', () => { clearTimeout(t); resolve(window.supabaseClient); }, { once: true });
+      });
+    };
+    const showMsg = (text, type) => { message.textContent = text; message.className = 'message ' + type + ' show'; };
+
     const payload = {
       email: document.getElementById('accountEmail').value.trim(),
       password: document.getElementById('accountPassword').value,
@@ -348,31 +361,32 @@
       comments: document.getElementById('comments').value.trim(),
       confirmation: confirmWord.value.trim()
     };
-
-    // BACKEND INTEGRATION REQUIRED:
-    // Replace this demo handler with a secure authenticated API request.
-    // Suggested endpoint: POST /api/account/deletion-request
-    // Server-side requirements: verify session and password, CSRF protection,
-    // rate limiting, email/2FA confirmation, ownership/permission checks,
-    // pending-request state, cancellation window (if adopted), lawful retention,
-    // audit trail without storing plaintext passwords, and idempotent processing.
-    // Do not trust this browser-side confirmation as proof of identity or consent.
-    console.info('Deletion request UI submitted; connect to the secure backend.', {
-      email: payload.email, reason: payload.reason, confirmation: payload.confirmation
-    });
-
-    modal.classList.remove('open');
-    message.textContent = 'Deletion request submitted. Redirecting…';
-    message.className = 'message success show';
-    form.querySelector('#accountPassword').value = '';
-
-    // Redirect to sign-in after a brief confirmation pause.
-    // The user's session should already be terminated server-side once the
-    // request is accepted; this just removes them from the delete page.
-    setTimeout(() => {
-      window.location.replace('signup_signin.html');
-    }, 1200);
+    submitFinal.disabled = true;
+    try {
+      const sb = await getClient();
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.replace('signup_signin.html?redirect=' + encodeURIComponent('/delete_account.html'));
+        return;
+      }
+      const res = await fetch(TIER4 + '/api/account/deletion-request', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not submit your request. Please try again.');
+      await sb.auth.signOut();
+      modal.classList.remove('open');
+      form.querySelector('#accountPassword').value = '';
+      showMsg('Deletion request submitted. Sign in again within ' + (data.grace_days || 30) + ' days to cancel it. Redirecting…', 'success');
+      setTimeout(() => window.location.replace('signup_signin.html'), 2500);
+    } catch (err) {
+      modal.classList.remove('open');
+      showMsg(err.message || 'Something went wrong.', 'error');
+      submitFinal.disabled = false;
+    }
+  });
 
   modal.addEventListener('click', (event) => {
     if (event.target === modal) modal.classList.remove('open');
