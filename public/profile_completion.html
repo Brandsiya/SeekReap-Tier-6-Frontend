@@ -254,31 +254,31 @@
     <!-- Progress -->
     <div class="progress-container">
       <div class="progress-steps">
-        <div class="progress-step active" data-step="1" onclick="goToStep(1)">
-          <div class="progress-dot">1</div>
-          <span class="progress-step-label">Photos</span>
-        </div>
-        <div class="progress-step" data-step="2" onclick="goToStep(2)">
-          <div class="progress-dot">2</div>
-          <span class="progress-step-label">Account</span>
-        </div>
-        <div class="progress-step" data-step="3" onclick="goToStep(3)">
-  <div class="progress-dot">3</div>
-  <span class="progress-step-label">Creative</span>
+  <div class="progress-step active" data-step="1" onclick="goToStep(1)">
+    <div class="progress-dot">1</div>
+    <span class="progress-step-label">Photos</span>
+  </div>
+  <div class="progress-step" data-step="2" onclick="goToStep(2)">
+    <div class="progress-dot">2</div>
+    <span class="progress-step-label">Profile</span>
+  </div>
+  <div class="progress-step" data-step="3" onclick="goToStep(3)">
+    <div class="progress-dot">3</div>
+    <span class="progress-step-label">Creative</span>
+  </div>
+  <div class="progress-step" data-step="4" onclick="goToStep(4)">
+    <div class="progress-dot">4</div>
+    <span class="progress-step-label">Legal</span>
+  </div>
+  <div class="progress-step" data-step="5" onclick="goToStep(5)">
+    <div class="progress-dot">5</div>
+    <span class="progress-step-label">Contact</span>
+  </div>
+  <div class="progress-step" data-step="6" onclick="goToStep(6)">
+    <div class="progress-dot">6</div>
+    <span class="progress-step-label">Complete</span>
+  </div>
 </div>
-<div class="progress-step" data-step="4" onclick="goToStep(4)">
-  <div class="progress-dot">4</div>
-  <span class="progress-step-label">Legal</span>
-</div>
-        <div class="progress-step" data-step="5" onclick="goToStep(5)">
-          <div class="progress-dot">5</div>
-          <span class="progress-step-label">Complete</span>
-        </div>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-bar-fill" id="progressFill"></div>
-      </div>
-    </div>
 
     <!-- Message Container -->
     <div id="message-container"></div>
@@ -315,8 +315,8 @@
 
     <!-- ─── STEP 2: ACCOUNT — User Type, User Role, Specialties ────── -->
 <div class="step" id="step2">
-  <h2 class="form-title">Your <span>Account</span></h2>
-  <p class="form-subtitle">What represents your account on SeekReap? All fields are required.</p>
+  <h2 class="form-title">Your <span>Profile</span></h2>
+  <p class="form-subtitle">What represents your profile on SeekReap? All fields are required.</p>
 
   <div class="input-group">
     <label for="userType">User Type <span class="required-mark">*</span></label>
@@ -337,10 +337,12 @@
     <div class="input-wrapper">
       <i class="fas fa-user-tag field-icon"></i>
       <select id="userRole" required>
-        <option value="">Select user role</option>
-        <option value="Creator">Creator</option>
-        <option value="Delegate">Delegate</option>
-      </select>
+  <option value="">Select user role</option>
+  <option value="Member">Member</option>
+  <option value="Creator">Creator</option>
+  <option value="Delegate">Delegate</option>
+  <option value="Creator/Delegate/Member">Creator/Delegate/Member</option>
+</select>
       <i class="fas fa-chevron-down select-arrow"></i>
     </div>
   </div>
@@ -399,10 +401,11 @@
     <div class="input-wrapper">
       <i class="fas fa-user-circle field-icon"></i>
       <select id="pronouns" required>
-        <option value="">Select pronouns</option>
-        <option value="She/Her">She/Her</option>
-        <option value="He/Him">He/Him</option>
-      </select>
+  <option value="">Select pronouns</option>
+  <option value="She/Her">She/Her</option>
+  <option value="He/Him">He/Him</option>
+  <option value="Combination">Combination</option>
+</select>
       <i class="fas fa-chevron-down select-arrow"></i>
     </div>
   </div>
@@ -465,6 +468,47 @@
     <span class="label">Full Legal Name</span>
     <span class="name empty" id="fullLegalNameDisplay">—</span>
   </div>
+  
+  <!-- Date of Birth -->
+<div class="input-group">
+  <label for="dateOfBirth">Date of Birth <span class="required-mark">*</span></label>
+  <div class="input-wrapper">
+    <i class="fas fa-calendar-alt field-icon"></i>
+    <input type="date" id="dateOfBirth" required max="2010-01-01">
+  </div>
+  <span class="hint">You must be at least 16 years old</span>
+</div>
+
+<!-- Identification Type -->
+<div class="input-group">
+  <label for="idType">Identification Type <span class="required-mark">*</span></label>
+  <div class="input-wrapper">
+    <i class="fas fa-id-card field-icon"></i>
+    <select id="idType" required onchange="toggleIdField()">
+      <option value="">Select identification type</option>
+      <option value="identity">Identity Number</option>
+      <option value="passport">Passport Number</option>
+    </select>
+    <i class="fas fa-chevron-down select-arrow"></i>
+  </div>
+</div>
+
+<!-- Identity / Passport Number (toggled) -->
+<div class="input-group" id="identityNumberGroup" style="display:none;">
+  <label for="identityNumber">Identity Number <span class="required-mark">*</span></label>
+  <div class="input-wrapper">
+    <i class="fas fa-hashtag field-icon"></i>
+    <input type="text" id="identityNumber" placeholder="e.g. 9001155000081">
+  </div>
+</div>
+
+<div class="input-group" id="passportNumberGroup" style="display:none;">
+  <label for="passportNumber">Passport Number <span class="required-mark">*</span></label>
+  <div class="input-wrapper">
+    <i class="fas fa-passport field-icon"></i>
+    <input type="text" id="passportNumber" placeholder="e.g. A01234567">
+  </div>
+</div>
 
   <div class="form-row">
     <div class="input-group">
@@ -472,18 +516,31 @@
       <div class="input-wrapper">
         <i class="fas fa-user-tag field-icon"></i>
         <select id="title" required>
-          <option value="">Select title</option>
-          <option value="Mr">Mr</option>
-          <option value="Mrs">Mrs</option>
-          <option value="Ms">Ms</option>
-          <option value="Dr">Dr</option>
-          <option value="Prof">Prof</option>
-          <option value="Rev">Rev</option>
-          <option value="Hon">Hon</option>
-          <option value="Sir">Sir</option>
-          <option value="Dame">Dame</option>
-          <option value="Mx">Mx</option>
-        </select>
+  <option value="">Select title</option>
+  <option value="Mr">Mr</option>
+  <option value="Mrs">Mrs</option>
+  <option value="Ms">Ms</option>
+  <option value="Miss">Miss</option>
+  <option value="Mx">Mx</option>
+  <option value="Dr">Dr</option>
+  <option value="Prof">Prof</option>
+  <option value="Rev">Rev</option>
+  <option value="Fr">Fr</option>
+  <option value="Rabbi">Rabbi</option>
+  <option value="Imam">Imam</option>
+  <option value="Hon">Hon</option>
+  <option value="Sir">Sir</option>
+  <option value="Dame">Dame</option>
+  <option value="Lord">Lord</option>
+  <option value="Lady">Lady</option>
+  <option value="Judge">Judge</option>
+  <option value="Adv">Adv</option>
+  <option value="Eng">Eng</option>
+  <option value="Capt">Capt</option>
+  <option value="Maj">Maj</option>
+  <option value="Col">Col</option>
+  <option value="Gen">Gen</option>
+</select>
         <i class="fas fa-chevron-down select-arrow"></i>
       </div>
     </div>
@@ -511,7 +568,67 @@
 </div>
 
     <!-- ─── STEP 5: COMPLETE — Summary of ALL entries ──────────────── -->
+    <!-- ─── STEP 5: CONTACT — All required ──────────────────────────── -->
 <div class="step" id="step5">
+  <h2 class="form-title">Your <span>Contact</span> Details</h2>
+  <p class="form-subtitle">All fields are required.</p>
+
+  <div class="input-group">
+    <label for="nationality">Nationality <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-flag field-icon"></i>
+      <input type="text" id="nationality" placeholder="e.g. South African" required>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label for="postalAddress">Postal Address <span class="required-mark">*</span></label>
+    <div class="input-wrapper">
+      <i class="fas fa-envelope field-icon"></i>
+      <input type="text" id="postalAddress" placeholder="e.g. PO Box 123, Street Name" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-group">
+      <label for="countryOfResidence">Country of Residence <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-globe field-icon"></i>
+        <input type="text" id="countryOfResidence" placeholder="e.g. South Africa" required>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="province">Province <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-map-marked-alt field-icon"></i>
+        <input type="text" id="province" placeholder="e.g. Western Cape" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="input-group">
+      <label for="city">City <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-city field-icon"></i>
+        <input type="text" id="city" placeholder="e.g. Cape Town" required>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="postalCode">Postal Code <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-mail-bulk field-icon"></i>
+        <input type="text" id="postalCode" placeholder="e.g. 8000" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="button-row">
+    <button class="btn btn-secondary" onclick="goToStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-primary" onclick="goToStep(6)">Next Step <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+<div class="step" id="step6">
   <h2 class="form-title">You're All <span>Set!</span></h2>
   <p class="form-subtitle">Review everything below. You can always edit these details later.</p>
 
@@ -566,12 +683,37 @@
   </div>
   
   <div class="summary-section">
+  <div class="summary-label">Date of Birth</div>
+  <div class="summary-value" id="summaryDateOfBirth">—</div>
+</div>
+
+<div class="summary-section">
+  <div class="summary-label">Identification</div>
+  <div class="summary-value" id="summaryIdentification">—</div>
+</div>
+
+<div class="summary-section">
+  <div class="summary-label">Nationality</div>
+  <div class="summary-value" id="summaryNationality">—</div>
+</div>
+
+<div class="summary-section">
+  <div class="summary-label">Postal Address</div>
+  <div class="summary-value" id="summaryPostalAddress">—</div>
+</div>
+
+<div class="summary-section">
+  <div class="summary-label">Location</div>
+  <div class="summary-value" id="summaryLocation">—</div>
+</div>
+  
+  <div class="summary-section">
   <div class="summary-label">Biography</div>
   <div class="summary-value" id="summaryBiography" style="max-height:80px;overflow-y:auto;">—</div>
 </div>
 
   <div class="button-row">
-    <button class="btn btn-secondary" onclick="goToStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-secondary" onclick="goToStep(5)"><i class="fas fa-arrow-left"></i> Back</button>
     <button class="btn btn-success" id="completeBtn" onclick="completeProfile()">
       <i class="fas fa-check"></i> Complete Profile
     </button>
@@ -595,8 +737,8 @@
     currentStep = n;
     document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
     document.querySelectorAll('.progress-step').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
-    document.getElementById('progressFill').style.width = `${(n / 5) * 100}%`;
-    if (n === 5) renderSummary();
+    document.getElementById('progressFill').style.width = `${(n / 6) * 100}%`;
+    if (n === 6) renderSummary();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -615,12 +757,25 @@
       if (!document.getElementById('artisticSlug').value.trim()) { alert('Artistic Slug is required.'); return false; }
     }
     if (step === 4) {
-      if (!document.getElementById('firstLegalName').value.trim()) { alert('First Legal Name is required.'); return false; }
-      if (!document.getElementById('middleLegalName').value.trim()) { alert('Middle Legal Name is required.'); return false; }
-      if (!document.getElementById('lastLegalName').value.trim()) { alert('Last Legal Name is required.'); return false; }
-      if (!document.getElementById('title').value) { alert('Please select a Title.'); return false; }
-      if (!document.getElementById('gender').value) { alert('Please select a Gender.'); return false; }
-    }
+  if (!document.getElementById('firstLegalName').value.trim()) { alert('First Legal Name is required.'); return false; }
+  if (!document.getElementById('middleLegalName').value.trim()) { alert('Middle Legal Name is required.'); return false; }
+  if (!document.getElementById('lastLegalName').value.trim()) { alert('Last Legal Name is required.'); return false; }
+  if (!document.getElementById('dateOfBirth').value) { alert('Date of Birth is required.'); return false; }
+  if (!document.getElementById('idType').value) { alert('Please select an Identification Type.'); return false; }
+  const idType = document.getElementById('idType').value;
+  if (idType === 'identity' && !document.getElementById('identityNumber').value.trim()) { alert('Identity Number is required.'); return false; }
+  if (idType === 'passport' && !document.getElementById('passportNumber').value.trim()) { alert('Passport Number is required.'); return false; }
+  if (!document.getElementById('title').value) { alert('Please select a Title.'); return false; }
+  if (!document.getElementById('gender').value) { alert('Please select a Gender.'); return false; }
+}
+if (step === 5) {
+  if (!document.getElementById('nationality').value.trim()) { alert('Nationality is required.'); return false; }
+  if (!document.getElementById('postalAddress').value.trim()) { alert('Postal Address is required.'); return false; }
+  if (!document.getElementById('countryOfResidence').value.trim()) { alert('Country of Residence is required.'); return false; }
+  if (!document.getElementById('province').value.trim()) { alert('Province is required.'); return false; }
+  if (!document.getElementById('city').value.trim()) { alert('City is required.'); return false; }
+  if (!document.getElementById('postalCode').value.trim()) { alert('Postal Code is required.'); return false; }
+}
     return true;
   }
 
@@ -710,22 +865,30 @@
     const title = document.getElementById('title').value;
     const gender = document.getElementById('gender').value;
     document.getElementById('summaryTitleGender').textContent = [title, gender].filter(Boolean).join('  •  ') || '—';
+    document.getElementById('summaryDateOfBirth').textContent = document.getElementById('dateOfBirth').value || '—';
+const idType = document.getElementById('idType').value;
+const idNumber = idType === 'identity' ? document.getElementById('identityNumber').value : idType === 'passport' ? document.getElementById('passportNumber').value : '';
+document.getElementById('summaryIdentification').textContent = idType && idNumber
+  ? `${idType === 'identity' ? 'Identity Number' : 'Passport Number'}: ${idNumber}`
+  : '—';
+document.getElementById('summaryNationality').textContent = document.getElementById('nationality').value || '—';
+document.getElementById('summaryPostalAddress').textContent = document.getElementById('postalAddress').value || '—';
+document.getElementById('summaryLocation').textContent = [document.getElementById('countryOfResidence').value, document.getElementById('province').value, document.getElementById('city').value, document.getElementById('postalCode').value].filter(Boolean).join('  •  ') || '—';
 const bio = document.getElementById('biography').value.trim();
 document.getElementById('summaryBiography').textContent = bio || '—';
   }
 
   // ─── COMPLETE ─────────────────────────────────────────────────────
   function completeProfile() {
-    for (let s = 2; s <= 4; s++) { if (!validateStep(s)) { goToStep(s); return; } }
-    const btn = document.getElementById('completeBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…';
-    setTimeout(() => {
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-check"></i> Complete Profile';
-      showMessage('Profile saved successfully. Redirecting…', 'success');
-    }, 800);
-  }
+  for (let s = 2; s <= 5; s++) { if (!validateStep(s)) { goToStep(s); return; } }
+  const btn = document.getElementById('completeBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…';
+  setTimeout(() => {
+    showMessage('Profile saved successfully. Redirecting…', 'success');
+    setTimeout(() => window.location.replace('user_dashboard.html'), 800);
+  }, 800);
+}
 
   function showMessage(text, type = 'success') {
     const el = document.getElementById('message-container');
@@ -736,6 +899,33 @@ document.getElementById('summaryBiography').textContent = bio || '—';
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
+  
+  function toggleIdField() {
+  const type = document.getElementById('idType').value;
+  const idGroup = document.getElementById('identityNumberGroup');
+  const passGroup = document.getElementById('passportNumberGroup');
+  const idInput = document.getElementById('identityNumber');
+  const passInput = document.getElementById('passportNumber');
+
+  if (type === 'identity') {
+    idGroup.style.display = '';
+    passGroup.style.display = 'none';
+    idInput.required = true;
+    passInput.required = false;
+    passInput.value = '';
+  } else if (type === 'passport') {
+    idGroup.style.display = 'none';
+    passGroup.style.display = '';
+    idInput.required = false;
+    passInput.required = true;
+    idInput.value = '';
+  } else {
+    idGroup.style.display = 'none';
+    passGroup.style.display = 'none';
+    idInput.required = false;
+    passInput.required = false;
+  }
+}
 </script>
 
 </body>
