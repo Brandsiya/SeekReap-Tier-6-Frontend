@@ -222,6 +222,57 @@
   .input-wrapper select,
   .input-wrapper textarea { min-height: 44px; padding: 10px 12px 10px 36px; }
 }
+
+/* ─── Signup mode toggle ─── */
+.signup-mode-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 4px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+.mode-btn {
+  flex: 1;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  font-family: inherit;
+}
+.mode-btn:hover { color: var(--text-primary); }
+.mode-btn.active {
+  background: var(--accent-gold-dim);
+  color: var(--accent-gold);
+}
+
+/* ─── Organization form ─── */
+.org-section {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.org-section legend {
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+}
+.org-section .form-row { gap: 12px; }
+.org-section .input-group { margin-bottom: 12px; }
 </style>
   
 </head>
@@ -250,6 +301,16 @@
       </svg>
       <span class="brand-name"><span class="brand-seek">Seek</span><span class="brand-reap">Reap</span></span>
     </div>
+    
+    <!-- Signup mode toggle -->
+<div class="signup-mode-toggle" role="tablist" aria-label="Signup mode">
+  <button type="button" class="mode-btn active" id="modePersonBtn" onclick="setSignupMode('person')">
+    <i class="fas fa-user"></i> Sign Up As Person(s)
+  </button>
+  <button type="button" class="mode-btn" id="modeOrgBtn" onclick="setSignupMode('organization')">
+    <i class="fas fa-building"></i> Sign Up As Organization
+  </button>
+</div>
 
     <!-- Progress -->
     <div class="progress-container">
@@ -304,14 +365,286 @@
       </div>
 
       <div class="button-row">
-        <button class="btn btn-secondary" onclick="goToStep(2)">
-          Skip <i class="fas fa-arrow-right"></i>
-        </button>
-        <button class="btn btn-primary" onclick="goToStep(2)">
-          Next Step <i class="fas fa-arrow-right"></i>
-        </button>
+        <button class="btn btn-secondary" onclick="step1Next()">
+  Skip <i class="fas fa-arrow-right"></i>
+</button>
+<button class="btn btn-primary" onclick="step1Next()">
+  Next Step <i class="fas fa-arrow-right"></i>
+</button>
       </div>
     </div>
+    
+    <!-- ─── ORGANIZATION FORM (shown only in Organization mode) ────── -->
+<div class="step" id="orgStep">
+  <h2 class="form-title">Your <span>Organization</span></h2>
+  <p class="form-subtitle">Fill in your business details. All fields marked with * are required.</p>
+
+  <fieldset class="org-section">
+    <legend>1. Basic Organization Identity</legend>
+    <div class="input-group">
+      <label for="companyName">Organization Name <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-building field-icon"></i>
+        <input type="text" id="companyName" placeholder="e.g. Acme Studios (Pty) Ltd" required>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="tradingAs">Trading As / DBA <span class="optional">(Optional)</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-tag field-icon"></i>
+        <input type="text" id="tradingAs" placeholder="e.g. Acme Studios">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="industry">Industry / Sector <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-industry field-icon"></i>
+          <select id="industry" required>
+            <option value="">Select an industry</option>
+            <option value="retail">Retail &amp; E-Commerce</option>
+            <option value="it">IT &amp; Software</option>
+            <option value="printing">Printing &amp; Media</option>
+            <option value="construction">Construction &amp; Trades</option>
+            <option value="hospitality">Hospitality &amp; Food</option>
+            <option value="other">Other</option>
+          </select>
+          <i class="fas fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="companySize">Organization Size <span class="optional">(Optional)</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-users field-icon"></i>
+          <select id="companySize">
+            <option value="">Select range</option>
+            <option value="1-10">1–10 employees</option>
+            <option value="11-50">11–50 employees</option>
+            <option value="51-200">51–200 employees</option>
+            <option value="200+">200+ employees</option>
+          </select>
+          <i class="fas fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="orgDescription">Organization Description / Bio <span class="optional">(Optional)</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-align-left field-icon"></i>
+        <textarea id="orgDescription" placeholder="Brief summary of products or services..."></textarea>
+      </div>
+    </div>
+        <div class="input-group">
+      <label>Organization Logos <span class="optional">(Optional)</span></label>
+      <div class="photo-upload-grid" style="margin-bottom:0;">
+        <div class="photo-upload-box" id="orgBannerUploadBox" onclick="document.getElementById('orgBannerInput').click()">
+          <i class="fas fa-image upload-icon"></i>
+          <span class="upload-label">Banner Logo</span>
+          <span class="upload-hint">Optional — JPG, PNG • 1200x400px</span>
+          <input type="file" id="orgBannerInput" class="file-input" accept="image/*" onchange="handleFileUpload(event, 'orgBanner')">
+        </div>
+        <div class="photo-upload-box" id="orgProfileUploadBox" onclick="document.getElementById('orgProfileInput').click()">
+          <i class="fas fa-building upload-icon"></i>
+          <span class="upload-label">Profile Logo</span>
+          <span class="upload-hint">Optional — JPG, PNG • 400x400px</span>
+          <input type="file" id="orgProfileInput" class="file-input" accept="image/*" onchange="handleFileUpload(event, 'orgProfile')">
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="org-section">
+    <legend>2. Contact &amp; Online Presence</legend>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="orgEmail">Business Email <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope field-icon"></i>
+          <input type="email" id="orgEmail" placeholder="info@company.co.za" required>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="orgPhone">Phone Number <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-phone field-icon"></i>
+          <input type="tel" id="orgPhone" placeholder="+27 21 000 0000" required>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="orgWebsite">Website URL <span class="optional">(Optional)</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-globe field-icon"></i>
+          <input type="url" id="orgWebsite" placeholder="https://example.co.za">
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="orgContactPerson">Primary Contact Person &amp; Title <span class="optional">(Optional)</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-user-tie field-icon"></i>
+          <input type="text" id="orgContactPerson" placeholder="e.g., Thabo Mokoena, Operations Manager">
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="org-section">
+    <legend>3. Physical &amp; Billing Address</legend>
+    <div class="input-group">
+      <label for="orgStreet">Street Address <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-map-pin field-icon"></i>
+        <input type="text" id="orgStreet" placeholder="123 Main Street" required>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="orgSuburbCity">Suburb / City <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-city field-icon"></i>
+          <input type="text" id="orgSuburbCity" placeholder="e.g. Cape Town" required>
+        </div>
+      </div>
+            <div class="input-group">
+        <label for="orgProvince">Province / State <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-map-marked-alt field-icon"></i>
+          <select id="orgProvince" required>
+            <option value="">Select province</option>
+            <option value="Eastern Cape">Eastern Cape</option>
+            <option value="Free State">Free State</option>
+            <option value="Gauteng">Gauteng</option>
+            <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+            <option value="Limpopo">Limpopo</option>
+            <option value="Mpumalanga">Mpumalanga</option>
+            <option value="Northern Cape">Northern Cape</option>
+            <option value="North West">North West</option>
+            <option value="Western Cape">Western Cape</option>
+          </select>
+          <i class="fas fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+      </div>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="orgPostalCode">Postal / ZIP Code <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-mail-bulk field-icon"></i>
+          <input type="text" id="orgPostalCode" placeholder="e.g. 7530" required>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="orgCountry">Country <span class="required-mark">*</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-globe field-icon"></i>
+          <select id="orgCountry" required>
+            <option value="South Africa" selected>South Africa</option>
+            <option value="Namibia">Namibia</option>
+            <option value="Botswana">Botswana</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="United States">United States</option>
+            <option value="Other">Other</option>
+          </select>
+          <i class="fas fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="org-section">
+    <legend>4. Legal &amp; Financial Details</legend>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="orgStructure">Business Structure <span class="optional">(Optional)</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-briefcase field-icon"></i>
+          <select id="orgStructure">
+            <option value="">Select structure</option>
+            <option value="sole-proprietor">Sole Proprietor</option>
+            <option value="partnership">Partnership</option>
+            <option value="pty-ltd">Private Company (Pty Ltd)</option>
+            <option value="npc">Non-Profit (NPC)</option>
+          </select>
+          <i class="fas fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="orgRegNumber">Organization Registration Number <span class="optional">(Optional)</span></label>
+        <div class="input-wrapper">
+          <i class="fas fa-file-contract field-icon"></i>
+          <input type="text" id="orgRegNumber" placeholder="e.g., 2026/123456/07">
+        </div>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="orgVatNumber">Tax / VAT Number <span class="optional">(Optional)</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-file-invoice field-icon"></i>
+        <input type="text" id="orgVatNumber" placeholder="Optional">
+      </div>
+    </div>
+  </fieldset>
+  
+      <fieldset class="org-section">
+    <legend>5. Platform Presence</legend>
+
+    <div class="input-group">
+      <label for="orgUserType">User Type <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-users field-icon"></i>
+        <select id="orgUserType" required>
+          <option value="Organization" selected>Organization</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+      <span class="hint">Fixed for organization signups</span>
+    </div>
+
+    <div class="input-group">
+      <label for="orgUserRole">User Role <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-user-tag field-icon"></i>
+        <select id="orgUserRole" required>
+          <option value="">Select user role</option>
+          <option value="Member">Member</option>
+          <option value="Creator">Creator</option>
+          <option value="Delegate">Delegate</option>
+          <option value="Member/Creator">Member/Creator</option>
+          <option value="Member/Delegate">Member/Delegate</option>
+          <option value="Creator/Delegate">Creator/Delegate</option>
+          <option value="Creator/Delegate/Member">Creator/Delegate/Member</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Organization Specialties <span class="required-mark">*</span></label>
+      <div class="tags-container" id="orgSpecialtiesContainer">
+        <i class="fas fa-star field-icon"></i>
+        <div id="orgSpecialtiesTagsList" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>
+        <div class="tag-input-wrapper" style="min-width:160px;">
+          <input type="text" id="orgSpecialtyInput" placeholder="Type a specialty and press Enter" onkeydown="handleOrgSpecialtyKey(event)">
+        </div>
+      </div>
+      <div class="field-actions">
+        <button type="button" class="btn-sm btn-add" onclick="addOrgSpecialtyFromInput()">
+          <i class="fas fa-plus"></i> Add Specialty
+        </button>
+        <button type="button" class="btn-sm btn-remove-item" onclick="removeLastOrgSpecialty()">
+          <i class="fas fa-minus"></i> Remove Specialty
+        </button>
+      </div>
+      <span class="hint">Add at least one specialty. Press Enter or click Add.</span>
+    </div>
+  </fieldset>
+
+  <div class="button-row">
+  <button class="btn btn-secondary" onclick="backFromOrg(true)"><i class="fas fa-arrow-left"></i> Back</button>
+  <button class="btn btn-primary" onclick="if (validateStep('org')) goToStep(6);">Next Step <i class="fas fa-arrow-right"></i></button>
+</div>
+</div>
 
     <!-- ─── STEP 2: ACCOUNT — User Type, User Role, Specialties ────── -->
 <div class="step" id="step2">
@@ -326,7 +659,6 @@
         <option value="">Select user type</option>
         <option value="Individual">Individual</option>
         <option value="Group">Group (Individuals)</option>
-        <option value="Organization">Organization</option>
       </select>
       <i class="fas fa-chevron-down select-arrow"></i>
     </div>
@@ -341,6 +673,9 @@
   <option value="Member">Member</option>
   <option value="Creator">Creator</option>
   <option value="Delegate">Delegate</option>
+  <option value="Member/Creator">Member/Creator</option>
+  <option value="Member/Delegate">Member/Delegate</option>
+  <option value="Creator/Delegate">Creator/Delegate</option>
   <option value="Creator/Delegate/Member">Creator/Delegate/Member</option>
 </select>
       <i class="fas fa-chevron-down select-arrow"></i>
@@ -369,14 +704,14 @@
 
   <div class="button-row">
     <button class="btn btn-secondary" onclick="goToStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
-    <button class="btn btn-primary" onclick="goToStep(3)">Next Step <i class="fas fa-arrow-right"></i></button>
+    <button class="btn btn-primary" onclick="goNextFrom(2)">Next Step <i class="fas fa-arrow-right"></i></button>
   </div>
 </div>
 
 <!-- ─── STEP 3: CREATIVE — Display Name, Artistic Name, Pronouns, Slug ── -->
 <div class="step" id="step3">
   <h2 class="form-title">Your <span>Creative</span> Identity</h2>
-  <p class="form-subtitle">How you'll appear to the community. All fields are required.</p>
+  <p class="form-subtitle">How you'll appear to the community.</p>
 
   <div class="input-group">
     <label for="displayName">Display Name <span class="required-mark">*</span></label>
@@ -430,7 +765,7 @@
 
   <div class="button-row">
     <button class="btn btn-secondary" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
-    <button class="btn btn-primary" onclick="goToStep(4)">Next Step <i class="fas fa-arrow-right"></i></button>
+    <button class="btn btn-primary" onclick="goNextFrom(3)">Next Step <i class="fas fa-arrow-right"></i></button>
   </div>
 </div>
 
@@ -498,7 +833,9 @@
   <label for="identityNumber">Identity Number <span class="required-mark">*</span></label>
   <div class="input-wrapper">
     <i class="fas fa-hashtag field-icon"></i>
-    <input type="text" id="identityNumber" placeholder="e.g. 9001155000081">
+    <input type="text" id="identityNumber" placeholder="13 digits, e.g. 9001155000081"
+       inputmode="numeric" pattern="\d{13}" maxlength="13"
+       oninput="this.value = this.value.replace(/\D/g, '').slice(0, 13)">
   </div>
 </div>
 
@@ -506,7 +843,9 @@
   <label for="passportNumber">Passport Number <span class="required-mark">*</span></label>
   <div class="input-wrapper">
     <i class="fas fa-passport field-icon"></i>
-    <input type="text" id="passportNumber" placeholder="e.g. A01234567">
+    <input type="text" id="passportNumber" placeholder="13 digits, e.g. 9001155000081"
+       inputmode="numeric" pattern="\d{13}" maxlength="13"
+       oninput="this.value = this.value.replace(/\D/g, '').slice(0, 13)">
   </div>
 </div>
 
@@ -563,21 +902,21 @@
 
   <div class="button-row">
     <button class="btn btn-secondary" onclick="goToStep(3)"><i class="fas fa-arrow-left"></i> Back</button>
-    <button class="btn btn-primary" onclick="goToStep(5)">Next Step <i class="fas fa-arrow-right"></i></button>
+    <button class="btn btn-primary" onclick="goNextFrom(4)">Next Step <i class="fas fa-arrow-right"></i></button>
   </div>
 </div>
 
     <!-- ─── STEP 5: COMPLETE — Summary of ALL entries ──────────────── -->
-    <!-- ─── STEP 5: CONTACT — All required ──────────────────────────── -->
+    
 <div class="step" id="step5">
   <h2 class="form-title">Your <span>Contact</span> Details</h2>
-  <p class="form-subtitle">All fields are required.</p>
+  <p class="form-subtitle">Be reachable, Add your residential and contact information. All fields are required.</p>
 
   <div class="input-group">
     <label for="nationality">Nationality <span class="required-mark">*</span></label>
     <div class="input-wrapper">
       <i class="fas fa-flag field-icon"></i>
-      <input type="text" id="nationality" placeholder="e.g. South African" required>
+      <input type="text" id="nationality" placeholder="e.g. South African" required value="South African">
     </div>
   </div>
 
@@ -594,17 +933,29 @@
       <label for="countryOfResidence">Country of Residence <span class="required-mark">*</span></label>
       <div class="input-wrapper">
         <i class="fas fa-globe field-icon"></i>
-        <input type="text" id="countryOfResidence" placeholder="e.g. South Africa" required>
+        <input type="text" id="countryOfResidence" placeholder="e.g. South Africa" required value="South Africa">
       </div>
     </div>
-    <div class="input-group">
+        <div class="input-group">
       <label for="province">Province <span class="required-mark">*</span></label>
       <div class="input-wrapper">
         <i class="fas fa-map-marked-alt field-icon"></i>
-        <input type="text" id="province" placeholder="e.g. Western Cape" required>
+        <select id="province" required>
+          <option value="">Select province</option>
+          <option value="Eastern Cape">Eastern Cape</option>
+          <option value="Free State">Free State</option>
+          <option value="Gauteng">Gauteng</option>
+          <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+          <option value="Limpopo">Limpopo</option>
+          <option value="Mpumalanga">Mpumalanga</option>
+          <option value="Northern Cape">Northern Cape</option>
+          <option value="North West">North West</option>
+          <option value="Western Cape">Western Cape</option>
+        </select>
+        <i class="fas fa-chevron-down select-arrow"></i>
       </div>
     </div>
-  </div>
+    </div>
 
   <div class="form-row">
     <div class="input-group">
@@ -622,10 +973,28 @@
       </div>
     </div>
   </div>
+  
+    <div class="form-row">
+    <div class="input-group">
+      <label for="mobileNumber">Mobile Number <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-mobile-alt field-icon"></i>
+        <input type="tel" id="mobileNumber" placeholder="e.g. +27 82 123 4567" required>
+      </div>
+    </div>
+    <div class="input-group">
+      <label for="contactEmail">Email <span class="required-mark">*</span></label>
+      <div class="input-wrapper">
+        <i class="fas fa-envelope field-icon"></i>
+        <input type="email" id="contactEmail" placeholder="you@example.com" readonly>
+      </div>
+      <span class="hint">Fetched from your signup email — read-only</span>
+    </div>
+  </div>
 
   <div class="button-row">
     <button class="btn btn-secondary" onclick="goToStep(4)"><i class="fas fa-arrow-left"></i> Back</button>
-    <button class="btn btn-primary" onclick="goToStep(6)">Next Step <i class="fas fa-arrow-right"></i></button>
+    <button class="btn btn-primary" onclick="goNextFrom(5)">Next Step <i class="fas fa-arrow-right"></i></button>
   </div>
 </div>
 <div class="step" id="step6">
@@ -633,87 +1002,117 @@
   <p class="form-subtitle">Review everything below. You can always edit these details later.</p>
 
   <div class="summary-card">
-    <div class="summary-header">
-      <div class="summary-avatar" id="summaryProfile">
-        <i class="fas fa-user"></i>
-      </div>
-      <div>
-        <div class="summary-name" id="summaryDisplayName">—</div>
-        <div class="summary-sub">@<span id="summarySlug">—</span></div>
-        <div class="summary-sub" id="summaryArtisticName">—</div>
-      </div>
+  <div class="summary-header">
+    <div class="summary-avatar" id="summaryProfile"><i class="fas fa-user"></i></div>
+    <div>
+      <div class="summary-name" id="summaryDisplayName">—</div>
+      <div class="summary-sub">@<span id="summarySlug">—</span></div>
+      <div class="summary-sub" id="summaryArtisticName">—</div>
+      <div class="summary-sub" id="summaryMode">—</div>
     </div>
+  </div>
+  <div class="summary-cover" id="summaryCover"></div>
 
-    <div class="summary-cover" id="summaryCover"></div>
-
-    <div class="summary-section">
-      <div class="summary-label">Photos</div>
-      <div class="summary-value" id="summaryPhotos">—</div>
-    </div>
-
-    <div class="summary-section">
-      <div class="summary-label">User Type</div>
-      <div class="summary-value" id="summaryUserType">—</div>
-    </div>
-
-    <div class="summary-section">
-      <div class="summary-label">User Role</div>
-      <div class="summary-value" id="summaryUserRole">—</div>
-    </div>
-
-    <div class="summary-section">
-      <div class="summary-label">Specialties</div>
-      <div class="summary-value" id="summarySpecialties">—</div>
-    </div>
-
-    <div class="summary-section">
-      <div class="summary-label">Pronouns</div>
-      <div class="summary-value" id="summaryPronouns">—</div>
-    </div>
-
-    <div class="summary-section">
-      <div class="summary-label">Full Legal Name</div>
-      <div class="summary-value" id="summaryFullLegalName">—</div>
-    </div>
-
-    <div class="summary-section">
-      <div class="summary-label">Title & Gender</div>
-      <div class="summary-value" id="summaryTitleGender">—</div>
-    </div>
+  <div class="summary-section">
+    <div class="summary-label">Photos</div>
+    <div class="summary-value" id="summaryPhotos">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">User Type</div>
+    <div class="summary-value" id="summaryUserType">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">User Role</div>
+    <div class="summary-value" id="summaryUserRole">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Specialties</div>
+    <div class="summary-value" id="summarySpecialties">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Pronouns</div>
+    <div class="summary-value" id="summaryPronouns">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Biography</div>
+    <div class="summary-value" id="summaryBiography" style="max-height:80px;overflow-y:auto;">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Full Legal Name</div>
+    <div class="summary-value" id="summaryFullLegalName">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Date of Birth</div>
+    <div class="summary-value" id="summaryDateOfBirth">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Identification</div>
+    <div class="summary-value" id="summaryIdentification">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Title &amp; Gender</div>
+    <div class="summary-value" id="summaryTitleGender">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Nationality</div>
+    <div class="summary-value" id="summaryNationality">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Postal Address</div>
+    <div class="summary-value" id="summaryPostalAddress">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Location</div>
+    <div class="summary-value" id="summaryLocation">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Mobile Number</div>
+    <div class="summary-value" id="summaryMobile">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Email</div>
+    <div class="summary-value" id="summaryEmail">—</div>
+  </div>
+  
+  <!-- Org summary (only visible in org mode) -->
+<div id="summaryOrgBlock" style="display:none;">
+  <div class="summary-section">
+    <div class="summary-label">Company</div>
+    <div class="summary-value" id="summaryCompanyName">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Industry</div>
+    <div class="summary-value" id="summaryOrgIndustry">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Contact</div>
+    <div class="summary-value" id="summaryOrgContact">—</div>
+  </div>
+  <div class="summary-section">
+    <div class="summary-label">Address</div>
+    <div class="summary-value" id="summaryOrgAddress">—</div>
   </div>
   
   <div class="summary-section">
-  <div class="summary-label">Date of Birth</div>
-  <div class="summary-value" id="summaryDateOfBirth">—</div>
-</div>
-
-<div class="summary-section">
-  <div class="summary-label">Identification</div>
-  <div class="summary-value" id="summaryIdentification">—</div>
-</div>
-
-<div class="summary-section">
-  <div class="summary-label">Nationality</div>
-  <div class="summary-value" id="summaryNationality">—</div>
-</div>
-
-<div class="summary-section">
-  <div class="summary-label">Postal Address</div>
-  <div class="summary-value" id="summaryPostalAddress">—</div>
-</div>
-
-<div class="summary-section">
-  <div class="summary-label">Location</div>
-  <div class="summary-value" id="summaryLocation">—</div>
-</div>
+    <div class="summary-label">User Role</div>
+    <div class="summary-value" id="summaryOrgRole">—</div>
+  </div>
   
   <div class="summary-section">
-  <div class="summary-label">Biography</div>
-  <div class="summary-value" id="summaryBiography" style="max-height:80px;overflow-y:auto;">—</div>
-</div>
+    <div class="summary-label">Organization Specialties</div>
+    <div class="summary-value" id="summaryOrgSpecialties">—</div>
+  </div>
+  
+  <div class="summary-section">
+    <div class="summary-label">Organization Logos</div>
+    <div class="summary-value" id="summaryOrgBanner">—</div>
+    <div class="summary-value" id="summaryOrgProfile">—</div>
+  </div>
+  </div>
+  </div>   <!-- NEW: closes summary-card -->
 
   <div class="button-row">
-    <button class="btn btn-secondary" onclick="goToStep(5)"><i class="fas fa-arrow-left"></i> Back</button>
+    <button class="btn btn-secondary" onclick="goBackFromComplete()"><i class="fas fa-arrow-left"></i> Back</button>
     <button class="btn btn-success" id="completeBtn" onclick="completeProfile()">
       <i class="fas fa-check"></i> Complete Profile
     </button>
@@ -721,26 +1120,89 @@
 </div>
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <script src="/supabase-config.js"></script>
-  <script src="/assets/js/profile_completion.js"></script>
-
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-<script src="/supabase-config.js"></script>
 <script>
   // ─── STATE ─────────────────────────────────────────────────────────
+  let orgSpecialties = [];
   let currentStep = 1;
+  let signupMode = 'person';  // 'person' | 'organization'
+  
+  // ─── FETCH SIGNUP EMAIL (simulated for now) ────────────────────────
+// TODO(backend): replace the hardcoded value with a real query:
+//
+//   const { data: { user } } = await supabaseClient.auth.getUser();
+//   const email = user?.email || '';
+//
+// or from the users table:
+//
+//   const { data } = await supabaseClient
+//     .from('users').select('email').eq('id', user.id).single();
+//   const email = data?.email || '';
+//
+// For now we simulate it with the placeholder email.
+const SIGNUP_EMAIL_SIMULATED = 'creator@seekreap.io';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const emailField = document.getElementById('contactEmail');
+  if (emailField) emailField.value = SIGNUP_EMAIL_SIMULATED;
+});
   let specialties = [];
-  let photoState = { cover: null, profile: null };
+    let photoState = { cover: null, profile: null, orgBanner: null, orgProfile: null };
+  function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val || '—';
+}
 
   // ─── NAVIGATION ────────────────────────────────────────────────────
   function goToStep(n) {
-    if (n > currentStep && !validateStep(currentStep)) return;
-    currentStep = n;
-    document.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
-    document.querySelectorAll('.progress-step').forEach((el, i) => el.classList.toggle('active', i + 1 === n));
-    document.getElementById('progressFill').style.width = `${(n / 6) * 100}%`;
+  currentStep = n;
+
+  // Clear inline display on all steps so CSS .step.active can do its job
+  document.querySelectorAll('.step').forEach(el => {
+    el.classList.remove('active');
+    el.style.display = '';
+  });
+
+  if (n === 'org') {
+    const orgStep = document.getElementById('orgStep');
+    if (orgStep) orgStep.classList.add('active');
+    document.querySelectorAll('.progress-step').forEach((el, i) => {
+      el.classList.toggle('active', i === 0 || i === 2 || i === 5);
+    });
+    document.getElementById('progressFill').style.width = '50%';
+  } else {
+    const stepEl = document.getElementById(`step${n}`);
+    if (stepEl) stepEl.classList.add('active');
+    const total = signupMode === 'organization' ? 3 : 6;
+    document.querySelectorAll('.progress-step').forEach((el, i) => {
+      el.classList.toggle('active', i + 1 === n);
+    });
+    document.getElementById('progressFill').style.width = `${(n / total) * 100}%`;
     if (n === 6) renderSummary();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+  
+  function setSignupMode(mode) {
+  signupMode = mode;
+
+  // Toggle the active button
+  document.getElementById('modePersonBtn').classList.toggle('active', mode === 'person');
+  document.getElementById('modeOrgBtn').classList.toggle('active', mode === 'organization');
+
+  // Remove .active from ALL steps (org + person + complete)
+  document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+
+  // Also ensure no inline display:none is left over (from earlier code)
+  document.querySelectorAll('.step').forEach(el => { el.style.display = ''; });
+
+  // Route to the first step of the chosen mode
+  if (mode === 'person') {
+    goToStep(2);
+  } else {
+    goToStep('org');
+  }
+    if (currentStep === 6) renderSummary();
+}
 
   // ─── VALIDATION ────────────────────────────────────────────────────
   function validateStep(step) {
@@ -763,34 +1225,67 @@
   if (!document.getElementById('dateOfBirth').value) { alert('Date of Birth is required.'); return false; }
   if (!document.getElementById('idType').value) { alert('Please select an Identification Type.'); return false; }
   const idType = document.getElementById('idType').value;
-  if (idType === 'identity' && !document.getElementById('identityNumber').value.trim()) { alert('Identity Number is required.'); return false; }
-  if (idType === 'passport' && !document.getElementById('passportNumber').value.trim()) { alert('Passport Number is required.'); return false; }
-  if (!document.getElementById('title').value) { alert('Please select a Title.'); return false; }
-  if (!document.getElementById('gender').value) { alert('Please select a Gender.'); return false; }
+  
+    if (idType === 'identity') {
+    const idNum = document.getElementById('identityNumber').value.trim();
+    if (!idNum) { alert('Identity Number is required.'); return false; }
+    if (!/^\d{13}$/.test(idNum)) { alert('Identity Number must be exactly 13 digits (numbers only).'); return false; }
+  }
+  if (idType === 'passport') {
+    const passNum = document.getElementById('passportNumber').value.trim();
+    if (!passNum) { alert('Passport Number is required.'); return false; }
+    if (!/^\d{13}$/.test(passNum)) { alert('Passport Number must be exactly 13 digits (numbers only).'); return false; }
+  }
 }
-if (step === 5) {
-  if (!document.getElementById('nationality').value.trim()) { alert('Nationality is required.'); return false; }
-  if (!document.getElementById('postalAddress').value.trim()) { alert('Postal Address is required.'); return false; }
-  if (!document.getElementById('countryOfResidence').value.trim()) { alert('Country of Residence is required.'); return false; }
-  if (!document.getElementById('province').value.trim()) { alert('Province is required.'); return false; }
-  if (!document.getElementById('city').value.trim()) { alert('City is required.'); return false; }
-  if (!document.getElementById('postalCode').value.trim()) { alert('Postal Code is required.'); return false; }
-}
+
+    if (step === 5) {
+      if (!document.getElementById('nationality').value.trim()) { alert('Nationality is required.'); return false; }
+      if (!document.getElementById('postalAddress').value.trim()) { alert('Postal Address is required.'); return false; }
+      if (!document.getElementById('countryOfResidence').value.trim()) { alert('Country of Residence is required.'); return false; }
+      if (!document.getElementById('province').value.trim()) { alert('Province is required.'); return false; }
+      if (!document.getElementById('city').value.trim()) { alert('City is required.'); return false; }
+      if (!document.getElementById('postalCode').value.trim()) { alert('Postal Code is required.'); return false; }
+      if (!document.getElementById('mobileNumber').value.trim()) { alert('Mobile Number is required.'); return false; }
+      const emailVal = document.getElementById('contactEmail').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { alert('Please enter a valid Email address.'); return false; }
+    }
+
+    if (step === 'org') {
+      if (!document.getElementById('companyName').value.trim()) { alert('Company Name is required.'); return false; }
+      if (!document.getElementById('industry').value) { alert('Please select an Industry.'); return false; }
+      const orgEmailVal = document.getElementById('orgEmail').value.trim();
+      if (!orgEmailVal) { alert('Business Email is required.'); return false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(orgEmailVal)) { alert('Please enter a valid Business Email.'); return false; }
+      if (!document.getElementById('orgPhone').value.trim()) { alert('Phone Number is required.'); return false; }
+      if (!document.getElementById('orgStreet').value.trim()) { alert('Street Address is required.'); return false; }
+      if (!document.getElementById('orgSuburbCity').value.trim()) { alert('Suburb / City is required.'); return false; }
+      if (!document.getElementById('orgProvince').value.trim()) { alert('Province is required.'); return false; }
+      if (!document.getElementById('orgCountry').value) { alert('Country is required.'); return false; }
+      if (!document.getElementById('orgUserRole').value) { alert('Please select a User Role for the organization.'); return false; }
+      if (orgSpecialties.length === 0) { alert('Please add at least one organization specialty.'); return false; }
+    }
     return true;
   }
 
   // ─── PHOTO UPLOAD (step 1) ────────────────────────────────────────
-  function handleFileUpload(event, kind) {
+    function handleFileUpload(event, kind) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       photoState[kind] = e.target.result;
-      const box = document.getElementById(kind === 'cover' ? 'coverUploadBox' : 'profileUploadBox');
+      const boxMap = {
+        cover: 'coverUploadBox',
+        profile: 'profileUploadBox',
+        orgBanner: 'orgBannerUploadBox',
+        orgProfile: 'orgProfileUploadBox'
+      };
+      const box = document.getElementById(boxMap[kind] || '');
+      if (!box) return;
       box.classList.add('has-image');
       const icon = box.querySelector('.upload-icon');
       if (icon) {
-        icon.outerHTML = `<img src="${e.target.result}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;margin-bottom:10px;" alt="">`;
+        icon.outerHTML = `<img src="${e.target.result}" style="width:56px;height:56px;border-radius:${kind === 'cover' || kind === 'orgBanner' ? '8px' : '50%'};object-fit:cover;margin-bottom:10px;" alt="">`;
       }
     };
     reader.readAsDataURL(file);
@@ -817,6 +1312,36 @@ if (step === 5) {
       `<span class="tag-chip">${escapeHtml(s)} <button type="button" onclick="removeSpecialty('${escapeAttr(s)}')" aria-label="Remove">×</button></span>`
     ).join('');
   }
+  
+  // ─── ORG SPECIALTIES (step org) ────────────────────────────────────
+function handleOrgSpecialtyKey(event) {
+  if (event.key === 'Enter') { event.preventDefault(); addOrgSpecialtyFromInput(); }
+}
+function addOrgSpecialtyFromInput() {
+  const input = document.getElementById('orgSpecialtyInput');
+  const val = input.value.trim();
+  if (!val) return;
+  if (orgSpecialties.includes(val)) { input.value = ''; return; }
+  orgSpecialties.push(val);
+  input.value = '';
+  renderOrgSpecialties();
+}
+function removeLastOrgSpecialty() {
+  if (orgSpecialties.length === 0) return;
+  orgSpecialties.pop();
+  renderOrgSpecialties();
+}
+function removeOrgSpecialty(name) {
+  orgSpecialties = orgSpecialties.filter(s => s !== name);
+  renderOrgSpecialties();
+}
+function renderOrgSpecialties() {
+  const list = document.getElementById('orgSpecialtiesTagsList');
+  if (!list) return;
+  list.innerHTML = orgSpecialties.map(s =>
+    `<span class="tag-chip">${escapeHtml(s)} <button type="button" onclick="removeOrgSpecialty('${escapeAttr(s)}')" aria-label="Remove">×</button></span>`
+  ).join('');
+}
 
   // ─── SLUG (step 3) ────────────────────────────────────────────────
   function updateSlug() {
@@ -844,43 +1369,168 @@ if (step === 5) {
   }
 
   // ─── SUMMARY (step 5) ─────────────────────────────────────────────
-  function renderSummary() {
-    document.getElementById('summaryDisplayName').textContent = document.getElementById('displayName').value || '—';
-    document.getElementById('summarySlug').textContent = document.getElementById('artisticSlug').value || '—';
-    document.getElementById('summaryArtisticName').textContent = document.getElementById('artisticName').value || '—';
-    const avatar = document.getElementById('summaryProfile');
-    avatar.innerHTML = photoState.profile ? `<img src="${photoState.profile}" alt="Profile">` : `<i class="fas fa-user"></i>`;
-    const cover = document.getElementById('summaryCover');
-    cover.innerHTML = photoState.cover ? `<img src="${photoState.cover}" alt="Cover">` : '';
-    document.getElementById('summaryPhotos').textContent =
-      (photoState.cover ? 'Cover ✓' : 'Cover —') + '  •  ' + (photoState.profile ? 'Profile ✓' : 'Profile —');
-    document.getElementById('summaryUserType').textContent = document.getElementById('userType').value || '—';
-    document.getElementById('summaryUserRole').textContent = document.getElementById('userRole').value || '—';
-    document.getElementById('summarySpecialties').textContent = specialties.length ? specialties.join(', ') : '—';
-    document.getElementById('summaryPronouns').textContent = document.getElementById('pronouns').value || '—';
-    const f = document.getElementById('firstLegalName').value.trim();
-    const m = document.getElementById('middleLegalName').value.trim();
-    const l = document.getElementById('lastLegalName').value.trim();
-    document.getElementById('summaryFullLegalName').textContent = [f, m, l].filter(Boolean).join(' ') || '—';
-    const title = document.getElementById('title').value;
-    const gender = document.getElementById('gender').value;
-    document.getElementById('summaryTitleGender').textContent = [title, gender].filter(Boolean).join('  •  ') || '—';
-    document.getElementById('summaryDateOfBirth').textContent = document.getElementById('dateOfBirth').value || '—';
-const idType = document.getElementById('idType').value;
-const idNumber = idType === 'identity' ? document.getElementById('identityNumber').value : idType === 'passport' ? document.getElementById('passportNumber').value : '';
-document.getElementById('summaryIdentification').textContent = idType && idNumber
-  ? `${idType === 'identity' ? 'Identity Number' : 'Passport Number'}: ${idNumber}`
-  : '—';
-document.getElementById('summaryNationality').textContent = document.getElementById('nationality').value || '—';
-document.getElementById('summaryPostalAddress').textContent = document.getElementById('postalAddress').value || '—';
-document.getElementById('summaryLocation').textContent = [document.getElementById('countryOfResidence').value, document.getElementById('province').value, document.getElementById('city').value, document.getElementById('postalCode').value].filter(Boolean).join('  •  ') || '—';
-const bio = document.getElementById('biography').value.trim();
-document.getElementById('summaryBiography').textContent = bio || '—';
+   function renderSummary() {
+  // Hide/show person-only summary sections based on signup mode
+  document.querySelectorAll('#step6 .summary-section').forEach(el => {
+    if (el.closest('#summaryOrgBlock')) return;
+    el.style.display = signupMode === 'organization' ? 'none' : '';
+  });
+  const orgBlockEl = document.getElementById('summaryOrgBlock');
+  if (orgBlockEl) orgBlockEl.style.display = signupMode === 'organization' ? '' : 'none';
+  // ─── Step 1: Photos ───
+  const avatar = document.getElementById('summaryProfile');
+  if (avatar) avatar.innerHTML = photoState.profile
+    ? `<img src="${photoState.profile}" alt="Profile">`
+    : `<i class="fas fa-user"></i>`;
+  const cover = document.getElementById('summaryCover');
+  if (cover) cover.innerHTML = photoState.cover
+    ? `<img src="${photoState.cover}" alt="Cover">`
+    : '';
+  const photosEl = document.getElementById('summaryPhotos');
+  if (photosEl) photosEl.textContent =
+    (photoState.cover ? 'Cover ✓' : 'Cover —') + '  •  ' +
+    (photoState.profile ? 'Profile ✓' : 'Profile —');
+
+  // ─── Step 2: Identity ───
+  const userTypeEl = document.getElementById('summaryUserType');
+  if (userTypeEl) userTypeEl.textContent = document.getElementById('userType').value || '—';
+  const userRoleEl = document.getElementById('summaryUserRole');
+  if (userRoleEl) userRoleEl.textContent = document.getElementById('userRole').value || '—';
+  const specialtiesEl = document.getElementById('summarySpecialties');
+  if (specialtiesEl) specialtiesEl.textContent = specialties.length ? specialties.join(', ') : '—';
+
+  // ─── Step 3: Creative ───
+  const dnEl = document.getElementById('summaryDisplayName');
+  if (dnEl) dnEl.textContent = document.getElementById('displayName').value || '—';
+  const slugEl = document.getElementById('summarySlug');
+  if (slugEl) slugEl.textContent = document.getElementById('artisticSlug').value || '—';
+  const anEl = document.getElementById('summaryArtisticName');
+  if (anEl) anEl.textContent = document.getElementById('artisticName').value || '—';
+  const prEl = document.getElementById('summaryPronouns');
+  if (prEl) prEl.textContent = document.getElementById('pronouns').value || '—';
+  const bioEl = document.getElementById('summaryBiography');
+  if (bioEl) bioEl.textContent = document.getElementById('biography').value.trim() || '—';
+
+  // ─── Step 4: Legal ───
+  const f = document.getElementById('firstLegalName').value.trim();
+  const m = document.getElementById('middleLegalName').value.trim();
+  const l = document.getElementById('lastLegalName').value.trim();
+  const fullNameEl = document.getElementById('summaryFullLegalName');
+  if (fullNameEl) fullNameEl.textContent = [f, m, l].filter(Boolean).join(' ') || '—';
+
+  const dobEl = document.getElementById('summaryDateOfBirth');
+  if (dobEl) dobEl.textContent = document.getElementById('dateOfBirth').value || '—';
+
+  const idTypeVal = document.getElementById('idType').value;
+  const idNumVal = idTypeVal === 'identity'
+    ? document.getElementById('identityNumber').value
+    : idTypeVal === 'passport'
+      ? document.getElementById('passportNumber').value
+      : '';
+  const idEl = document.getElementById('summaryIdentification');
+  if (idEl) idEl.textContent = idTypeVal && idNumVal
+    ? `${idTypeVal === 'identity' ? 'Identity Number' : 'Passport Number'}: ${idNumVal}`
+    : '—';
+
+  const titleVal = document.getElementById('title').value;
+  const genderVal = document.getElementById('gender').value;
+  const tgEl = document.getElementById('summaryTitleGender');
+  if (tgEl) tgEl.textContent = [titleVal, genderVal].filter(Boolean).join('  •  ') || '—';
+
+  // ─── Step 5: Contact ───
+  const natEl = document.getElementById('summaryNationality');
+  if (natEl) natEl.textContent = document.getElementById('nationality').value || '—';
+  const paEl = document.getElementById('summaryPostalAddress');
+  if (paEl) paEl.textContent = document.getElementById('postalAddress').value || '—';
+  const locEl = document.getElementById('summaryLocation');
+  if (locEl) locEl.textContent = [
+    document.getElementById('countryOfResidence').value,
+    document.getElementById('province').value,
+    document.getElementById('city').value,
+    document.getElementById('postalCode').value
+  ].filter(Boolean).join('  •  ') || '—';
+  const mobEl = document.getElementById('summaryMobile');
+  if (mobEl) mobEl.textContent = document.getElementById('mobileNumber').value || '—';
+  const emEl = document.getElementById('summaryEmail');
+  if (emEl) emEl.textContent = document.getElementById('contactEmail').value || '—';
+
+  // ─── Signup mode (Person vs Organization) ───
+  const modeEl = document.getElementById('summaryMode');
+  if (modeEl) modeEl.textContent = signupMode === 'organization' ? 'Organization' : 'Person(s)';
+  
+if (signupMode === 'organization') {
+  const orgBlock = document.getElementById('summaryOrgBlock');
+  if (orgBlock) orgBlock.style.display = '';
+  const cn = document.getElementById('summaryCompanyName');
+  if (cn) cn.textContent = document.getElementById('companyName').value || '—';
+  const ind = document.getElementById('summaryOrgIndustry');
+  if (ind) ind.textContent = document.getElementById('industry').value || '—';
+  const ct = document.getElementById('summaryOrgContact');
+  if (ct) ct.textContent = [
+    document.getElementById('orgEmail').value,
+    document.getElementById('orgPhone').value,
+    document.getElementById('orgWebsite').value
+  ].filter(Boolean).join('  •  ') || '—';
+    const ad = document.getElementById('summaryOrgAddress');
+  const utEl = document.getElementById('summaryUserType'); if (utEl) utEl.textContent = 'Organization';
+  const orEl = document.getElementById('summaryOrgRole'); if (orEl) orEl.textContent = document.getElementById('orgUserRole').value || '—';
+  const osEl = document.getElementById('summaryOrgSpecialties'); if (osEl) osEl.textContent = orgSpecialties.length ? orgSpecialties.join(', ') : '—';
+  
+    const orgBannerEl = document.getElementById('summaryOrgBanner');
+  if (orgBannerEl) orgBannerEl.textContent = photoState.orgBanner ? 'Banner Logo ✓' : 'Banner Logo —';
+  const orgProfileEl = document.getElementById('summaryOrgProfile');
+  if (orgProfileEl) orgProfileEl.textContent = photoState.orgProfile ? 'Profile Logo ✓' : 'Profile Logo —';
+  
+  if (ad) ad.textContent = [
+    document.getElementById('orgStreet').value,
+    
+    document.getElementById('orgSuburbCity').value,
+    document.getElementById('orgProvince').value,
+    document.getElementById('orgPostalCode').value,
+    document.getElementById('orgCountry').value
+  ].filter(Boolean).join(', ') || '—';
+} else {
+  const orgBlock = document.getElementById('summaryOrgBlock');
+  if (orgBlock) orgBlock.style.display = 'none';
+}
+}
+
+function step1Next() {
+  if (signupMode === 'organization') goToStep('org');
+  else goToStep(2);
+}
+
+function goBackFromComplete() {
+  if (signupMode === 'organization') goToStep('org');
+  else goToStep(5);
+}
+
+function backFromOrg(fromBackButton) {
+  if (fromBackButton) {
+    // Reset the toggle to Person(s) and route to step 1
+    signupMode = 'person';
+    document.getElementById('modePersonBtn').classList.add('active');
+    document.getElementById('modeOrgBtn').classList.remove('active');
+    goToStep(1);
   }
+}
+
+function goNextFrom(step) {
+  if (!validateStep(step)) return;
+  if (step === 2) goToStep(3);
+  else if (step === 3) goToStep(4);
+  else if (step === 4) goToStep(5);
+  else if (step === 5) goToStep(6);
+}
 
   // ─── COMPLETE ─────────────────────────────────────────────────────
   function completeProfile() {
-  for (let s = 2; s <= 5; s++) { if (!validateStep(s)) { goToStep(s); return; } }
+  if (signupMode === 'person') {
+    for (let s = 2; s <= 5; s++) { if (!validateStep(s)) { goToStep(s); return; } }
+  } else {
+    if (!validateStep('org')) { goToStep('org'); return; }
+  }
+
   const btn = document.getElementById('completeBtn');
   btn.disabled = true;
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving…';
@@ -899,6 +1549,10 @@ document.getElementById('summaryBiography').textContent = bio || '—';
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
+  
+  // Refresh summary live while on step 6
+document.addEventListener('input', () => { if (currentStep === 6) renderSummary(); });
+document.addEventListener('change', () => { if (currentStep === 6) renderSummary(); });
   
   function toggleIdField() {
   const type = document.getElementById('idType').value;
