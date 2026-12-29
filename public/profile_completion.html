@@ -1231,11 +1231,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!idNum) { alert('Identity Number is required.'); return false; }
     if (!/^\d{13}$/.test(idNum)) { alert('Identity Number must be exactly 13 digits (numbers only).'); return false; }
   }
-  if (idType === 'passport') {
+   if (idType === 'passport') {
     const passNum = document.getElementById('passportNumber').value.trim();
     if (!passNum) { alert('Passport Number is required.'); return false; }
     if (!/^\d{13}$/.test(passNum)) { alert('Passport Number must be exactly 13 digits (numbers only).'); return false; }
   }
+  if (!document.getElementById('title').value) { alert('Please select a Title.'); return false; }
+  if (!document.getElementById('gender').value) { alert('Please select a Gender.'); return false; }
 }
 
     if (step === 5) {
