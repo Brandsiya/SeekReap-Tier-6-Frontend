@@ -54,7 +54,7 @@ body {
 /* ─── AUTH CARD ─── */
 .auth-card {
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 16px;
@@ -162,13 +162,18 @@ body {
 
 .toggle-password {
   position: absolute;
-  right: 14px;
+  right: 10px;
+  background: none;
+  border: none;
   color: var(--text-muted);
   cursor: pointer;
   font-size: 14px;
-  transition: color 0.2s;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  line-height: 1;
 }
-.toggle-password:hover { color: var(--accent-gold); }
+.toggle-password:hover { color: var(--accent-gold); background: var(--bg-card-hover); }
 
 /* ─── SELECT (from your existing block) ─── */
 select {
@@ -268,6 +273,92 @@ select option {
 .auth-btn:active { transform: translateY(1px); }
 .auth-btn i { font-size: 14px; }
 
+/* ─── DIVIDER ─── */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+/* ─── GOOGLE BUTTON ─── */
+.btn-google {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+.btn-google:hover {
+  background: var(--bg-input);
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+.btn-google:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-google i { color: #DB4437; font-size: 16px; }
+.btn-google:hover i { color: var(--accent-gold); }
+
+/* ─── LOADING STATE ─── */
+.auth-btn.loading,
+.btn-google.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+.auth-btn.loading i.fa-spinner,
+.btn-google.loading i.fa-spinner {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── LINK COLOR (Terms & Privacy) ─── */
+.checkbox-label a {
+  color: var(--accent-gold);
+  text-decoration: none;
+  font-weight: 600;
+}
+.checkbox-label a:hover {
+  color: var(--accent-gold-hover);
+  text-decoration: underline;
+}
+
+/* ─── FOCUS STATES (accessibility) ─── */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
 /* ─── SWITCH LINK ─── */
 .switch-link {
   text-align: center;
@@ -319,15 +410,23 @@ select option {
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 600px) {
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+  .form-row { grid-template-columns: 1fr; gap: 12px; }
   .auth-card { padding: 28px 20px; }
   .brand-icon { width: 44px; height: 44px; }
   .brand-name { font-size: 22px; }
+  .auth-btn, .btn-google { font-size: 14px; padding: 13px; }
+  .auth-divider { font-size: 11px; margin: 16px 0; }
 }
 
+@media (max-width: 380px) {
+  .auth-card { padding: 22px 16px; border-radius: 14px; }
+  .brand-icon { width: 40px; height: 40px; }
+  .brand-name { font-size: 20px; }
+  .form-title { font-size: 20px; margin-bottom: 16px; }
+  .tab { padding: 9px 12px; font-size: 13px; }
+  .input-wrapper input { padding: 11px 40px 11px 38px; font-size: 13px; }
+  .auth-btn, .btn-google { font-size: 13px; padding: 12px; }
+}
   </style>
 </head>
 <body>
@@ -355,10 +454,10 @@ select option {
       <span class="brand-name"><span class="brand-seek">Seek</span><span class="brand-reap">Reap</span></span>
     </div>
 
-    <div class="tabs">
-      <div class="tab active" id="signin-tab" onclick="switchTab('signin')">Sign In</div>
-      <div class="tab" id="signup-tab" onclick="switchTab('signup')">Sign Up</div>
-    </div>
+    <div class="tabs" role="tablist" aria-label="Authentication mode">
+  <button type="button" class="tab active" id="signin-tab" role="tab" aria-selected="true" aria-controls="signin-form" onclick="switchTab('signin')">Sign In</button>
+  <button type="button" class="tab" id="signup-tab" role="tab" aria-selected="false" aria-controls="signup-form" onclick="switchTab('signup')">Sign Up</button>
+</div>
 
     <div id="message-container"></div>
 
@@ -369,15 +468,17 @@ select option {
         <label>Email Address</label>
         <div class="input-wrapper">
           <i class="fas fa-envelope field-icon"></i>
-          <input type="email" id="signin-email" placeholder="creator@seekreap.io" autocomplete="email">
+          <input type="email" id="signin-email" placeholder="creator@seekreap.io" autocomplete="email" aria-label="Email address">
         </div>
       </div>
       <div class="input-group">
         <label>Password</label>
         <div class="input-wrapper">
           <i class="fas fa-lock field-icon"></i>
-          <input type="password" id="signin-password" placeholder="••••••••" autocomplete="current-password">
-          <i class="fas fa-eye toggle-password" onclick="togglePassword('signin-password', this)"></i>
+          <input type="password" id="signin-password" placeholder="••••••••" autocomplete="current-password" aria-label="Password">
+          <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm', this)" aria-label="Show password">
+  <i class="fas fa-eye"></i>
+</button>
         </div>
       </div>
       <div class="checkbox-row">
@@ -385,14 +486,21 @@ select option {
           <input type="checkbox" id="remember-me">
           <span>Remember me</span>
         </label>
-        <a href="reset_password.html" class="forgot-link">Forgot password?</a>
+        <a href="reset_password.html" class="forgot-link" aria-label="Reset your password">Forgot password?</a>
       </div>
-      <button class="auth-btn" id="signin-btn">
-        <i class="fas fa-arrow-right"></i> Sign In
-      </button>
-      <div class="switch-link">
-        No account yet? <a href="#" onclick="switchTab('signup'); return false;">Create one</a>
-      </div>
+      <button class="auth-btn" id="signin-btn" type="button">
+  <i class="fas fa-arrow-right"></i> Sign In
+</button>
+
+<div class="auth-divider">or</div>
+
+<button class="btn-google" id="google-signin-btn" type="button">
+  <i class="fab fa-google"></i> Sign In with Google
+</button>
+
+<div class="switch-link">
+  No account yet? <a href="#" onclick="switchTab('signup'); return false;">Create one</a>
+</div>
     </div>
 
     <!-- SIGN UP FORM - email + password only; richer profile details -->
@@ -406,7 +514,7 @@ select option {
           <label class="required-field">Email Address</label>
           <div class="input-wrapper">
             <i class="fas fa-envelope field-icon"></i>
-            <input type="email" id="signup-email" placeholder="creator@seekreap.io" autocomplete="email">
+            <input type="email" id="signup-email" placeholder="creator@seekreap.io" autocomplete="email" aria-label="Email address">-
           </div>
         </div>
       </div>
@@ -416,16 +524,20 @@ select option {
           <label class="required-field">Password</label>
           <div class="input-wrapper">
             <i class="fas fa-lock field-icon"></i>
-            <input type="password" id="signup-password" placeholder="••••••••" autocomplete="new-password">
-            <i class="fas fa-eye toggle-password" onclick="togglePassword('signup-password', this)"></i>
+            <input type="password" id="signup-password" placeholder="••••••••" autocomplete="new-password" aria-label="Password">
+            <button type="button" class="toggle-password" onclick="togglePassword('signup-password', this)" aria-label="Show password">
+  <i class="fas fa-eye"></i>
+</button>
           </div>
         </div>
         <div class="input-group">
           <label class="required-field">Confirm Password</label>
           <div class="input-wrapper">
             <i class="fas fa-lock field-icon"></i>
-            <input type="password" id="signup-confirm" placeholder="••••••••" autocomplete="new-password">
-            <i class="fas fa-eye toggle-password" onclick="togglePassword('signup-confirm', this)"></i>
+            <input type="password" id="signup-confirm" placeholder="••••••••" autocomplete="new-password" aria-label="Confirm password">
+            <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm', this)" aria-label="Show password">
+  <i class="fas fa-eye"></i>
+</button>
           </div>
         </div>
       </div>
@@ -437,13 +549,19 @@ select option {
         </label>
       </div>
       
-      <button class="auth-btn" id="signup-btn">
-        <i class="fas fa-user-plus"></i> Create Account
+      <button class="auth-btn" id="signup-btn" type="button">
+  <i class="fas fa-user-plus"></i> Create Account
+</button>
 
-      </button>
-      <div class="switch-link">
-        Already a member? <a href="#" onclick="switchTab('signin'); return false;">Sign in</a>
-      </div>
+<div class="auth-divider">or</div>
+
+<button class="btn-google" id="google-signup-btn" type="button">
+  <i class="fab fa-google"></i> Sign Up with Google
+</button>
+
+<div class="switch-link">
+  Already a member? <a href="#" onclick="switchTab('signin'); return false;">Sign in</a>
+</div>
     </div>
   </div>
 
@@ -452,5 +570,74 @@ select option {
   <script src="/assets/js/routes.js"></script>
   <script src="/assets/js/signup_signin.js"></script>
   <script src="/assets/js/email-confirm-handler.js"></script>
+  
+<script>
+// ─── REDIRECT + LOADING STATE HANDLERS ─────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+
+  const signinBtn = document.getElementById('signin-btn');
+  const signupBtn = document.getElementById('signup-btn');
+  const googleSigninBtn = document.getElementById('google-signin-btn');
+  const googleSignupBtn = document.getElementById('google-signup-btn');
+
+  // Sign In button → user_dashboard.html
+  if (signinBtn) {
+    signinBtn.addEventListener('click', () => {
+      signinBtn.disabled = true;
+      const orig = signinBtn.innerHTML;
+      signinBtn.classList.add('loading');
+      signinBtn.innerHTML = '<i class="fas fa-spinner"></i> Signing in…';
+
+      // Simulate brief delay — replace with real auth call when backend is wired
+      setTimeout(() => {
+        window.location.replace('user_dashboard.html');
+      }, 600);
+    });
+  }
+
+  // Create Account button → profile_completion.html
+  if (signupBtn) {
+    signupBtn.addEventListener('click', () => {
+      signupBtn.disabled = true;
+      signupBtn.classList.add('loading');
+      signupBtn.innerHTML = '<i class="fas fa-spinner"></i> Creating account…';
+
+      setTimeout(() => {
+        window.location.replace('profile_completion.html');
+      }, 600);
+    });
+  }
+
+  // Google Sign In — simulated for now
+  if (googleSigninBtn) {
+    googleSigninBtn.addEventListener('click', () => {
+      googleSigninBtn.disabled = true;
+      googleSigninBtn.classList.add('loading');
+      googleSigninBtn.innerHTML = '<i class="fas fa-spinner"></i> Connecting to Google…';
+
+      // TODO(backend): call supabaseClient.auth.signInWithOAuth({ provider: 'google', ... })
+      setTimeout(() => {
+        window.location.replace('user_dashboard.html');
+      }, 800);
+    });
+  }
+
+  // Google Sign Up — simulated for now
+  if (googleSignupBtn) {
+    googleSignupBtn.addEventListener('click', () => {
+      googleSignupBtn.disabled = true;
+      googleSignupBtn.classList.add('loading');
+      googleSignupBtn.innerHTML = '<i class="fas fa-spinner"></i> Connecting to Google…';
+
+      // TODO(backend): call supabaseClient.auth.signInWithOAuth({ provider: 'google', ... })
+      setTimeout(() => {
+        window.location.replace('profile_completion.html');
+      }, 800);
+    });
+  }
+
+});
+</script>
+  
 </body>
 </html>
